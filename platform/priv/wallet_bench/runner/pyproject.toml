@@ -8,4 +8,4 @@ dependencies = ["harbor==0.25.0"]
 [tool.uv]
 package = false
 # LiteLLM asks for filelock below 4.0; 3.x carries security alerts, and it uses only the unchanged FileLock API.
-override-dependencies = ["filelock==4.2.7"]
+override-dependencies = ["filelock==4.2.7", "semver>=3.1.3"]
