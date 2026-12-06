@@ -226,8 +226,15 @@ defmodule Techtree.Train.Comparisons do
   # Beyond chance, the difference's direction decides; within it, nothing does.
   defp verdict(_final, p_value, chance_level) when p_value >= chance_level, do: :inconclusive
 
-  defp verdict(%{original: %{solved: original}, improved: %{solved: improved}}, _p, _level),
-    do: if(improved > original, do: :improved, else: :worse)
+  defp verdict(%{original: %{solved: original}, improved: %{solved: improved}}, _p, _level)
+       when improved > original,
+       do: :improved
+
+  defp verdict(%{original: %{solved: original}, improved: %{solved: improved}}, _p, _level)
+       when improved < original,
+       do: :worse
+
+  defp verdict(_final, _p, _level), do: :inconclusive
 
   # One entry per final-test case, each named once, with how many of its
   # attempts each version solved.

@@ -33,8 +33,8 @@ err = Console(stderr=True)
 
 def _concurrency(text: str) -> int:
     value = int(text)
-    if not 1 <= value <= 4:
-        raise argparse.ArgumentTypeError("concurrency is 1 to 4")
+    if not 1 <= value <= 64:
+        raise argparse.ArgumentTypeError("concurrency is 1 to 64")
     return value
 
 
@@ -44,6 +44,11 @@ def _parser() -> argparse.ArgumentParser:
 
     eval_ = commands.add_parser("eval", help="run one arm over a split and print its scores")
     eval_.add_argument("--base-url", default=f"{OLLAMA}/v1", help="OpenAI-compatible endpoint")
+    eval_.add_argument(
+        "--api-key-var",
+        default="OLLAMA_API_KEY",
+        help="environment variable holding the API key for --base-url",
+    )
     eval_.add_argument("--model", default=MODEL)
     eval_.add_argument("--split", choices=["train", "held_out"], default="held_out")
     eval_.add_argument("--seed", type=int, default=0)
@@ -62,6 +67,7 @@ def _run(
     label: str,
     *,
     base_url: str,
+    api_key_var: str,
     model: str,
     split: Split,
     seed: int,
@@ -83,6 +89,7 @@ def _run(
 
         return runner.run_arm(
             base_url=base_url,
+            api_key_var=api_key_var,
             model=model,
             split=split,
             seed=seed,
@@ -107,6 +114,7 @@ def _eval(args: argparse.Namespace) -> None:
     results = _run(
         f"{args.model} on {split}",
         base_url=args.base_url,
+        api_key_var=args.api_key_var,
         model=args.model,
         split=split,
         seed=args.seed,

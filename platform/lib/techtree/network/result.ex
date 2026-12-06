@@ -146,7 +146,7 @@ defmodule Techtree.Network.Result do
            {:ok, written} <- written(report["primary_result"]),
            :ok <- reportable(report),
            {:ok, decision} <- decision(report["decision"]),
-           :ok <- model_build_agrees(report["statuses"]),
+           :ok <- model_build_agrees(report["statuses"], campaign),
            rule = rule(campaign),
            tally = tally(rows),
            :ok <- counts_agree(tally, written),
@@ -289,16 +289,37 @@ defmodule Techtree.Network.Result do
     do:
       inconsistent("this result's decision is not one this site knows", %{"decision" => decision})
 
-  # A Campaign names a model, never a build of it, so the two runs are known
-  # to share a model name only, and the report's comparison must say so.
-  defp model_build_agrees(%{"comparison" => "controlled_with_warnings"}), do: :ok
+  # When a Campaign names no model build (e.g. a hosted provider alias), the
+  # report must warn that its runs share a model name only. When the Campaign
+  # pins open weights or an explicit build/revision, "controlled" is valid.
+  defp model_build_agrees(%{"comparison" => "controlled_with_warnings"}, _campaign), do: :ok
 
-  defp model_build_agrees(statuses) do
+  defp model_build_agrees(%{"comparison" => "controlled"}, campaign) do
+    if campaign_names_model_build?(campaign) do
+      :ok
+    else
+      inconsistent(
+        "a Campaign names no model build, so this result's comparison must warn that its " <>
+          "runs share a model name only, and this one does not",
+        %{"comparison" => "controlled"}
+      )
+    end
+  end
+
+  defp model_build_agrees(statuses, _campaign) do
     inconsistent(
       "a Campaign names no model build, so this result's comparison must warn that its " <>
         "runs share a model name only, and this one does not",
       %{"comparison" => statuses["comparison"]}
     )
+  end
+
+  defp campaign_names_model_build?(campaign) do
+    model = fetch_in(campaign, ["agents", "subject", "model"])
+
+    open_weights?(model) or
+      (is_map(model) and
+         (text?(model["build"]) or text?(model["revision"]) or is_map(model["weights"])))
   end
 
   # A number as a JSON reader reads it, a double, then as the shortest decimal

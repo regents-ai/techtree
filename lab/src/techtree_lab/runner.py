@@ -21,7 +21,6 @@ ENVIRONMENT = "regents/payment-terms"
 
 TEMPERATURE = 0.0
 MAX_TOKENS = 512
-THINKING = False
 NO_THINKING: dict[str, Any] = {"reasoning_effort": "none"}
 """What the request carries to keep the model from thinking before it answers."""
 
@@ -51,6 +50,7 @@ def run_arm(
     skill: Path | None,
     concurrency: int,
     on_task: Callable[[], None],
+    api_key_var: str = "OLLAMA_API_KEY",
 ) -> list[TaskResult]:
     """Every task of `split` once, in the split's order. `on_task` is called as each
     task finishes."""
@@ -63,6 +63,7 @@ def run_arm(
             skill=skill,
             concurrency=concurrency,
             on_task=on_task,
+            api_key_var=api_key_var,
         )
     )
 
@@ -76,6 +77,7 @@ async def _run_arm(
     skill: Path | None,
     concurrency: int,
     on_task: Callable[[], None],
+    api_key_var: str = "OLLAMA_API_KEY",
 ) -> list[TaskResult]:
     taskset: dict[str, Any] = {"id": ENVIRONMENT, "split": split, "seed": seed}
     if skill is not None:
@@ -95,7 +97,7 @@ async def _run_arm(
     )
     ctx = vf.ModelContext(
         model=model,
-        client=vf.EvalClientConfig(base_url=base_url, api_key_var="OLLAMA_API_KEY"),
+        client=vf.EvalClientConfig(base_url=base_url, api_key_var=api_key_var),
         sampling=vf.SamplingConfig(temperature=TEMPERATURE, max_tokens=MAX_TOKENS, **NO_THINKING),
     )
     semaphore = asyncio.Semaphore(concurrency)
