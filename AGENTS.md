@@ -45,6 +45,17 @@ The live public agent entrypoints are served by `regents-ai/regents` at `https:/
 
 The legacy standalone site's [platform/AGENTS.md](platform/AGENTS.md) carries each installed package's usage rules, written by `mix usage_rules.sync`.
 
+## RL Environments & Experimental Rigor Standard
+
+All Techtree and Uplift-Factory engineering and research work must operate within and build toward a 10x stronger, reproducible system grounded in canonical open-source RL/eval libraries — **Prime Intellect** (`verifiers`, `prime-rl`, `Environments Hub`, `renderers`), **NVIDIA** (`NeMo-RL`, `NeMo-Gym`, `NeMo-DataDesigner`, `NeMo-Relay`, `SkillEvaluator`, `AutoFA`, `SoL-Pi`, `OpenShell`/`NemoClaw`, `ModelOpt`, Nemotron), **Hugging Face** (`TRL`, `OpenEnv`, `Repo2RLEnv`, `datasets`, `PEFT`, `accelerate`), and **Harbor** (`harbor`, Terminal-Bench) — enforcing six non-negotiable pillars (full specification in [docs/rl-system-standard.md](docs/rl-system-standard.md)):
+
+1. **Build environments:** Explicitly specify tasks, observations, actions, state transitions, deterministic resets, termination conditions, and measurable outcomes agents can interact with repeatably.
+2. **Develop rewards and scoring:** Translate objectives into verifiable rewards and actively red-team whether agents can exploit or game scoring rules (`nop`, reward-file tampering, test-skipping, comment stubs, judge flips, synthetic repetition, metric leakage) without completing the true task.
+3. **Run controlled learning experiments:** Always anchor against reproducible baselines, train/compare policies, and design controlled single-axis ablations isolating data, method, reward, environment, and runtime changes.
+4. **Make evaluation reliable:** Enforce strict train/selection/held-out separation, audit for exact/NFKC/n-gram leakage, version experiments and artifacts, repeat runs, and report uncertainty (paired significance + 95% CIs) and per-condition/per-slice breakdowns alongside aggregate headline scores.
+5. **Investigate failures:** Inspect actual trajectories, traces, and per-slice regressions to distinguish `policy_error` from `data_error`, `reward_error`, and `environment_error`, and use root causes to prioritize the next experiment.
+6. **Build reusable team artifacts:** Validate assumptions with domain experts and engineers and turn research prototypes into documented, runnable environments, evaluation harnesses, and reproducible reports with baselines, benchmark limits, and failure analyses beyond headline scores.
+
 <!-- BEGIN REGENT ROLLOUT REVIEW -->
 ## Code Review Rules
 
