@@ -1,6 +1,8 @@
-# Techtree platform
+# Techtree platform (Legacy Standalone Reference)
 
-This is the Phoenix/Ash site. Run Mix and npm here. `lib/techtree/` owns the domains;
+> **Live Unified Platform:** Active Techtree web, LiveView, Hosted MCP (`/mcp/techtree`), multi-rail settlement (`Base x402 v2`, `Tempo MPP`, `Circle Arc`), Fileverse `6PN`, and `8/8` formal verification (`formal/check.sh`) development happens in **[`regents-ai/regents`](https://github.com/regents-ai/regents)** (serving `https://regents.sh/techtree`). Only modify this directory when maintaining historical standalone `platform/` reference files or frozen release artifacts.
+
+This is the legacy standalone Phoenix/Ash site. Run Mix and npm here. `lib/techtree/` owns the domains;
 `lib/techtree_web/` owns routes and live pages.
 
 Follow the repository's [AGENTS.md](../AGENTS.md) and the workspace's `regent-workflow`.

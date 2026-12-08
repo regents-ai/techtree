@@ -1,4 +1,7 @@
-# Techtree Platform
+# Techtree Platform (Legacy Standalone Reference)
+
+> [!IMPORTANT]
+> **Live Unified Platform:** As of the Dec 2026 one-site consolidation, the production Techtree web application, Hosted MCP server (`https://regents.sh/mcp/techtree`, `41` live tools), call-less multi-rail Skill Uplift (`Base x402 v2` / `Tempo MPP` / `Circle Arc`), private Flycast `6PN` Fileverse adapter (`regent-fileverse-api v2`), public web docs, and `8/8` golden-path Everystate proofs live in **[`regents-ai/regents`](https://github.com/regents-ai/regents)** and serve at **[https://regents.sh/techtree](https://regents.sh/techtree)**. This `platform/` directory is retained as the historical standalone `techtree.sh` reference codebase.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](../LICENSE) [![Elixir ~> 1.20](https://img.shields.io/badge/elixir-~%3E%201.20-lightgrey)](https://elixir-lang.org/) [![Phoenix ~> 1.8.4](https://img.shields.io/badge/phoenix-~%3E%201.8.4-lightgrey)](https://www.phoenixframework.org/)
 

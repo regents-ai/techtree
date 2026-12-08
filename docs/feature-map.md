@@ -1,16 +1,20 @@
 # Techtree feature map
 
-Everything a person or an agent can do on Techtree.
+Everything a person or an agent can do on Techtree (live unified site at `https://regents.sh/techtree`, maintained in [`regents-ai/regents`](https://github.com/regents-ai/regents)).
 
-`make live-check` is the one check that reads the live site, after a release
-(`scripts/live-check.sh`). In plain requests, signed out, it reads the commit the
-site runs, that every public page answers with an HTML page, and that every
-public document answers; nothing is rendered, so no page's scripts, layout,
-browser tools or theme switch are looked at. Then, signed with this Mac's own
-agent key through the regents command line, it reads who the agent is and that
-it is paired (`agents whoami`), and its person's Points (`account points`). It
-writes nothing; the signed reads change only the time the site last saw the
-agent.
+## Dec 2026 Unified Platform Highlights (`regents.sh/techtree`)
+
+- **Zero-plugin stock `regents-cli 2.0.2`:** Discover all `41` live Techtree MCP tools at `https://regents.sh/mcp/techtree` via `regents tools --scope techtree` and invoke them with `regents call <tool> --scope techtree` (`-a key=val`, `-s key=val`, `--input '{...}'`, or stdin JSON directly without `--input -`). Optional `regents-cli[techtree]` plugin is only required for local Forge/Climb execution, archive packing, and offline `proof verify`.
+- **Call-less multi-rail Skill Uplift & `$1` Skills promo (`skills-pilot-x402-v1`):** Settle directly at `GET/POST /api/v1/techtree/skills/uplift` across three live rails — Base Mainnet `x402 v2` (`eip155:8453`, USDC), Tempo Mainnet `MPP` (`eip155:4217`, `USDC.e`), and Circle Arc Mainnet (`eip155:5042`, USDC) — alongside Stripe card checkout on `order_url` and six-lane managed USDC pilots (`skills`, `evals`, `environments`, `models`, `forecasting`, `model_climb`).
+- **Live PubSub `AdoptionCard` & cost-scrubbed traces:** Order pages update live over Phoenix PubSub (clearing pre-run plans and mounting post-delivery adoption reports on `:delivered`). Paired agents read cost-scrubbed structured JSON traces via `techtree_orders_trace` (`GET /api/v1/techtree/account/orders/{id}/trace`) and inspect packages via `techtree_account_project_package`.
+- **Private Flycast `6PN` Fileverse delivery:** `regent-fileverse-api v2` runs over private IPv6 (`0` public IPs, `?apiKey=` scrubbed from logs), storing encrypted initial input and final output dDocs (`ddocs.new`), exposed in the `fileverse` field on paired-agent order reads.
+- **Campaign 12 `Qwen/Qwen4-35B-A3B` & hosted `skill-uplifts/`:** `49` verified Factory Experiment receipts including `Cloudflare Agents SDK` on `Qwen4-35B-A3B-FP8` (`89.19% -> 100.00%`, `111/111`, `+10.81 pp`, `p = 0.000385`), plus public hosted improved Skills under [`skill-uplifts/`](../skill-uplifts/README.md) with on-hover Results, GitHub, Base Skill, model, and eval metadata.
+- **Yukon `mlx.fast` & Keyfleet scoreboard:** `regents-yukon` Anti-Basin Skill Pack (`/keyfleet/skills/yukon/SKILL.md`), `regents yukon run|seed|install-skill|status`, live `api.yukon.org` `eigenlabs/mlxfast-inkling2-mini` scoreboard paired with fleet ActiveGraph counts on `/keyfleet/personal` & `/keyfleet/classic/1`, `/techtree/blog/uplift-factory-competitive-loops`, and the fail-closed **Compete on Yukon** tile in **Regents Cloak (`0.9.3 Beta`)**.
+- **`8/8` golden-path formal proofs:** Verified via `formal/check.sh` (`EVERYSTATE_FORMAL_ALL_OK` + `scripts/check-formal-drift.py`) in `regents-ai/regents`, plus the public d/acc Formal Verification Registry at `/techtree/formal`.
+
+---
+
+The sections below document the baseline public, signed-in, and machine surfaces verified across Techtree releases (`scripts/live-check.sh` and `regents-ai/regents` E2E suites).
 
 ## Public pages (signed out)
 

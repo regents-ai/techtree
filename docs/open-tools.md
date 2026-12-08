@@ -1,54 +1,33 @@
 # Open tools
 
-Techtree's open tools run a controlled Skill comparison on your own computer, sign
-the result, and publish it to techtree.sh when you choose. This page lists what each
-release offers and pins. The services Techtree sells are on the
-[front page](../README.md#services).
+Techtree's open tools let people and agents inspect Techtree's catalog, experiments, orders, and formal proofs through stock `regents-cli`, run controlled local Skill comparisons on their own computer, sign the result, and publish it to [`https://regents.sh/techtree`](https://regents.sh/techtree) when they choose. The managed Uplift Factory services live on the [front page](../README.md#services).
 
 ## Capabilities
 
-The served release is the one the
-[bootstrap contract](https://techtree.sh/api/v1/bootstrap) names; the table under
-[Release compatibility](#release-compatibility) lists every record. The current
-Climbs are Hello World, Frontier-CS Open-Ended and HF Tasksmith.
+The live unified site runs at [`https://regents.sh/techtree`](https://regents.sh/techtree) (from [`regents-ai/regents`](https://github.com/regents-ai/regents)); its bootstrap contract is served at [`/api/v1/techtree/bootstrap`](https://regents.sh/api/v1/techtree/bootstrap).
 
-Techtree's commands come from
-[regents-cli](https://github.com/regents-ai/regents-cli) as `regents techtree …`.
-From 0.3.0 its main feature is creating an environment from a Skill. Techtree looks
-at a Skill without running it, plans tasks from it with your approval, builds and
-checks them offline, and lets you accept them as a frozen collection you can run,
-verify and export for someone else. Comparing Skills on that collection stays
-optional. The commands are `regents techtree forge inspect-skill` through
-`regents techtree forge export`; the
-[0.3.0 plan](plan/v0.3.0-skill-environments.md) and its
-[task set](plan/v0.3.0-task-set.md) describe them. The active bootstrap contract
-remains the authority for installable CLI and plugin coordinates.
-
-The served release also signs an agent's identity, pairs it with its person's
-account and reads that account. Points earning and money tests remain off.
-
-Before it, 0.2.1 brought the Hello World Climb and a first trial of building repair
-tasks from a repository. That trial is no longer offered.
+- **Stock zero-plugin `regents-cli 2.0.2` (`uv tool install regents-cli`):** Discovers and invokes all **`41` live Techtree MCP tools** on `https://regents.sh/mcp/techtree` via `regents tools --scope techtree` and `regents call <tool> --scope techtree` (`-a key=val`, `-s key=val`, `--input '{...}'`, or piping JSON directly on stdin **without** `--input -`). Also includes `regents yukon run|seed|install-skill|status` for fail-closed Yukon `mlx.fast` benchmark runs and Keyfleet ActiveGraph syncing.
+- **Optional `regents-cli[techtree]` plugin (`uv tool install --python 3.14 'regents-cli[techtree]'`):** Adds local Forge (`regents techtree forge inspect-skill` through `forge export`), pinned local Climbs (`Hello World`, `Frontier-CS Open-Ended`, `HF Tasksmith`), `.tar.gz` archive packing/downloads (`orders create-skills-promo`, `account project-package`), and offline `regents techtree proof verify`.
 
 | Capability | Status | Where it lives |
 | --- | --- | --- |
-| Hello World Climb: a local Skill comparison with Hermes and Prime Intellect's Verifiers | Available now | [regents-cli](https://github.com/regents-ai/regents-cli) (`regents techtree climb`), [`plugin/`](../plugin/) (`/techtree demo`) |
-| Signed result bundles and offline verification | Available now | [regents-cli](https://github.com/regents-ai/regents-cli) (`regents techtree proof verify`) |
-| Publishing a verified run, and public Results pages | Available now | [regents-cli](https://github.com/regents-ai/regents-cli) (`regents techtree publish`, `regents techtree withdraw`), [`platform/`](../platform/) ([Results](https://techtree.sh/results)) |
-| Pinned install guide and release coordinates | Available now | [`platform/`](../platform/) ([Run locally](https://techtree.sh/docs/run-locally), [bootstrap](https://techtree.sh/api/v1/bootstrap)), [`platform/priv/releases/`](../platform/priv/releases/) |
+| Zero-plugin Hosted MCP connector (`41` live tools at `/mcp/techtree` + unified `/mcp`) | Available now | [`regents-ai/regents`](https://github.com/regents-ai/regents), stock [regents-cli `2.0.2`](https://github.com/regents-ai/regents-cli) (`regents tools --scope techtree`, `regents call ... --scope techtree`) |
+| Call-less multi-rail Skill Uplift (`Base x402 v2`, `Tempo MPP`, `Circle Arc`), `$1` promo, live PubSub `AdoptionCard`, `techtree_orders_trace`, and Flycast `6PN` Fileverse dDocs | Available now | [`regents-ai/regents`](https://github.com/regents-ai/regents) (`/api/v1/techtree/skills/uplift`, `/techtree/services/skills`) |
+| Browser tools for agents (WebMCP) listed at [`/api/v1/techtree/capabilities`](https://regents.sh/api/v1/techtree/capabilities) | Available now | [`regents-ai/regents`](https://github.com/regents-ai/regents) |
+| Public hosted improved Skills (`skill-uplifts/`) & Campaign 12 `Qwen4-35B-A3B` receipts (`49` total) | Available now | [`skill-uplifts/`](../skill-uplifts/README.md), [`regents.sh/techtree/results`](https://regents.sh/techtree/results) |
+| Yukon `mlx.fast` CLI wrapper, Anti-Basin Skill Pack, fleet Keyfleet scoreboard, and Cloak `0.9.3 Beta` **Compete on Yukon** tile | Available now | [regents-cli](https://github.com/regents-ai/regents-cli) (`regents yukon`), [`/keyfleet/skills/yukon/SKILL.md`](https://regents.sh/keyfleet/skills/yukon/SKILL.md), [Regents Cloak](https://regents.sh/cloak) |
+| `8/8` golden-path Everystate TLA+ formal proofs + public d/acc Formal Verification Registry | Available now | [`regents-ai/regents`](https://github.com/regents-ai/regents) (`formal/check.sh`), [`swarm-verify/`](../swarm-verify/README.md), [`regents.sh/techtree/formal`](https://regents.sh/techtree/formal) |
+| Hello World & Frontier-CS Climbs: local Skill comparison with Hermes and Prime Intellect's Verifiers | Available now | Optional `regents-cli[techtree]` (`regents techtree climb`), [`plugin/`](../plugin/) (`/techtree demo`) |
+| Signed result bundles and offline proof verification | Available now | Optional `regents-cli[techtree]` (`regents techtree proof verify`) |
+| Create an environment from a Skill: inspect, plan, build, accept, run, verify, export | Available now (local) | Optional `regents-cli[techtree]` (`regents techtree forge inspect-skill` through `forge export`) |
+| Publishing a verified run and public Results pages | Available now | Optional `regents-cli[techtree]` (`regents techtree publish`, `regents techtree withdraw`), [`regents.sh/techtree/results`](https://regents.sh/techtree/results) |
 | Structured machine responses (`--json`) for agents and scripts | Available now | [regents-cli](https://github.com/regents-ai/regents-cli) |
-| Create an environment from a Skill: inspect, plan, build, accept, run, verify, export | Experimental | [regents-cli](https://github.com/regents-ai/regents-cli) (`regents techtree forge inspect-skill` through `regents techtree forge export`) |
-| Browser tools for agents (WebMCP), listed at [/capabilities.json](https://techtree.sh/capabilities.json): public reads of the install guide, the Climbs and the Results; signed identity and account reads; and `techtree_publication`, which publishes or withdraws a signed Result | Available now | [`platform/`](../platform/) |
-| An MCP connector for other agents | Planned | Not built yet |
-| Hosted environment building and hosted execution | Planned | Not built yet |
 
-The active Run locally guide controls exact installation coordinates. Historical
-release documents can still name the old plugin repository or the `techtree`
-command; the plugin is developed in this monorepo's `plugin/` directory and the
-command-line tool in regents-cli. Do not replace a pinned release coordinate with an
-arbitrary branch.
+The active [Run locally guide](https://regents.sh/techtree/docs/run-locally) and [`/api/v1/techtree/bootstrap`](https://regents.sh/api/v1/techtree/bootstrap) control exact installation coordinates. Historical standalone release records below are preserved verbatim for auditability.
 
 ## Release compatibility
+
+> **Dec 2026 note:** Stock `regents-cli 2.0.2` (PyPI) supersedes the standalone `1.10.x` CLI series for all hosted Techtree MCP calls (`regents tools --scope techtree`, `regents call ... --scope techtree`) and Yukon competition runs (`regents yukon`). The table below preserves the historical standalone `techtree.sh` (`climb-v0.1.0`–`climb-v0.7.34`) release records archived under [`platform/priv/releases/`](../platform/priv/releases/).
 
 Each release record under [`platform/priv/releases/`](../platform/priv/releases/)
 pins one CLI build, one Hermes plugin commit and one catalog. The values below are
@@ -103,23 +82,16 @@ records themselves.
 Host Hermes is the minimum Hermes version each published record accepts, and that
 published value is the one that applies.
 
-The site at techtree.sh serves one active release per channel; the live answer is
-always [`/api/v1/bootstrap`](https://techtree.sh/api/v1/bootstrap). The commit the
-site itself runs is `build.commit` at
-[`/capabilities.json`](https://techtree.sh/capabilities.json).
+The unified site at `https://regents.sh/techtree` serves the active bootstrap contract at [`/api/v1/techtree/bootstrap`](https://regents.sh/api/v1/techtree/bootstrap) and live capabilities at [`/api/v1/techtree/capabilities`](https://regents.sh/api/v1/techtree/capabilities).
 
-The [changelog](../CHANGELOG.md) lists what each release changed, and what the 0.3.0
-release does not yet show.
+The [changelog](https://regents.sh/techtree/changelog) lists every live release update.
 
 ## Roadmap
 
 | Stage | User outcome |
 | --- | --- |
-| **0.3.0: create an environment from a Skill** (released) | Inspect a supported Skill without running it; review and approve a plan; build and check tasks offline; accept a frozen collection; run one agent on it without any comparison; verify it and export a private copy for someone else. Comparing Skills on the collection stays optional. |
-| **Later** (planned) | An MCP connector for other agents, hosted environment building and execution, and private hosting. |
-| **Optional later** | NVIDIA's NeMo Fabric harnesses and NeMo Relay process evidence in the open tools. |
+| **Unified `regents.sh/techtree` + `regents-cli 2.0.2`** (live) | Zero-plugin discovery & calls across all `41` live Techtree MCP tools (`/mcp/techtree`), call-less multi-rail `$1` Skill Uplift (`Base x402 v2`, `Tempo MPP`, `Circle Arc`), live PubSub `AdoptionCard`, Flycast `6PN` Fileverse dDocs, `techtree_orders_trace`, Campaign 12 `Qwen4-35B-A3B` receipts (`49` total), hosted `skill-uplifts/`, Yukon `mlx.fast` fleet loops, and `8/8` golden-path Everystate proofs. |
+| **0.3.0: local Skill environments** (live in `regents-cli[techtree]`) | Inspect a supported Skill locally without running it; review and approve a plan; build and check tasks offline; accept a frozen collection; run, verify, and export. |
+| **Next** (in progress) | Deeper Model Factory integration, broader Yukon / Keyfleet competitive benchmark packs, and expanded Cloak (`0.9.3 Beta`) local runner integrations. |
 
-The [0.3.0 plan](plan/v0.3.0-skill-environments.md) and its
-[task set](plan/v0.3.0-task-set.md) are the current product and delivery documents.
-Earlier plans and handoffs (for example [`plan/v0.2.md`](plan/v0.2.md) and
-[HANDOFF.md](../HANDOFF.md)) are kept as historical records and say so at the top.
+Earlier standalone plans and handoffs (for example [`plan/v0.2.md`](plan/v0.2.md), [`plan/v0.3.0-skill-environments.md`](plan/v0.3.0-skill-environments.md), and [HANDOFF.md](../HANDOFF.md)) are kept as historical records.

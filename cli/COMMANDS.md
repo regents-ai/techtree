@@ -1,32 +1,33 @@
 # Techtree commands
 
-Every `regents techtree` command, written before it is built. A command that is not
-described here does not exist yet. Techtree's commands are native code in regents-cli: they
-run a local engine, check signed proofs and write files, which a plain request description
-cannot say. `commands.json` describes the plain site requests: public Result reads and the signed
-account, pairing and report commands. It complements the native commands. The regents-cli chief builds each native command from its section here.
+## Stock `regents-cli 2.0.2` vs optional `regents-cli[techtree]` plugin (December 2026)
 
-## Published versus served (19 November 2026)
+Techtree now runs on the unified platform at `https://regents.sh/techtree` ([`regents-ai/regents`](https://github.com/regents-ai/regents)). With stock **`regents-cli 2.0.2`** (`uv tool install regents-cli`), **no plugin is required** for hosted Techtree operations — the CLI dynamically discovers and invokes all **`41` live Techtree MCP tools** served at `https://regents.sh/mcp/techtree`:
 
-PyPI publishes regents-cli **1.10.33**. It includes the native Climb/forge/proof/publication
-commands, `.py` Skill files, and every command in `commands.json`. Techtree's stable channel
-serves release record `climb-v0.7.33`, which installs regents-cli 1.10.32; `climb-v0.7.34`, for
-1.10.33, waits for the catalog import. Private pairing codes
-are JSON stdin, never command arguments. Account reads do
-not enable Points earning. Do not alter frozen release records to imply
-publication.
+```sh
+regents tools --scope techtree
+regents call techtree_orders_show --scope techtree -a id=<order-id> --json
+regents call techtree_orders_trace --scope techtree -a id=<order-id> --json
+regents call techtree_account_project_package --scope techtree -a id=<project-id> --json
+echo '{"id":"<order-id>","adoption_status":"revised"}' | regents call techtree_orders_report_adoption --scope techtree --json
+```
 
-The API's description is `platform/priv/public/openapi.json`, the file the site
-serves at `/openapi.json` with its own address added. regents-cli imports it,
-`commands.json` and `platform/priv/tool_manifest.json` at one pinned commit.
+Argument syntax for `regents call`:
+- `-a key=val` (JSON-parsed scalar/value) or `-s key=val` (forced string)
+- `--input '{"key":"val"}'` (inline JSON object)
+- Pipe a JSON object directly on stdin **without** `--input -` (`echo '{...}' | regents call <tool> --scope techtree --json`)
 
-This file starts with the two commands added for reruns (decision 67 c) and public Skills
-(decision 68 a), then the ChatGPT plan sign-in (decision 59 a) beside the own-Prime-key route
-(decision 105 b). Each existing command gets its section here when it next changes.
+Stock `regents-cli 2.0.2` also ships **`regents yukon`** (`run`, `seed`, `install-skill`, `status`) with fail-closed `editablePaths` checks and automatic Keyfleet ActiveGraph `dead_end`/`finding` + `submit_task` posting for Yukon `mlx.fast` runs.
 
-Every command also takes `--json` (print the answer as JSON) and `--base-url URL` (the site's
-address; also `TECHTREE_BASE_URL`). A refusal prints the site's `code`, `message` and `hint`
-and exits non-zero.
+Install the optional **`regents-cli[techtree]`** plugin (`uv tool install --python 3.14 'regents-cli[techtree]'`) strictly when you need local execution, `.tar.gz` archive packing, or offline proof verification (`regents techtree forge`, `regents techtree climb`, `regents techtree proof verify`, `regents techtree orders create-skills-promo --materials <path>`, `regents techtree account project-package <id> --out <file>`).
+
+---
+
+## Historical v1 native command specifications (19 November 2026)
+
+The sections below record the original `regents techtree` native command specifications (from `regents-cli 1.10.33` / `climb-v0.7.34`) that now live inside the optional `regents-cli[techtree]` plugin. Private pairing codes remain JSON stdin, never command arguments. Do not alter frozen release records to imply publication.
+
+Every command also takes `--json` (print the answer as JSON) and `--base-url URL` (the site's address; also `TECHTREE_BASE_URL`). A refusal prints the site's `code`, `message` and `hint` and exits non-zero.
 
 ## regents techtree skill fetch \<root_digest\>
 
