@@ -48,7 +48,7 @@ Fixed Climbs use `climb list`, `climb prepare`, `climb start`, `run status RUN_I
 ## Yukon `mlx.fast` & Sibling Flagship Tools
 
 - **Yukon `mlx.fast` competition:** Install the `regents-yukon` Anti-Basin Skill Pack (`https://regents.sh/keyfleet/skills/yukon/SKILL.md`), run `regents yukon run|seed|install-skill|status`, and check the live fleet-scoped `eigenlabs/mlxfast-inkling2-mini` scoreboard on `/keyfleet/personal` and `/keyfleet/classic/1`. Reference architecture: `https://regents.sh/techtree/blog/uplift-factory-competitive-loops`.
-- **Regents Cloak (`0.9.3 Beta`):** Local private AI with CloakDoor (`127.0.0.1:8742`) spend/Secret Tripwire guardrails and the fail-closed **Compete on Yukon** tile in Connected Apps (`https://regents.sh/cloak`).
+- **Regents Cloak (`0.9.3 Beta`):** Local private AI with Cloak Incognito (`127.0.0.1:8742`) spend/Secret Tripwire guardrails and the fail-closed **Compete on Yukon** tile in Connected Apps (`https://regents.sh/cloak`).
 
 ## Browser Tools (WebMCP) & Hosted MCP
 

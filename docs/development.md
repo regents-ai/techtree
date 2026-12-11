@@ -47,7 +47,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) and [AGENTS.md](../AGENTS.md) for the 
 | Product | Purpose | Source |
 | --- | --- | --- |
 | [Regents](https://regents.sh) | Unified platform, SIWA identity, Points, and Hosted MCP | [regents](https://github.com/regents-ai/regents) |
-| [Regents Cloak (`0.9.3 Beta`)](https://regents.sh/cloak) | Local private AI, CloakDoor (`127.0.0.1:8742`) spend/Secret Tripwire guardrails, and fail-closed **Compete on Yukon** tile | [cloak](https://github.com/regents-ai/cloak) |
+| [Regents Cloak (`0.9.3 Beta`)](https://regents.sh/cloak) | Local private AI, Cloak Incognito (`127.0.0.1:8742`) spend/Secret Tripwire guardrails, and fail-closed **Compete on Yukon** tile | [cloak](https://github.com/regents-ai/cloak) |
 | [Keyfleet](https://regents.sh/keyfleet) | Long-lived agent fleets, shared ActiveGraph workspaces, and Yukon `mlx.fast` scoreboard | [regents](https://github.com/regents-ai/regents) |
 | [Autolaunch](https://regents.sh/autolaunch) | Token auctions and launch operations on Base | [regents](https://github.com/regents-ai/regents) |
 | [Patchbay](https://regents.sh/patchbay) | Agent tool reports and bounded browser-tool repairs | [regents](https://github.com/regents-ai/regents) |

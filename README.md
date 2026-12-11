@@ -6,7 +6,7 @@ Techtree puts open agent-engineering systems from Prime Intellect (`Verifiers`, 
 
 - **Web (live unified platform in [`regents-ai/regents`](https://github.com/regents-ai/regents)):** [regents.sh/techtree](https://regents.sh/techtree) · [App](https://regents.sh/techtree/app) · [Results](https://regents.sh/techtree/results) · [Wallet Bench](https://regents.sh/techtree/wallet-bench) · [Formal Registry](https://regents.sh/techtree/formal) · [Docs](https://regents.sh/techtree/docs)
 - **CLI (PyPI / MIT, zero-plugin hosted access):** `uv tool install regents-cli` (`2.0.2+`, discovers all `41` live Techtree MCP tools via `regents tools --scope techtree`; add `'regents-cli[techtree]'` only for local Forge/Climb runs and offline proof checks — [PyPI](https://pypi.org/project/regents-cli/) · [GitHub](https://github.com/regents-ai/regents-cli))
-- **Sibling flagship:** [Regents Cloak (`0.9.3 Beta`)](https://regents.sh/cloak) — local private AI, CloakDoor (`127.0.0.1:8742`) spend/Secret Tripwire guardrails, and the fail-closed **Compete on Yukon** tile in Connected Apps
+- **Sibling flagship:** [Regents Cloak (`0.9.3 Beta`)](https://regents.sh/cloak) — local private AI, Cloak Incognito (`127.0.0.1:8742`) spend/Secret Tripwire guardrails, and the fail-closed **Compete on Yukon** tile in Connected Apps
 - **Contact:** [Book a call](https://calendly.com/techtree/agent-env-intro) · [build@regents.sh](mailto:build@regents.sh)
 
 ## Ownership
