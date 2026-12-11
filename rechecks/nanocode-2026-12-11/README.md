@@ -348,13 +348,13 @@ For the durability benchmark:
 
 ## Reproduction
 
-All scripts and outputs of this re-check are in this folder. Nothing here is the author's own data: his records
-are read from his two repositories at the commits named at the top.
+All scripts and outputs of this re-check are in this folder. Nothing here is the author's own data: the published records
+are read from the author's two repositories at the commits named at the top.
 
 | Item | File or folder |
 |---|---|
 | Eval recount, statistics and checks | `scripts/eval_recheck.py`, `eval/eval_recheck.json`, `eval/eval_timeouts.json`, `eval/harbor_live_check.json` |
-| Scoreboard regenerated from the published records | Not copied here, since it is the author's own table. To repeat: run his `scoreboard.py` on his published records and compare the output with his `SCOREBOARD.md` |
+| Scoreboard regenerated from the published records | Not copied here, since it is the author's own table. To repeat: run the author's `scoreboard.py` on the published records and compare the output with the published `SCOREBOARD.md` |
 | Comparison of published and re-run durability records | `scripts/durability_compare.py`, `results/combined/compare.md`, `results/combined/compare.json` |
 | Build, run and write-count scripts for the cloud machines | `scripts/colab/` |
 | Main workload, 1 to 1,000 turns, and kill tests | `results/machine1/` |
