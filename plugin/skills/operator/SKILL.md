@@ -105,7 +105,10 @@ look sends nothing off this machine.
 - When Techtree cannot use it, explain why in plain words, from the reasons
   Techtree gave and nothing else.
 - When it can, the next step is preparing it for a Climb: `techtree_climb_prepare`
-  with the same path. Techtree's answer also offers to plan tasks from it with
+  with the same path. A Climb is stricter than this look: it refuses a Skill
+  when any file is left out. If the answer lists left-out files, say those
+  have to go before a Climb will take it.
+- Techtree's answer also offers to plan tasks from the Skill with
   `regents techtree forge plan`; that is the environment work above, in the
   terminal, and only if the person asked for an environment.
 

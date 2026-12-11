@@ -86,7 +86,9 @@ it, follow it, and read the result.
 
 The plugin has one tool for this work: looking at a Skill. Ask Hermes to check
 one of your Skills, or type `/techtree check <path>`, and Techtree says whether
-it can use that Skill as it is, and why not when it cannot. Each look keeps a
+it can use that Skill as it is, and why not when it cannot. A Climb is
+stricter: it takes a Skill only when no file is left out, and the look lists
+any that are. Each look keeps a
 record on your machine under `~/.regents/techtree/forge/sources/`, with a copy
 of the Skill's files when Techtree can use it; nothing in the Skill is run, no
 model is asked about it, and the look sends nothing off your machine. Its
@@ -376,7 +378,8 @@ not the plugin's to delete:
 
 - **Techtree's own home** — your runs, drafts, proof bundles, the copies of
   Skills it looked at, and the evaluation engine, in `~/.regents/techtree`. It
-  belongs to regents, not to this plugin. Remove regents with `uv tool uninstall regents-cli`, which removes the
+  belongs to regents, not to this plugin. Remove regents with
+  `uv tool uninstall regents-cli`, which removes the
   `regents` command for every Regents site and not only Techtree, and delete
   that home if you want it gone.
 - **Anything held by your model provider.** An evaluated run sends its tasks

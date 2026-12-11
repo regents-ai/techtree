@@ -189,9 +189,10 @@ _TOOL_SCHEMAS: Final[dict[str, dict[str, Any]]] = {
             "nothing off this machine. Each look leaves a record on this "
             "machine under ~/.regents/techtree, with a copy of the Skill's "
             "files when Techtree can use it, so check one Skill the user named "
-            "per call and say so before checking several. When the Skill can "
-            "be used, the next step is techtree_climb_prepare with the same "
-            "path."
+            "per call and say so before checking several. A Climb is stricter "
+            "than this look: it refuses a Skill when any file is left out, so "
+            "when the answer lists none, the next step is "
+            "techtree_climb_prepare with the same path."
         ),
         properties={
             "skill_path": {

@@ -178,7 +178,11 @@ def _slash_check(services: Any, arguments: Sequence[str]) -> str:
     answer = _tool(services, "techtree_skill_check", {"skill_path": arguments[0]})
     if "error" in answer:
         return _error_line(answer)
-    return f"{answer['report']}\nNext: ask me to prepare this Skill for a Climb."
+    return (
+        f"{answer['report']}\n"
+        "Next: ask me to prepare this Skill for a Climb. "
+        "A Climb takes it only when no file is left out."
+    )
 
 
 #: What the DataPolicy's publication terms mean in this build, shown where
