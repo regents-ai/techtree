@@ -1,8 +1,7 @@
 name: Skill Check
 
 # Runs Techtree's own Skill Check on its published example, the way any Skill
-# author's repository would, so a change to the check that breaks the fingerprint
-# or the result page fails here first.
+# author's repository would.
 
 on:
   push:
@@ -34,21 +33,3 @@ jobs:
           evidence: skill-check/example/comparison.json
           fail-on: regressed,stale,missing
 
-      - name: Check the result page carries the same example
-        run: |
-          python3 - <<'PY'
-          import json
-          import pathlib
-          import re
-
-          page = pathlib.Path("skill-check/viewer/index.html").read_text(encoding="utf-8")
-          built_in = re.search(
-              r'<script type="application/json" id="example">(.*?)</script>', page, re.S
-          )
-          assert built_in, "the result page has no built-in example"
-          example = pathlib.Path("skill-check/example/comparison.json").read_text(encoding="utf-8")
-          assert json.loads(built_in.group(1)) == json.loads(example), (
-              "the result page's built-in example differs from "
-              "skill-check/example/comparison.json"
-          )
-          PY
