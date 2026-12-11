@@ -624,7 +624,8 @@ def version_in(output: str) -> str | None:
 
 def machine_check(check_id: str, output: str | None) -> Check:
     label = LABELS[check_id]
-    if check_id == "runner" and output is not None:
+    # regents without its Techtree package still answers this help, with no commands in it.
+    if check_id == "runner" and "inspect-skill" in (output or ""):
         return Check(check_id, "ok", label, None)
     version = None if output is None or check_id == "runner" else version_in(output)
     if version is not None:

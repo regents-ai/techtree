@@ -27,6 +27,11 @@
   task, the stated limits and the fingerprints of what was compared. It opens
   with a real example and reads a dropped file without sending it anywhere.
 
+### Fixed
+
+- **Skill Check.** The check no longer reports the Techtree runner as present
+  when `regents` is installed without its Techtree package.
+
 ## Website (2026-11-19)
 
 ### Added
