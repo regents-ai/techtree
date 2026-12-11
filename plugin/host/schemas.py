@@ -180,6 +180,29 @@ _TOOL_SCHEMAS: Final[dict[str, dict[str, Any]]] = {
         },
         required=["reference"],
     ),
+    "techtree_skill_check": _schema(
+        description=(
+            "Say whether Techtree can use one Skill as it stands: how many of "
+            "its files Techtree keeps and its fingerprint, or, when Techtree "
+            "cannot use it, an error that gives each reason. Free: nothing in "
+            "the Skill is run, no model is asked about it, and Techtree sends "
+            "nothing off this machine. Each look leaves a record on this "
+            "machine under ~/.regents/techtree, with a copy of the Skill's "
+            "files when Techtree can use it, so check one Skill the user named "
+            "per call and say so before checking several. When the Skill can "
+            "be used, the next step is techtree_climb_prepare with the same "
+            "path."
+        ),
+        properties={
+            "skill_path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096,
+                "description": "The Skill directory or its SKILL.md. " + _PATH_NOTE,
+            },
+        },
+        required=["skill_path"],
+    ),
     "techtree_climb_prepare": _schema(
         description=(
             "Prepare a candidate Skill for one Climb. Preparation is free and "

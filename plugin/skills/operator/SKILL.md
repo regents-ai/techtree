@@ -71,9 +71,10 @@ Skill, and name the comparison whose measured difference they mean.
 ## Creating an environment from a Skill
 
 Someone may ask you to turn one of their Skills into an environment: a set of
-checked tasks written from it. That work happens through `regents` in the
-terminal, `regents techtree forge`, and this plugin has no tools for it. The
-agent page at techtree.sh/skill.md lists the steps.
+checked tasks written from it. Planning and building happen through `regents`
+in the terminal, `regents techtree forge`. This plugin's one tool for that work
+is `techtree_skill_check`, which looks at a Skill first (see Checking Skills
+below). The agent page at techtree.sh/skill.md lists the steps.
 
 - Ask where the Skill is. Never pick one for them.
 - Run one step at a time and show each review exactly as Techtree prints it.
@@ -86,6 +87,27 @@ Planning and building send the Skill's files to the model provider the person
 chose, on their own sign-in, and only after they approve the review that says
 so. What Techtree prints to you also passes through your own provider, as
 everything in this conversation does.
+
+## Checking Skills
+
+Someone may ask whether Techtree can use one of their Skills as it is.
+`techtree_skill_check` answers that for one Skill folder: how many of its files
+Techtree keeps and its fingerprint, or, when Techtree cannot use it, each
+reason why. Nothing in the Skill is run, no model is asked about it, and the
+look sends nothing off this machine.
+
+- Ask which Skill. Never pick one for them.
+- Find its folder with your own Skill tools, then check that one folder. One
+  Skill per call.
+- Each look keeps a record on this machine, under `~/.regents/techtree`, with a
+  copy of the Skill's files when Techtree can use it. Say so before looking at
+  several.
+- When Techtree cannot use it, explain why in plain words, from the reasons
+  Techtree gave and nothing else.
+- When it can, the next step is preparing it for a Climb: `techtree_climb_prepare`
+  with the same path. Techtree's answer also offers to plan tasks from it with
+  `regents techtree forge plan`; that is the environment work above, in the
+  terminal, and only if the person asked for an environment.
 
 ## Before anything runs
 
@@ -271,6 +293,8 @@ Do not work around it.
 - Inspect before preparing; prepare before starting.
 - Creating an environment: one `regents techtree forge` step at a time, each review
   shown as printed, and every approval the person's own.
+- Checking a Skill: only one the person named, one per call; each look keeps a
+  record on this machine, and a copy of a Skill Techtree can use.
 - Show the episode count, the policy, and what changes — then ask.
 - Never quote a price or a finishing time; neither one exists.
 - Long work returns an identifier; poll gently.

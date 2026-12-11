@@ -157,6 +157,23 @@ def techtree_demo_prepare(services: Any, args: dict[str, Any], **kwargs: Any) ->
 
 
 @safe_tool
+def techtree_skill_check(services: Any, args: dict[str, Any], **kwargs: Any) -> str:
+    """Say whether Techtree can use one Skill as it stands. Free, and runs nothing."""
+    channel = channel_of(args, kwargs)
+    skill_path = require_local_path(
+        require_argument(
+            args,
+            "skill_path",
+            repair="Provide the local path to the Skill as skill_path.",
+        ),
+        "skill_path",
+    )
+    return passthrough(
+        services.bridge.invoke(["forge", "inspect-skill", skill_path]), channel
+    )
+
+
+@safe_tool
 def techtree_climb_prepare(services: Any, args: dict[str, Any], **kwargs: Any) -> str:
     """Prepare any candidate Skill for a Climb. Free, and starts nothing."""
     channel = channel_of(args, kwargs)

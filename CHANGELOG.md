@@ -26,6 +26,13 @@
   Techtree comparison: the verdict, both scores, the held-out tasks, every
   task, the stated limits and the fingerprints of what was compared. It opens
   with a real example and reads a dropped file without sending it anywhere.
+- **Hermes plugin.** Hermes can now ask Techtree whether it can use one Skill
+  as it is, with the new `techtree_skill_check` tool or
+  `/techtree check <path>`. The answer is Techtree's own: how many files it keeps and the
+  Skill's fingerprint, or each reason it cannot use the Skill. Nothing in the
+  Skill is run and no model is asked; each look keeps a record on the machine,
+  with a copy of the Skill when Techtree can use it. Building tasks and
+  environments still happens in a terminal.
 
 ### Fixed
 

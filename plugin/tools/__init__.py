@@ -174,6 +174,7 @@ from .demo import (  # noqa: E402
     techtree_climb_prepare,
     techtree_climb_start,
     techtree_demo_prepare,
+    techtree_skill_check,
 )
 from .proof import techtree_proof_verify  # noqa: E402
 from .publish import techtree_publish_run  # noqa: E402
@@ -190,6 +191,7 @@ TOOL_HANDLERS: Mapping[str, ServiceHandler] = MappingProxyType(
         "techtree_system_check": techtree_system_check,
         "techtree_climb_list": techtree_climb_list,
         "techtree_climb_inspect": techtree_climb_inspect,
+        "techtree_skill_check": techtree_skill_check,
         "techtree_climb_prepare": techtree_climb_prepare,
         "techtree_demo_prepare": techtree_demo_prepare,
         "techtree_climb_start": techtree_climb_start,

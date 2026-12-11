@@ -54,6 +54,7 @@ provides_tools:
   - techtree_system_check
   - techtree_climb_list
   - techtree_climb_inspect
+  - techtree_skill_check
   - techtree_climb_prepare
   - techtree_demo_prepare
   - techtree_climb_start

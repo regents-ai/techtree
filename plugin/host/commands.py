@@ -49,6 +49,7 @@ PROOF_BUNDLE_INVALID = "proof_bundle_invalid"
 SLASH_USAGE: Mapping[str, str] = {
     "setup": "check whether Techtree is installed and this machine is ready",
     "climbs": "list the Climbs this build offers",
+    "check": "say whether Techtree can use a Skill — /techtree check <path>",
     "demo": "prepare Techtree Hello World, stopping before it spends",
     "status": "how a run is going — /techtree status [run-id]",
     "cancel": "stop a run — /techtree cancel <run-id>",
@@ -169,6 +170,15 @@ def _slash_climbs(services: Any, arguments: Sequence[str]) -> str:
         lines.append(f"- {reference}{f' — {title}' if title else ''}")
     lines.append("Next: ask me to show one of these Climbs in detail.")
     return "\n".join(lines)
+
+
+def _slash_check(services: Any, arguments: Sequence[str]) -> str:
+    if not arguments:
+        return "Name the Skill to check: /techtree check <path>"
+    answer = _tool(services, "techtree_skill_check", {"skill_path": arguments[0]})
+    if "error" in answer:
+        return _error_line(answer)
+    return f"{answer['report']}\nNext: ask me to prepare this Skill for a Climb."
 
 
 #: What the DataPolicy's publication terms mean in this build, shown where
@@ -471,6 +481,7 @@ def _slash_verify(services: Any, arguments: Sequence[str]) -> str:
 _SLASH_ACTIONS: Mapping[str, Callable[[Any, Sequence[str]], str]] = {
     "setup": _slash_setup,
     "climbs": _slash_climbs,
+    "check": _slash_check,
     "demo": _slash_demo,
     "status": _slash_status,
     "cancel": _slash_cancel,
@@ -608,11 +619,13 @@ CLI_VERB_NAMES: tuple[str, ...] = (
 
 #: Registered as `/techtree`: one command, one fixed grammar, any channel.
 SLASH_COMMANDS: Mapping[str, str] = {
-    SLASH_COMMAND: "Operate Techtree: setup, climbs, demo, status, result, verify"
+    SLASH_COMMAND: (
+        "Operate Techtree: setup, climbs, check, demo, status, cancel, result, verify"
+    )
 }
 
 #: The argument hint a gateway shows beside the command.
-SLASH_ARGS_HINT = "<subcommand> [run-id]"
+SLASH_ARGS_HINT = "<subcommand> [run-id or path]"
 
 
 def slash_handler(services: Any) -> Callable[[str], str]:

@@ -78,15 +78,24 @@ Techtree runs a neutral agent and a Skill-enabled agent against the
 same toy tasks, shows the measured difference, and creates a signed
 local receipt you can verify offline.
 
-This plugin is the operator surface for that: it lets Hermes inspect what a
-Climb measures, prepare a run, start it, follow it, and read the result.
+This plugin is the operator surface for that: it lets Hermes check whether
+Techtree can use a Skill, inspect what a Climb measures, prepare a run, start
+it, follow it, and read the result.
 
-## Repository experiments and Skill environments
+## Skill environments
 
-The plugin has no tools for building tasks from a repository or for creating
-an environment from a Skill. Both run through
-`regents` in a terminal, as `regents techtree forge` commands. The bundled operator
-Skill tells Hermes how to walk a person through creating an environment: ask
+The plugin has one tool for this work: looking at a Skill. Ask Hermes to check
+one of your Skills, or type `/techtree check <path>`, and Techtree says whether
+it can use that Skill as it is, and why not when it cannot. Each look keeps a
+record on your machine under `~/.regents/techtree/forge/sources/`, with a copy
+of the Skill's files when Techtree can use it; nothing in the Skill is run, no
+model is asked about it, and the look sends nothing off your machine. Its
+answer comes back into your Hermes conversation, as every answer here does.
+
+Building tasks from a repository and creating an environment from a Skill
+still run through `regents` in a terminal, as `regents techtree forge`
+commands. The bundled operator Skill tells Hermes how to walk a person through
+creating an environment: ask
 where the Skill is and never pick one, run one step at a time, show each
 review exactly as Techtree prints it, and run an approving command only after
 the person says yes to that review. Planning and building send the Skill's
@@ -218,6 +227,7 @@ In any session:
 | --- | --- |
 | `/techtree setup` | is Techtree installed, and is this machine ready? |
 | `/techtree climbs` | what this build offers |
+| `/techtree check <path>` | can Techtree use this Skill as it is? |
 | `/techtree demo` | prepare Techtree Hello World, stopping before it spends |
 | `/techtree status` | how a run is going |
 | `/techtree cancel` | stop a run |
@@ -364,9 +374,9 @@ That removes the plugin, and it leaves nothing of its own behind.
 Two things are deliberately **not** removed by either command, because they are
 not the plugin's to delete:
 
-- **Techtree's own home** — your runs, drafts, proof bundles and the evaluation
-  engine, in `~/.regents/techtree`. It belongs to regents, not to this plugin.
-  Remove regents with `uv tool uninstall regents-cli`, which removes the
+- **Techtree's own home** — your runs, drafts, proof bundles, the copies of
+  Skills it looked at, and the evaluation engine, in `~/.regents/techtree`. It
+  belongs to regents, not to this plugin. Remove regents with `uv tool uninstall regents-cli`, which removes the
   `regents` command for every Regents site and not only Techtree, and delete
   that home if you want it gone.
 - **Anything held by your model provider.** An evaluated run sends its tasks
