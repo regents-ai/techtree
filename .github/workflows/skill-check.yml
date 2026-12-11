@@ -1,0 +1,54 @@
+name: Skill Check
+
+# Runs Techtree's own Skill Check on its published example, the way any Skill
+# author's repository would, so a change to the check that breaks the fingerprint
+# or the result page fails here first.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skill-check/**"
+      - ".github/workflows/skill-check.yml"
+  pull_request:
+    paths:
+      - "skill-check/**"
+      - ".github/workflows/skill-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the example Skill against its measured result
+        uses: ./skill-check
+        with:
+          skill: skill-check/example/tdd
+          evidence: skill-check/example/comparison.json
+          fail-on: regressed,stale,missing
+
+      - name: Check the result page carries the same example
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import re
+
+          page = pathlib.Path("skill-check/viewer/index.html").read_text(encoding="utf-8")
+          built_in = re.search(
+              r'<script type="application/json" id="example">(.*?)</script>', page, re.S
+          )
+          assert built_in, "the result page has no built-in example"
+          example = pathlib.Path("skill-check/example/comparison.json").read_text(encoding="utf-8")
+          assert json.loads(built_in.group(1)) == json.loads(example), (
+              "the result page's built-in example differs from "
+              "skill-check/example/comparison.json"
+          )
+          PY

@@ -75,6 +75,22 @@ Techtree publishes **`49` verified Factory Experiment receipts** and public Skil
 - **Public Hosted Improved Skills ([`skill-uplifts/`](skill-uplifts/README.md)):** Reproducible winning `SKILL.md` artifacts and `UPLIFT.md` provenance hosted directly in this repo for [React Best Practices (`54% → 71%`)](skill-uplifts/react-best-practices/), [Supabase Postgres Best Practices (`50% → 91%`)](skill-uplifts/supabase-postgres-best-practices/), [React Composition Patterns (`65% → 95%`)](skill-uplifts/vercel-composition-patterns/), [Dependabot (`35% → 81%`)](skill-uplifts/dependabot/), and [Gitmoji (`68% → 85%`)](skill-uplifts/gitmoji/) (all evaluated on `nemotron-3-nano:4b` held-out exact-match suites), with full per-case JSON reports via `/techtree/train.json`.
 - **Campaigns 4–11 Multi-Lane Proof (`16,126+` Scored Trials):** Across 10 open models (`4B`–`32B-Thinking`) and live `prime-rl` runs, distilled 4B–14B specialists beat `Qwen3-32B-AWQ` on `regents/payment-terms` (`98.4%`, `12×` fewer tokens, `23×` lower latency), `dependabot` (`91.23%`, `11.1×` faster), and Text-to-SQL (`+10.00 pp`); `Repo2RLEnv` mined real git-history `encode/httpx` and `tiangolo/fastapi` suites with `100%` sealed-Docker parity; `Chronos-3-Large` + ACI-CQR cut electricity forecasting CRPS `-40.90%` on `Salesforce/GiftEval`; and multi-turn RL lifted `Qwen3-4B` `7.5×` on unseen 10-turn episodes (`2.78% → 20.83%`, `p = 2.97e-04`).
 
+## Skill Check
+
+A free, read-only check for any Skill folder: is it well formed, is this computer ready to test it, and is its measured result still for this exact version. No account, and nothing to install first beyond `uv`.
+
+```sh
+uv run https://raw.githubusercontent.com/regents-ai/techtree/main/skill-check/skill_check.py path/to/your-skill
+```
+
+The same check runs as a GitHub step on every change to a Skill (`uses: regents-ai/techtree/skill-check@main`) and as a Claude Code plugin:
+
+```text
+/plugin install techtree-skill-check --marketplace regents-ai/techtree
+```
+
+A single-page result viewer shows any Techtree comparison and opens with a real example. See [`skill-check/`](skill-check/README.md).
+
 ## Quickstart
 
 `regents-cli` (`2.0.2+`) is a **Python package on PyPI** (not npm), requiring Python 3.12–3.14 and `uv`.
@@ -122,6 +138,7 @@ regents techtree proof verify path/to/result-bundle
 
 | Folder | Holds |
 | --- | --- |
+| [`skill-check/`](skill-check/README.md) | The free Skill Check: one read-only script, its GitHub step, its Claude Code plugin, and the single-page result viewer. |
 | [`skill-uplifts/`](skill-uplifts/README.md) | Public hosted improved `SKILL.md` artifacts and `UPLIFT.md` provenance from Techtree held-out benchmarks. |
 | [`factory/`](factory/README.md) | Service architecture, evaluation specs, and verified experiment recipes. |
 | [`plugin/`](plugin/README.md) | The Hermes plugin for running Techtree from an agent conversation. |

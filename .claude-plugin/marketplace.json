@@ -1,0 +1,15 @@
+{
+  "name": "techtree",
+  "description": "Tools from Techtree for testing whether a Skill improves an agent.",
+  "owner": {
+    "name": "Techtree",
+    "url": "https://regents.sh/techtree"
+  },
+  "plugins": [
+    {
+      "name": "techtree-skill-check",
+      "source": "./skill-check",
+      "description": "Check an agent Skill before you rely on it: is it well formed, is this computer ready to test it, and is its measured result still for this version."
+    }
+  ]
+}

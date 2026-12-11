@@ -1,0 +1,1681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="See whether an agent Skill helped: the same tasks, run with and without it, compared pair by pair.">
+<title>Skill Check | Techtree</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Geist Serif", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+  --ring-width: 2px;
+  --ring-offset: 2px;
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gutter: var(--space-2);
+
+  --color-bg: #F3F5EF;
+  --color-surface: #FAFBF7;
+  --color-surface-elevated: #FFFFFF;
+  --color-fg: #0F1B14;
+  --color-accent: #C8F25C;
+  --color-button: #0F1B14;
+  --color-fg-on-button: #C8F25C;
+  --color-success: #145C3B;
+  --color-error: #9C2525;
+  --color-warning: #754600;
+  --color-focus: #1E6B45;
+  --color-chart-line: #238450;
+  --color-surface-sunken: color-mix(in oklab, var(--color-fg) 4%, var(--color-bg));
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / .06), 0 1px 3px oklch(0% 0 0 / .04);
+  --shadow-md: 0 6px 16px -4px oklch(0% 0 0 / .12), 0 2px 4px oklch(0% 0 0 / .06);
+  --shadow-lg: 0 24px 48px -12px oklch(0% 0 0 / .22), 0 8px 16px -4px oklch(0% 0 0 / .08);
+
+  --color-fg-muted: color-mix(in srgb, var(--color-fg) 65%, var(--color-bg));
+  --color-surface-hover: color-mix(in oklab, var(--color-fg) 6%, var(--color-surface-elevated));
+  --color-border-strong: color-mix(in oklab, var(--color-fg) 52%, var(--color-surface));
+  --hairline: color-mix(in oklch, var(--color-fg) 14%, transparent);
+  --hairline-strong: color-mix(in oklch, var(--color-fg) 26%, transparent);
+  --color-success-tint: color-mix(in oklab, var(--color-success) 14%, var(--color-surface));
+  --color-error-tint: color-mix(in oklab, var(--color-error) 14%, var(--color-surface));
+  --color-warning-tint: color-mix(in oklab, var(--color-warning) 14%, var(--color-surface));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0D1611;
+    --color-surface: #142019;
+    --color-surface-elevated: #1B2A21;
+    --color-fg: #E4EEE6;
+    --color-button: #C8F25C;
+    --color-fg-on-button: #0D1611;
+    --color-success: #7ED8A9;
+    --color-error: #FF9B8F;
+    --color-warning: #F5C16C;
+    --color-focus: #C8F25C;
+    --color-chart-line: #C8F25C;
+    --color-surface-sunken: color-mix(in oklab, black 25%, var(--color-bg));
+    --shadow-sm: 0 1px 2px oklch(0% 0 0 / .18), 0 1px 3px oklch(0% 0 0 / .12);
+    --shadow-md: 0 6px 16px -4px oklch(0% 0 0 / .34), 0 2px 4px oklch(0% 0 0 / .18);
+    --shadow-lg: 0 24px 48px -12px oklch(0% 0 0 / .6), 0 8px 16px -4px oklch(0% 0 0 / .24);
+  }
+}
+
+@media (min-width: 720px) {
+  :root { --gutter: var(--space-4); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p, dl, dd { margin: 0; }
+
+:focus-visible {
+  outline: var(--ring-width) solid var(--color-focus);
+  outline-offset: var(--ring-offset);
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.shell {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.muted { color: var(--color-fg-muted); }
+
+/* Bar */
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 40px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.brand__mark {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-fg) 18%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.actions__buttons {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.hint {
+  font-size: 0.8125rem;
+  color: var(--color-fg-muted);
+}
+
+.button {
+  appearance: none;
+  min-block-size: 40px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.button--primary {
+  background: var(--color-button);
+  color: var(--color-fg-on-button);
+}
+
+.button--secondary {
+  background: var(--color-surface-elevated);
+  color: var(--color-fg);
+  border-color: var(--hairline-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.button--quiet {
+  background: transparent;
+  color: var(--color-fg);
+}
+
+@media (hover: hover) {
+  .button--primary:hover { background: color-mix(in oklab, var(--color-button) 90%, var(--color-fg-on-button)); }
+  .button--secondary:hover, .button--quiet:hover, .copy:hover { background: var(--color-surface-hover); }
+}
+
+/* Pills */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid color-mix(in oklab, currentColor 24%, transparent);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: "";
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill--sm { padding: 1px 8px; font-size: 0.75rem; line-height: 1.125rem; }
+.pill--md { padding: 3px 10px; font-size: 0.8125rem; line-height: 1.125rem; }
+.pill--lg { padding: 6px 16px 6px 14px; gap: 8px; font-size: 1.0625rem; line-height: 1.5rem; }
+.pill--lg::before { inline-size: 8px; block-size: 8px; }
+
+.tone-good { color: var(--color-success); background: var(--color-success-tint); }
+.tone-bad { color: var(--color-error); background: var(--color-error-tint); }
+.tone-warn { color: var(--color-warning); background: var(--color-warning-tint); }
+.tone-neutral { color: var(--color-fg-muted); background: var(--color-surface-sunken); }
+
+/* Result */
+
+.fresh { animation: arrive var(--duration-base) var(--ease-out); }
+
+@keyframes arrive {
+  from { opacity: 0; }
+}
+
+.noscript {
+  margin-block: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-tint);
+  color: var(--color-warning);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4) var(--space-1);
+}
+
+.hero__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px var(--space-3);
+}
+
+.hero__name {
+  min-inline-size: 0;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.hero__summary {
+  max-inline-size: 62ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+}
+
+.source {
+  max-inline-size: 100%;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  overflow-wrap: anywhere;
+}
+
+.section { margin-block-start: var(--space-7); }
+
+.section__title {
+  margin-block-end: var(--space-2);
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.card {
+  padding: var(--space-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.caption {
+  margin-block-end: 12px;
+  font-size: 0.8125rem;
+  color: var(--color-fg-muted);
+}
+
+/* Scores */
+
+.meters {
+  display: grid;
+  gap: 14px;
+}
+
+.meter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 4rem;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.meter-row--total {
+  margin-block-start: 14px;
+  padding-block-start: 14px;
+  border-block-start: 1px dashed var(--hairline);
+}
+
+.meter-who {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.meter-label { font-weight: 500; }
+
+.meter-skill {
+  font-size: 0.8125rem;
+  color: var(--color-fg-muted);
+  overflow-wrap: anywhere;
+}
+
+.meter-track {
+  block-size: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.meter-fill {
+  block-size: 100%;
+  inline-size: 0;
+  border-radius: inherit;
+}
+
+.meter-fill--baseline { background: var(--color-border-strong); }
+.meter-fill--candidate { background: var(--color-chart-line); }
+
+.meter-value {
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.meter-row--total .meter-value { font-weight: 600; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.figure { min-inline-size: 0; }
+
+.figure__label {
+  font-size: 0.8125rem;
+  color: var(--color-fg-muted);
+}
+
+.figure__value {
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Parts */
+
+.parts {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-7);
+}
+
+@media (min-width: 720px) {
+  .parts { grid-template-columns: 1fr 1fr; }
+}
+
+.part {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.part--decides {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.part__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.part__title {
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+}
+
+.part__note {
+  font-size: 0.9375rem;
+  color: var(--color-fg-muted);
+}
+
+.part__note strong {
+  font-weight: 500;
+  color: var(--color-fg);
+}
+
+.part-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+  gap: var(--space-1);
+  padding: 12px var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+
+.part-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  gap: 12px;
+}
+
+.part-counts .figure__value { font-size: 1rem; }
+
+/* Tables */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.tasks { min-inline-size: 38rem; }
+
+th, td {
+  padding: 12px var(--space-2);
+  border-block-end: 1px solid var(--hairline);
+  text-align: start;
+  vertical-align: middle;
+}
+
+thead th {
+  padding-block: 10px;
+  background: var(--color-surface-sunken);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-fg-muted);
+}
+
+tbody tr:last-child > * { border-block-end: 0; }
+tbody th { font-weight: 500; }
+
+.num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.task-id {
+  min-inline-size: 12rem;
+  max-inline-size: 24rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.part-held { font-weight: 500; }
+
+.empty {
+  padding-block: var(--space-3);
+  text-align: center;
+  color: var(--color-fg-muted);
+}
+
+/* Limits */
+
+.limits {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.limit__title {
+  margin-block-end: var(--space-1);
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+}
+
+.limit__list {
+  display: grid;
+  gap: var(--space-1);
+  max-inline-size: 70ch;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.limit__task { margin-inline-end: var(--space-1); }
+
+.limit__none { color: var(--color-fg-muted); }
+
+/* Records */
+
+.kvs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  column-gap: var(--space-4);
+}
+
+.kv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  min-inline-size: 0;
+  padding-block: 10px;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.kv--wide {
+  grid-column: 1 / -1;
+  border-block-start: 0;
+}
+
+.kv__label {
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+}
+
+.kv__value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.copy {
+  min-inline-size: 5.75rem;
+  padding: 4px 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-elevated);
+  color: var(--color-fg);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+/* Footer, drop target, notices */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-8);
+  padding-block: var(--space-3) var(--space-6);
+  border-block-start: 1px solid var(--hairline);
+  font-size: 0.875rem;
+}
+
+.footer a {
+  color: var(--color-fg-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.footer a:hover {
+  color: var(--color-fg);
+  text-decoration: underline;
+}
+
+.drop {
+  position: fixed;
+  inset: 12px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  background: color-mix(in oklab, var(--color-bg) 92%, transparent);
+  font-size: 1.125rem;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.notices {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: var(--space-2);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--space-2);
+  pointer-events: none;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px var(--space-2);
+  max-inline-size: 36rem;
+  padding: 12px 12px 12px var(--space-2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+}
+
+.notice__text { flex: 1 1 16rem; }
+
+@media (max-width: 480px) {
+  .card { padding: 20px var(--space-2); }
+  .meter-row { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 3.5rem; gap: 12px; }
+  .meter-value { font-size: 1.125rem; }
+  .kv { flex-direction: column; align-items: stretch; }
+  .kv__value { justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh { animation: none; }
+  .button, .copy { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="bar">
+    <p class="brand"><span class="brand__mark" aria-hidden="true"></span>Skill Check</p>
+    <div class="actions">
+      <div class="actions__buttons">
+        <button type="button" class="button button--secondary" id="show-example">Example</button>
+        <button type="button" class="button button--primary" id="open" aria-describedby="private">Open</button>
+      </div>
+      <p class="hint" id="private">Stays on your device</p>
+      <input type="file" id="file" accept=".json,application/json" aria-label="Result file" hidden>
+    </div>
+  </header>
+
+  <main id="result">
+    <noscript><p class="noscript">Turn on JavaScript to see this result.</p></noscript>
+
+    <section class="hero" aria-labelledby="skill-name">
+      <div class="hero__head">
+        <h1 class="hero__name" id="skill-name">—</h1>
+        <span class="pill pill--lg tone-neutral" id="verdict">—</span>
+      </div>
+      <p class="hero__summary" id="summary">—</p>
+      <p class="hero__meta"><time id="date">—</time><span class="source" id="source">—</span></p>
+    </section>
+
+    <section class="section" aria-labelledby="scores-title">
+      <h2 class="section__title" id="scores-title">Scores</h2>
+      <div class="card">
+        <p class="caption">Mean reward</p>
+        <div class="meters" id="meters"></div>
+        <div class="meter-row meter-row--total">
+          <span class="meter-label">Difference</span>
+          <span></span>
+          <span class="meter-value" id="difference">—</span>
+        </div>
+        <dl class="stats" id="score-stats"></dl>
+      </div>
+    </section>
+
+    <div class="parts">
+      <section class="card part part--decides" aria-labelledby="held-out-title">
+        <div class="part__head">
+          <h2 class="part__title" id="held-out-title">Held-out</h2>
+          <span class="pill pill--md tone-neutral" id="held-out-verdict">—</span>
+        </div>
+        <p class="part__note">Kept back while the Skill was revised. <strong>This part decides.</strong></p>
+        <dl class="part-figures" id="held-out-figures"></dl>
+        <dl class="part-counts" id="held-out-counts"></dl>
+      </section>
+      <section class="card part" aria-labelledby="study-title">
+        <div class="part__head">
+          <h2 class="part__title" id="study-title">Study</h2>
+          <span class="pill pill--md tone-neutral" id="study-verdict">—</span>
+        </div>
+        <p class="part__note">Open while the Skill was revised.</p>
+        <dl class="part-figures" id="study-figures"></dl>
+        <dl class="part-counts" id="study-counts"></dl>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="tasks-title">
+      <h2 class="section__title" id="tasks-title">Tasks</h2>
+      <div class="table-wrap" role="region" aria-labelledby="tasks-title" tabindex="0">
+        <table class="tasks">
+          <thead>
+            <tr>
+              <th scope="col">Task</th>
+              <th scope="col">Part</th>
+              <th scope="col" class="num">Attempt</th>
+              <th scope="col" class="num">Baseline</th>
+              <th scope="col" class="num">Candidate</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody id="task-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="effort-title">
+      <h2 class="section__title" id="effort-title">Effort</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Measure</span></th>
+              <th scope="col" class="num">Baseline</th>
+              <th scope="col" class="num">Candidate</th>
+            </tr>
+          </thead>
+          <tbody id="effort-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="limits-title">
+      <h2 class="section__title" id="limits-title">Limits</h2>
+      <div class="card limits" id="limits"></div>
+    </section>
+
+    <section class="section" aria-labelledby="records-title">
+      <h2 class="section__title" id="records-title">Records</h2>
+      <div class="card"><dl class="kvs" id="ids"></dl></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="https://regents.sh/techtree" target="_blank" rel="noopener">Techtree</a>
+    <a href="https://regents.sh/techtree/docs/run-locally" target="_blank" rel="noopener">Run locally</a>
+  </footer>
+</div>
+
+<div class="drop" id="drop" hidden><p>Drop to open</p></div>
+<div class="notices" id="notices" aria-live="assertive"></div>
+
+<script type="application/json" id="example">
+{
+  "baseline": {
+    "agent_seconds": 483.7952147499891,
+    "api_calls": 41,
+    "attempts_graded": 6,
+    "attempts_planned": 6,
+    "attempts_recorded": 6,
+    "cost_statuses": [
+      "included"
+    ],
+    "cost_usd": 0.0,
+    "mean_reward": 0.5,
+    "run_id": "forgerun_38972df2d297496191df1f9777681cfe",
+    "state": "completed",
+    "total_tokens": 338454
+  },
+  "baseline_run_id": "forgerun_38972df2d297496191df1f9777681cfe",
+  "baseline_skill": null,
+  "candidate": {
+    "agent_seconds": 552.3107351250947,
+    "api_calls": 95,
+    "attempts_graded": 6,
+    "attempts_planned": 6,
+    "attempts_recorded": 6,
+    "cost_statuses": [
+      "included"
+    ],
+    "cost_usd": 0.0,
+    "mean_reward": 1.0,
+    "run_id": "forgerun_359e5ef523144b81b2c8feca4674ddf9",
+    "state": "completed",
+    "total_tokens": 1026256
+  },
+  "candidate_run_id": "forgerun_359e5ef523144b81b2c8feca4674ddf9",
+  "candidate_skill": {
+    "digest": "sha256:7dc0ee968fc1f3717b653a11b172f4c89b080edb0d4290d61b21135ffad14099",
+    "name": "tdd"
+  },
+  "comparability": {
+    "allowed_differences": [
+      "/arm",
+      "/skill"
+    ],
+    "baseline_configuration_digest": "sha256:cfc869b43d11c00ba20caf04e57ed4f86df5cc27b46e28b9fd129926342a6a23",
+    "candidate_configuration_digest": "sha256:7bbdd821894e55f14c2d0d8112edef68c99d642e05edca46d61c329ab996ccce",
+    "controlled": true,
+    "differences": [
+      {
+        "baseline": "baseline",
+        "candidate": "candidate",
+        "pointer": "/arm"
+      },
+      {
+        "baseline": null,
+        "candidate": {
+          "exposure": "preloaded",
+          "files": [
+            {
+              "digest": "sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+              "media_type": "text/plain",
+              "path": "LICENSE.txt",
+              "size": 1068
+            },
+            {
+              "digest": "sha256:cb01f66bebfaa25fa1f88e6b7e769cd9fd9f35b1120b8563749820738814c927",
+              "media_type": "text/markdown",
+              "path": "SKILL.md",
+              "size": 3549
+            },
+            {
+              "digest": "sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+              "media_type": "application/yaml",
+              "path": "agents/openai.yaml",
+              "size": 87
+            },
+            {
+              "digest": "sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+              "media_type": "text/markdown",
+              "path": "mocking.md",
+              "size": 1481
+            },
+            {
+              "digest": "sha256:859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
+              "media_type": "text/markdown",
+              "path": "tests.md",
+              "size": 2214
+            }
+          ],
+          "name": "tdd",
+          "root_digest": "sha256:7dc0ee968fc1f3717b653a11b172f4c89b080edb0d4290d61b21135ffad14099"
+        },
+        "pointer": "/skill"
+      }
+    ],
+    "violations": []
+  },
+  "comparison_id": "forgecmp_93a35d063f2b45d9b551f13ab6f4f0f9",
+  "complete": true,
+  "consistency": [
+    {
+      "losses": 0,
+      "task_id": "task_reroute-public-seam_1c0dc930",
+      "ties": 1,
+      "unresolved": 0,
+      "went_both_ways": false,
+      "wins": 0
+    },
+    {
+      "losses": 0,
+      "task_id": "task_shipping-oracle_1c0dc930",
+      "ties": 1,
+      "unresolved": 0,
+      "went_both_ways": false,
+      "wins": 0
+    },
+    {
+      "losses": 0,
+      "task_id": "task_exchange-rate-boundary_1c0dc930",
+      "ties": 0,
+      "unresolved": 0,
+      "went_both_ways": false,
+      "wins": 1
+    },
+    {
+      "losses": 0,
+      "task_id": "task_deactivate-account-interface_1c0dc930",
+      "ties": 0,
+      "unresolved": 0,
+      "went_both_ways": false,
+      "wins": 1
+    },
+    {
+      "losses": 0,
+      "task_id": "task_theater-cents-adr_1c0dc930",
+      "ties": 1,
+      "unresolved": 0,
+      "went_both_ways": false,
+      "wins": 0
+    },
+    {
+      "losses": 0,
+      "task_id": "task_retry-backoff-boundary_1c0dc930",
+      "ties": 0,
+      "unresolved": 0,
+      "went_both_ways": false,
+      "wins": 1
+    }
+  ],
+  "created_at": "2026-09-27T06:53:14.502735Z",
+  "held_out": {
+    "baseline_mean_reward": 0.6666666666666666,
+    "candidate_mean_reward": 1.0,
+    "complete": true,
+    "losses": 0,
+    "mean_delta": 0.3333333333333333,
+    "pairs_graded": 3,
+    "pairs_planned": 3,
+    "task_ids": [
+      "task_reroute-public-seam_1c0dc930",
+      "task_shipping-oracle_1c0dc930",
+      "task_retry-backoff-boundary_1c0dc930"
+    ],
+    "ties": 2,
+    "unresolved": 0,
+    "verdict": "improved",
+    "wins": 1
+  },
+  "losses": 0,
+  "mean_delta": 0.5,
+  "not_established": [
+    "which model the provider actually served: Hermes' usage report is the only witness, and it is self-reported",
+    "that the Hermes executable is unmodified: its version is what it prints",
+    "the provider's sampling settings: Hermes exposes no temperature or seed, so every attempt uses the provider's default"
+  ],
+  "pairs": [
+    {
+      "attempt": 1,
+      "baseline_outcome": "graded",
+      "baseline_reward": 1.0,
+      "candidate_outcome": "graded",
+      "candidate_reward": 1.0,
+      "delta": 0.0,
+      "result": "tie",
+      "task_id": "task_reroute-public-seam_1c0dc930"
+    },
+    {
+      "attempt": 1,
+      "baseline_outcome": "graded",
+      "baseline_reward": 1.0,
+      "candidate_outcome": "graded",
+      "candidate_reward": 1.0,
+      "delta": 0.0,
+      "result": "tie",
+      "task_id": "task_shipping-oracle_1c0dc930"
+    },
+    {
+      "attempt": 1,
+      "baseline_outcome": "graded",
+      "baseline_reward": 0.0,
+      "candidate_outcome": "graded",
+      "candidate_reward": 1.0,
+      "delta": 1.0,
+      "result": "win",
+      "task_id": "task_exchange-rate-boundary_1c0dc930"
+    },
+    {
+      "attempt": 1,
+      "baseline_outcome": "graded",
+      "baseline_reward": 0.0,
+      "candidate_outcome": "graded",
+      "candidate_reward": 1.0,
+      "delta": 1.0,
+      "result": "win",
+      "task_id": "task_deactivate-account-interface_1c0dc930"
+    },
+    {
+      "attempt": 1,
+      "baseline_outcome": "graded",
+      "baseline_reward": 1.0,
+      "candidate_outcome": "graded",
+      "candidate_reward": 1.0,
+      "delta": 0.0,
+      "result": "tie",
+      "task_id": "task_theater-cents-adr_1c0dc930"
+    },
+    {
+      "attempt": 1,
+      "baseline_outcome": "graded",
+      "baseline_reward": 0.0,
+      "candidate_outcome": "graded",
+      "candidate_reward": 1.0,
+      "delta": 1.0,
+      "result": "win",
+      "task_id": "task_retry-backoff-boundary_1c0dc930"
+    }
+  ],
+  "pairs_graded": 6,
+  "pairs_planned": 6,
+  "regressions": [],
+  "repetitions": 1,
+  "schema_version": "techtree.forge-comparison.v1alpha5",
+  "source_skill": {
+    "digest": "sha256:7dc0ee968fc1f3717b653a11b172f4c89b080edb0d4290d61b21135ffad14099",
+    "name": "tdd"
+  },
+  "study": {
+    "baseline_mean_reward": 0.3333333333333333,
+    "candidate_mean_reward": 1.0,
+    "complete": true,
+    "losses": 0,
+    "mean_delta": 0.6666666666666666,
+    "pairs_graded": 3,
+    "pairs_planned": 3,
+    "task_ids": [
+      "task_exchange-rate-boundary_1c0dc930",
+      "task_deactivate-account-interface_1c0dc930",
+      "task_theater-cents-adr_1c0dc930"
+    ],
+    "ties": 1,
+    "unresolved": 0,
+    "verdict": "improved",
+    "wins": 2
+  },
+  "summary": "Improved with the Skill. Over 6 graded pairs, tdd won 3, lost 0 and tied 3; mean reward 0.50 without it and 1.00 with it (+0.50). One attempt per task; consistency across attempts was not measured. On the held-out tasks alone: improved with the Skill, 1 won, 0 lost and 2 tied of 3 planned pairs.",
+  "tasks_from": {
+    "collection_digest": "sha256:5ce52d4aa2b5ba23ffdc5e7982a508b7ad9bc938f7f46a1b06feb324a7bab808",
+    "collection_id": "forgecol_ffa133338756407eba327098051f996c",
+    "kind": "collection",
+    "membership_digest": "sha256:131c60f49239d2fc8dacb4d6aee3671bae73fe7b626eb86e6990f1dccc625031",
+    "version": 1
+  },
+  "ties": 3,
+  "unresolved": 0,
+  "verdict": "improved",
+  "wins": 3
+}
+</script>
+
+<script id="logic">
+"use strict";
+
+const SCHEMA = "techtree.forge-comparison.v1alpha5";
+const DASH = "—";
+const NOT_READABLE = "This file is not a Techtree result this page can read.";
+const MISSING_PARTS = "This result is missing parts this page needs.";
+const LINK_FAILED = "The linked result could not be opened, so the example is showing.";
+const HELD_OUT = "Held-out";
+const STUDY = "Study";
+const PART_ORDER = [HELD_OUT, STUDY];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const COUNT = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const UNKNOWN = Object.freeze({ word: DASH, tone: "neutral" });
+
+const VERDICTS = new Map([
+  ["improved", { word: "Improved", tone: "good" }],
+  ["regressed", { word: "Regressed", tone: "bad" }],
+  ["no_difference", { word: "No difference", tone: "neutral" }],
+  ["mixed", { word: "Mixed", tone: "warn" }],
+  ["inconclusive", { word: "Inconclusive", tone: "warn" }],
+]);
+
+const RESULTS = new Map([
+  ["win", { word: "Win", tone: "good" }],
+  ["loss", { word: "Loss", tone: "bad" }],
+  ["tie", { word: "Tie", tone: "neutral" }],
+  ["unresolved", { word: "Unresolved", tone: "warn" }],
+]);
+
+const OUTCOMES = new Map([
+  ["agent_timed_out", "Timed out"],
+  ["agent_failed", "Failed"],
+  ["outputs_rejected", "Rejected"],
+  ["verifier_timed_out", "Check timed out"],
+  ["no_verdict", "Ungraded"],
+]);
+
+function isObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isText(value) {
+  return typeof value === "string" && value.trim() !== "";
+}
+
+function list(value) {
+  return Array.isArray(value) ? value : [];
+}
+
+function num(value) {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function text(value) {
+  return isText(value) ? value : DASH;
+}
+
+function reward(value) {
+  const n = num(value);
+  return n === null ? DASH : n.toFixed(2);
+}
+
+function signed(value) {
+  const n = num(value);
+  if (n === null) return DASH;
+  const size = Math.abs(n).toFixed(2);
+  if (size === "0.00") return size;
+  return (n > 0 ? "+" : "−") + size;
+}
+
+function count(value) {
+  const n = num(value);
+  return n === null ? DASH : COUNT.format(n);
+}
+
+function ofPlanned(done, planned) {
+  return num(done) === null || num(planned) === null ? DASH : `${count(done)} of ${count(planned)}`;
+}
+
+function duration(seconds) {
+  const n = num(seconds);
+  if (n === null || n < 0) return DASH;
+  const total = Math.round(n);
+  const minutes = Math.floor(total / 60);
+  const rest = total % 60;
+  return minutes === 0 ? `${rest} s` : `${minutes} min ${rest} s`;
+}
+
+function dateView(value) {
+  const time = typeof value === "string" ? Date.parse(value) : NaN;
+  if (Number.isNaN(time)) return { text: DASH, iso: null };
+  const day = new Date(time);
+  return {
+    text: `${day.getUTCDate()} ${MONTHS[day.getUTCMonth()]} ${day.getUTCFullYear()}`,
+    iso: day.toISOString(),
+  };
+}
+
+function shortId(value) {
+  if (!isText(value)) return DASH;
+  const cut = Math.max(value.lastIndexOf(":"), value.lastIndexOf("_")) + 1;
+  const tail = value.slice(cut);
+  return tail.length > 12 ? `${value.slice(0, cut)}${tail.slice(0, 4)}…${tail.slice(-4)}` : value;
+}
+
+function share(value) {
+  const n = num(value);
+  return n === null ? 0 : Math.min(1, Math.max(0, n));
+}
+
+function verdictView(value) {
+  return VERDICTS.get(value) ?? UNKNOWN;
+}
+
+function problemWith(data) {
+  if (!isObject(data) || data.schema_version !== SCHEMA) return NOT_READABLE;
+  const usable =
+    VERDICTS.has(data.verdict) &&
+    typeof data.summary === "string" &&
+    isObject(data.candidate_skill) &&
+    typeof data.candidate_skill.name === "string" &&
+    isObject(data.baseline) &&
+    isObject(data.candidate) &&
+    isObject(data.held_out) &&
+    isObject(data.study) &&
+    Array.isArray(data.pairs);
+  return usable ? null : MISSING_PARTS;
+}
+
+function readResult(source) {
+  let data;
+  try {
+    data = JSON.parse(source);
+  } catch {
+    return { problem: NOT_READABLE };
+  }
+  const problem = problemWith(data);
+  return problem ? { problem } : { result: data };
+}
+
+function readLink(address) {
+  try {
+    const url = new URL(address);
+    return url.protocol === "https:" ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function baselineName(r) {
+  if (r.baseline_skill === null) return "No Skill";
+  return isObject(r.baseline_skill) ? text(r.baseline_skill.name) : DASH;
+}
+
+function heroView(r) {
+  return {
+    name: text(r.candidate_skill.name),
+    verdict: verdictView(r.verdict),
+    summary: text(r.summary),
+    date: dateView(r.created_at),
+  };
+}
+
+function tally(source) {
+  return [
+    { label: "Wins", value: count(source.wins) },
+    { label: "Losses", value: count(source.losses) },
+    { label: "Ties", value: count(source.ties) },
+    { label: "Unresolved", value: count(source.unresolved) },
+    { label: "Pairs", value: ofPlanned(source.pairs_graded, source.pairs_planned) },
+  ];
+}
+
+function scoresView(r) {
+  const repetitions = num(r.repetitions);
+  return {
+    sides: [
+      { key: "baseline", label: "Baseline", skill: baselineName(r), value: reward(r.baseline.mean_reward), share: share(r.baseline.mean_reward) },
+      { key: "candidate", label: "Candidate", skill: text(r.candidate_skill.name), value: reward(r.candidate.mean_reward), share: share(r.candidate.mean_reward) },
+    ],
+    difference: signed(r.mean_delta),
+    stats: [
+      ...tally(r),
+      { label: "Attempts", value: repetitions === null ? DASH : `${count(repetitions)} per task` },
+    ],
+  };
+}
+
+function partView(part) {
+  return {
+    verdict: verdictView(part.verdict),
+    figures: [
+      { label: "Baseline", value: reward(part.baseline_mean_reward) },
+      { label: "Candidate", value: reward(part.candidate_mean_reward) },
+      { label: "Difference", value: signed(part.mean_delta) },
+    ],
+    counts: tally(part),
+  };
+}
+
+function sideView(value, outcome) {
+  if (num(value) !== null) return { text: reward(value), muted: false };
+  return { text: OUTCOMES.get(outcome) ?? DASH, muted: true };
+}
+
+function partRank(part) {
+  const rank = PART_ORDER.indexOf(part);
+  return rank === -1 ? PART_ORDER.length : rank;
+}
+
+function taskRows(r) {
+  const heldOut = new Set(list(r.held_out.task_ids));
+  const study = new Set(list(r.study.task_ids));
+  const partOf = (id) => (heldOut.has(id) ? HELD_OUT : study.has(id) ? STUDY : DASH);
+  return list(r.pairs)
+    .filter(isObject)
+    .map((pair) => ({
+      task: text(pair.task_id),
+      part: partOf(pair.task_id),
+      attempt: count(pair.attempt),
+      baseline: sideView(pair.baseline_reward, pair.baseline_outcome),
+      candidate: sideView(pair.candidate_reward, pair.candidate_outcome),
+      result: RESULTS.get(pair.result) ?? UNKNOWN,
+    }))
+    .sort((a, b) => partRank(a.part) - partRank(b.part));
+}
+
+function effortRows(r) {
+  return [
+    { label: "Time", baseline: duration(r.baseline.agent_seconds), candidate: duration(r.candidate.agent_seconds) },
+    { label: "Model calls", baseline: count(r.baseline.api_calls), candidate: count(r.candidate.api_calls) },
+    { label: "Tokens", baseline: count(r.baseline.total_tokens), candidate: count(r.candidate.total_tokens) },
+  ];
+}
+
+function attemptWords(value) {
+  const numbers = list(value).filter(Number.isInteger);
+  if (numbers.length === 0) return null;
+  if (numbers.length === 1) return `attempt ${numbers[0]}`;
+  return `attempts ${numbers.slice(0, -1).join(", ")} and ${numbers[numbers.length - 1]}`;
+}
+
+function regressionLine(regression) {
+  const lost = attemptWords(regression.attempts_lost);
+  const won = attemptWords(regression.attempts_won);
+  const line = [lost && `lost ${lost}`, won && `won ${won}`].filter(Boolean).join(", ");
+  return line === "" ? DASH : line[0].toUpperCase() + line.slice(1);
+}
+
+function limitGroups(r) {
+  const comparability = isObject(r.comparability) ? r.comparability : {};
+  return [
+    { label: "Unproven", items: list(r.not_established).filter(isText).map((line) => ({ text: line })) },
+    {
+      label: "Regressions",
+      items: list(r.regressions).filter(isObject).map((item) => ({ task: text(item.task_id), text: regressionLine(item) })),
+    },
+    { label: "Differences", items: list(comparability.violations).filter(isText).map((line) => ({ text: line })) },
+  ];
+}
+
+function setupView(r) {
+  const controlled = isObject(r.comparability) ? r.comparability.controlled : null;
+  if (controlled === true) return { word: "Same apart from the Skill", tone: "good" };
+  if (controlled === false) return { word: "Differs beyond the Skill", tone: "warn" };
+  return UNKNOWN;
+}
+
+function idRow(label, value) {
+  return { label, short: shortId(value), full: isText(value) ? value : null };
+}
+
+function recordRows(r) {
+  const comparability = isObject(r.comparability) ? r.comparability : {};
+  const tasks = isObject(r.tasks_from) ? r.tasks_from : {};
+  const base = r.baseline_skill;
+  return [
+    idRow("Skill", r.candidate_skill.digest),
+    base === null ? { label: "Baseline Skill", short: "None", full: null } : idRow("Baseline Skill", isObject(base) ? base.digest : null),
+    idRow("Task set", tasks.collection_id),
+    idRow("Set fingerprint", tasks.collection_digest),
+    idRow("Task list", tasks.membership_digest),
+    idRow("Comparison", r.comparison_id),
+    idRow("Baseline run", r.baseline_run_id),
+    idRow("Candidate run", r.candidate_run_id),
+    idRow("Baseline setup", comparability.baseline_configuration_digest),
+    idRow("Candidate setup", comparability.candidate_configuration_digest),
+  ];
+}
+</script>
+
+<script>
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+const resultView = byId("result");
+const notices = byId("notices");
+const picker = byId("file");
+const dropTarget = byId("drop");
+const EXAMPLE = byId("example").textContent;
+
+function node(tag, className, content) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (content !== undefined) el.textContent = content;
+  return el;
+}
+
+function setPill(el, view, size) {
+  el.className = `pill pill--${size} tone-${view.tone}`;
+  el.textContent = view.word;
+}
+
+function pill(view, size) {
+  const el = node("span");
+  setPill(el, view, size);
+  return el;
+}
+
+function figures(items) {
+  return items.map((item) => {
+    const box = node("div", "figure");
+    box.append(node("dt", "figure__label", item.label), node("dd", "figure__value", item.value));
+    return box;
+  });
+}
+
+function renderHero(r, source) {
+  const view = heroView(r);
+  byId("skill-name").textContent = view.name;
+  setPill(byId("verdict"), view.verdict, "lg");
+  byId("summary").textContent = view.summary;
+  const date = byId("date");
+  date.textContent = view.date.text;
+  if (view.date.iso) date.setAttribute("datetime", view.date.iso);
+  else date.removeAttribute("datetime");
+  byId("source").textContent = source;
+  document.title = `${view.name} | Skill Check`;
+}
+
+function renderScores(r) {
+  const view = scoresView(r);
+  byId("meters").replaceChildren(
+    ...view.sides.map((side) => {
+      const row = node("div", "meter-row");
+      const who = node("div", "meter-who");
+      who.append(node("span", "meter-label", side.label), node("span", "meter-skill", side.skill));
+      const track = node("div", "meter-track");
+      track.setAttribute("aria-hidden", "true");
+      const fill = node("div", `meter-fill meter-fill--${side.key}`);
+      fill.style.inlineSize = `${side.share * 100}%`;
+      track.append(fill);
+      row.append(who, track, node("span", "meter-value", side.value));
+      return row;
+    }),
+  );
+  byId("difference").textContent = view.difference;
+  byId("score-stats").replaceChildren(...figures(view.stats));
+}
+
+function renderPart(id, part) {
+  const view = partView(part);
+  setPill(byId(`${id}-verdict`), view.verdict, "md");
+  byId(`${id}-figures`).replaceChildren(...figures(view.figures));
+  byId(`${id}-counts`).replaceChildren(...figures(view.counts));
+}
+
+function sideCell(side) {
+  return node("td", side.muted ? "num muted" : "num", side.text);
+}
+
+function renderTasks(r) {
+  const rows = taskRows(r);
+  const body = byId("task-rows");
+  if (rows.length === 0) {
+    const cell = node("td", "empty", "No tasks in this result.");
+    cell.colSpan = 6;
+    const row = node("tr");
+    row.append(cell);
+    body.replaceChildren(row);
+    return;
+  }
+  body.replaceChildren(
+    ...rows.map((item) => {
+      const row = node("tr");
+      const task = node("th", "task-id", item.task);
+      task.scope = "row";
+      task.setAttribute("title", item.task);
+      const result = node("td");
+      result.append(pill(item.result, "sm"));
+      row.append(
+        task,
+        node("td", item.part === HELD_OUT ? "part-held" : "", item.part),
+        node("td", "num", item.attempt),
+        sideCell(item.baseline),
+        sideCell(item.candidate),
+        result,
+      );
+      return row;
+    }),
+  );
+}
+
+function renderEffort(r) {
+  byId("effort-rows").replaceChildren(
+    ...effortRows(r).map((item) => {
+      const row = node("tr");
+      const label = node("th", "", item.label);
+      label.scope = "row";
+      row.append(label, node("td", "num", item.baseline), node("td", "num", item.candidate));
+      return row;
+    }),
+  );
+}
+
+function renderLimits(r) {
+  byId("limits").replaceChildren(
+    ...limitGroups(r).map((group) => {
+      const box = node("div", "limit");
+      box.append(node("h3", "limit__title", group.label));
+      if (group.items.length === 0) {
+        box.append(node("p", "limit__none", "None"));
+        return box;
+      }
+      const items = node("ul", "limit__list");
+      items.append(
+        ...group.items.map((item) => {
+          const entry = node("li");
+          if (item.task) entry.append(node("span", "mono limit__task", item.task));
+          entry.append(node("span", "", item.text));
+          return entry;
+        }),
+      );
+      box.append(items);
+      return box;
+    }),
+  );
+}
+
+function copyButton(label, full) {
+  const button = node("button", "copy", "Copy");
+  button.type = "button";
+  button.setAttribute("aria-label", `Copy ${label}`);
+  let timer;
+  const flash = (word) => {
+    button.textContent = word;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.textContent = "Copy";
+    }, 1600);
+  };
+  button.addEventListener("click", () => {
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(full))
+      .then(
+        () => flash("Copied"),
+        () => flash("Not copied"),
+      );
+  });
+  return button;
+}
+
+function renderRecords(r) {
+  const setup = node("div", "kv kv--wide");
+  const setupValue = node("dd", "kv__value");
+  setupValue.append(pill(setupView(r), "md"));
+  setup.append(node("dt", "kv__label", "Setup"), setupValue);
+  byId("ids").replaceChildren(
+    setup,
+    ...recordRows(r).map((item) => {
+      const row = node("div", "kv");
+      const value = node("dd", "kv__value");
+      const code = node("span", "mono", item.short);
+      value.append(code);
+      if (item.full) {
+        code.setAttribute("title", item.full);
+        value.append(copyButton(item.label, item.full));
+      }
+      row.append(node("dt", "kv__label", item.label), value);
+      return row;
+    }),
+  );
+}
+
+function notify(message) {
+  const box = node("div", "notice");
+  const close = node("button", "button button--quiet", "Dismiss");
+  close.type = "button";
+  close.addEventListener("click", clearNotice);
+  box.append(node("p", "notice__text", message), close);
+  notices.replaceChildren(box);
+}
+
+function clearNotice() {
+  notices.replaceChildren();
+}
+
+function render(r, source) {
+  renderHero(r, source);
+  renderScores(r);
+  renderPart("held-out", r.held_out);
+  renderPart("study", r.study);
+  renderTasks(r);
+  renderEffort(r);
+  renderLimits(r);
+  renderRecords(r);
+  clearNotice();
+  resultView.classList.remove("fresh");
+  void resultView.offsetWidth;
+  resultView.classList.add("fresh");
+}
+
+function show(source, name) {
+  const { result, problem } = readResult(source);
+  if (problem) notify(problem);
+  else render(result, name);
+}
+
+function openFile(file) {
+  file.text().then(
+    (source) => show(source, file.name),
+    () => notify(NOT_READABLE),
+  );
+}
+
+async function openLink(address) {
+  const url = readLink(address);
+  if (url === null) {
+    notify(LINK_FAILED);
+    return;
+  }
+  try {
+    const response = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" });
+    if (!response.ok) {
+      notify(LINK_FAILED);
+      return;
+    }
+    show(await response.text(), url.hostname);
+  } catch {
+    notify(LINK_FAILED);
+  }
+}
+
+byId("open").addEventListener("click", () => picker.click());
+byId("show-example").addEventListener("click", () => show(EXAMPLE, "Example"));
+
+picker.addEventListener("change", () => {
+  const file = picker.files[0];
+  picker.value = "";
+  if (file) openFile(file);
+});
+
+let dragDepth = 0;
+const carriesFiles = (event) => Array.from(event.dataTransfer.types).includes("Files");
+
+document.addEventListener("dragenter", (event) => {
+  if (!carriesFiles(event)) return;
+  event.preventDefault();
+  dragDepth += 1;
+  dropTarget.hidden = false;
+});
+
+document.addEventListener("dragover", (event) => {
+  if (!carriesFiles(event)) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = "copy";
+});
+
+document.addEventListener("dragleave", (event) => {
+  if (!carriesFiles(event)) return;
+  dragDepth -= 1;
+  if (dragDepth <= 0) {
+    dragDepth = 0;
+    dropTarget.hidden = true;
+  }
+});
+
+document.addEventListener("drop", (event) => {
+  if (!carriesFiles(event)) return;
+  event.preventDefault();
+  dragDepth = 0;
+  dropTarget.hidden = true;
+  const file = event.dataTransfer.files[0];
+  if (file) openFile(file);
+});
+
+show(EXAMPLE, "Example");
+const linked = new URLSearchParams(location.search).get("src");
+if (linked !== null) openLink(linked);
+</script>
+</body>
+</html>

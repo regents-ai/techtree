@@ -1,0 +1,78 @@
+name: Techtree Skill Check
+description: >-
+  Check an agent Skill on every change, and fail the job when its measured result
+  no longer matches the Skill.
+author: Techtree
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  skill:
+    description: Path to the Skill folder, from the repository root.
+    required: true
+  evidence:
+    description: Path to the Skill's Techtree comparison file, when it has one.
+    required: false
+    default: ""
+  fail-on:
+    description: "Conditions that fail the job, comma-separated: regressed, stale, missing."
+    required: false
+    default: regressed,stale
+
+outputs:
+  outcome:
+    description: >-
+      One word: refused, untested, stale, improved, preserved, regressed, mixed or
+      inconclusive.
+    value: ${{ steps.check.outputs.outcome }}
+  fingerprint:
+    description: The Skill's fingerprint, when Techtree can carry the Skill.
+    value: ${{ steps.check.outputs.fingerprint }}
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+    - id: check
+      shell: bash
+      env:
+        SKILL: ${{ inputs.skill }}
+        EVIDENCE: ${{ inputs.evidence }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        check=(uv run --quiet "$GITHUB_ACTION_PATH/skill_check.py" "$SKILL" --ci)
+        if [ -n "$EVIDENCE" ]; then check+=(--evidence "$EVIDENCE"); fi
+        if [ -n "$FAIL_ON" ]; then check+=(--fail-on "$FAIL_ON"); fi
+
+        # Exit 2 means the Skill or its comparison file could not be read at all;
+        # the reason is already on the log.
+        code=0
+        report=$("${check[@]}" --json) || code=$?
+        if [ "$code" -eq 2 ]; then exit 2; fi
+
+        "${check[@]}" > "$RUNNER_TEMP/skill-check.txt" || true
+        cat "$RUNNER_TEMP/skill-check.txt"
+
+        printf '%s' "$report" | uv run --quiet --no-project python -c '
+        import html, json, os, sys
+
+        report = json.load(sys.stdin)
+        text = open(sys.argv[1], encoding="utf-8").read()
+        failed = sys.argv[2] != "0"
+
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
+            outputs.write("outcome=" + report["outcome"] + "\n")
+            outputs.write("fingerprint=" + (report["skill"]["fingerprint"] or "") + "\n")
+
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            summary.write("## Skill Check: " + report["outcome"].capitalize() + "\n\n")
+            summary.write("<pre>" + html.escape(text) + "</pre>\n")
+
+        if failed:
+            step = " ".join(report["next"]["text"].split()).replace("%", "%25")
+            print("::error title=Skill Check " + report["outcome"] + "::" + step)
+        ' "$RUNNER_TEMP/skill-check.txt" "$code"
+
+        exit "$code"

@@ -1,5 +1,27 @@
 # Changelog
 
+## Repository (2026-12-11)
+
+### Added
+
+- **Skill Check.** A free, read-only check for any Skill folder, in
+  `skill-check/`. One command, with no account and nothing to install first,
+  answers seven things: can Techtree carry the folder as it is, which of its
+  statements a task could check, is this computer ready to run a test, which
+  model would be tested, is there a measured result and is it for this exact
+  version, could someone else re-run it, and the one smallest next step. A
+  result earned by an older version of the Skill is reported as stale.
+- **GitHub.** The same check runs as a step on every change to a Skill
+  (`regents-ai/techtree/skill-check`), writes its answers to the job summary,
+  and fails the job when the Skill has changed since it was measured. This
+  repository runs it on its own example.
+- **Claude Code.** The check installs as a plugin, `techtree-skill-check`,
+  from this repository.
+- **Result page.** `skill-check/viewer/index.html` is one page that shows any
+  Techtree comparison: the verdict, both scores, the held-out tasks, every
+  task, the stated limits and the fingerprints of what was compared. It opens
+  with a real example and reads a dropped file without sending it anywhere.
+
 ## Website (2026-11-19)
 
 ### Added

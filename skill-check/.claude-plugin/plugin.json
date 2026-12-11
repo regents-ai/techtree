@@ -1,0 +1,13 @@
+{
+  "name": "techtree-skill-check",
+  "version": "0.1.0",
+  "description": "Check an agent Skill before you rely on it: is it well formed, is this computer ready to test it, and is its measured result still for this version.",
+  "author": {
+    "name": "Techtree",
+    "url": "https://regents.sh/techtree"
+  },
+  "homepage": "https://github.com/regents-ai/techtree/tree/main/skill-check",
+  "repository": "https://github.com/regents-ai/techtree",
+  "license": "MIT",
+  "keywords": ["skills", "agent-skills", "evaluation", "techtree"]
+}
