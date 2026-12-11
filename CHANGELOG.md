@@ -11,10 +11,10 @@
   model would be tested, is there a measured result and is it for this exact
   version, could someone else re-run it, and the one smallest next step. A
   result earned by an older version of the Skill is reported as stale.
-- **GitHub.** The same check runs as a step on every change to a Skill
-  (`regents-ai/techtree/skill-check`), writes its answers to the job summary,
-  and fails the job when the Skill has changed since it was measured. This
-  repository runs it on its own example.
+- **GitHub.** The same check is available as a step that runs on every change
+  to a Skill (`regents-ai/techtree/skill-check`), writes its answers to the job
+  summary, and fails the job when the Skill has changed since it was measured.
+  This repository carries a workflow that runs it on the bundled example.
 - **Claude Code.** The check installs as a plugin, `techtree-skill-check`,
   from this repository.
 - **Result page.** `skill-check/viewer/index.html` is one page that shows any
