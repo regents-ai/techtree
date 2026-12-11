@@ -4,6 +4,7 @@ name: Skill Check
 # author's repository would.
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
