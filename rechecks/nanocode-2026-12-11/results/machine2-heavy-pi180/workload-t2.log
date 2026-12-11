@@ -1,0 +1,33 @@
+[workload-t] host={'hostname': '0f6d6d0b6262', 'kernel': '6.6.159+', 'cpu': 'AMD EPYC 7B12', 'cpus': 8, 'mem_gib': 51.0}
+
+=== SWEEP N=1 ===
+  [pi-mem N=1] run... OK turn=107.996ms rss=95.164MB iso=-MiB disk=NoneB maxVal=- wall=0.333s
+  [pi-sqlite-strict N=1] run... OK turn=384.689ms rss=93.484MB iso=-MiB disk=798720B maxVal=132778 wall=0.653s
+  [pi-sqlite-strict N=1] resume (drop_caches=False, warmed=13833)... OK resume=84.091ms retention=1 intact=24/24
+  [pi-sqlite-process N=1] run... OK turn=130.912ms rss=97.539MB iso=-MiB disk=798720B maxVal=132778 wall=0.38s
+  [pi-sqlite-process N=1] resume (drop_caches=False, warmed=13833)... OK resume=60.518ms retention=1 intact=24/24
+
+=== SWEEP N=10 ===
+  [pi-mem N=10] run... DNF (exit=1) wall=0.847s
+  [pi-sqlite-strict N=10] run... DNF (exit=1) wall=3.859s
+  [pi-sqlite-process N=10] run... DNF (exit=1) wall=1.322s
+
+=== SWEEP N=50 ===
+  [pi-mem N=50] SKIP (prior DNF at N=10)
+  [pi-sqlite-strict N=50] SKIP (prior DNF at N=10)
+  [pi-sqlite-process N=50] SKIP (prior DNF at N=10)
+
+=== SWEEP N=100 ===
+  [pi-mem N=100] SKIP (prior DNF at N=10)
+  [pi-sqlite-strict N=100] SKIP (prior DNF at N=10)
+  [pi-sqlite-process N=100] SKIP (prior DNF at N=10)
+
+=== SWEEP N=250 ===
+  [pi-mem N=250] SKIP (prior DNF at N=10)
+  [pi-sqlite-strict N=250] SKIP (prior DNF at N=10)
+  [pi-sqlite-process N=250] SKIP (prior DNF at N=10)
+
+=== CRASH RECOVERY (mid-turn kill after Round 1 of 3, post-edit) ===
+  [pi-sqlite-strict] crash... OK dupes=0 ext_dupes=0 parity=True ret=-
+
+[workload-t] done -> /content/recheck/out-t2/results.jsonl

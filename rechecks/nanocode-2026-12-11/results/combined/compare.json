@@ -1,0 +1,4323 @@
+{
+ "host_mine": {
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "vcpus": 8,
+  "kernel": "6.6.159+",
+  "governor": "n/a",
+  "box": "colab-cpu-highmem",
+  "mem_gib": 51.0
+ },
+ "host_published": {
+  "box": "baremetal-epyc-04",
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "governor": "powersave",
+  "kernel": "6.8.0-155-generic",
+  "mem_gib": 93.4,
+  "vcpus": 24
+ },
+ "versions_mine": [
+  [
+   "allen",
+   "8d9ac00d70864c68a8bc191ddd51cb43073e338c"
+  ],
+  [
+   "nanocode",
+   "8e5adef2cafedfd017dac3ebbb9945f55580f0a4"
+  ],
+  [
+   "pi-durable",
+   "1.7.0"
+  ]
+ ],
+ "dnf_mine": [],
+ "counts": [
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "measure": "rows",
+   "published": 22.0,
+   "mine": 22.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": 20.0,
+   "mine": 20.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "measure": "storage",
+   "published": 90112.0,
+   "mine": 90112.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 387292.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "measure": "rows",
+   "published": 3.0,
+   "mine": 3.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": 5.0,
+   "mine": 5.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "measure": "storage",
+   "published": 5120.0,
+   "mine": 5120.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 13712.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": 35.0,
+   "mine": 35.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "measure": "storage",
+   "published": 7887.0,
+   "mine": 7888.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "measure": "compactions",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 14838.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "measure": "rows",
+   "published": 78.0,
+   "mine": 78.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": 22.0,
+   "mine": 22.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "measure": "storage",
+   "published": 122880.0,
+   "mine": 122880.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "measure": "compactions",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 807340.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "measure": "rows",
+   "published": 3.0,
+   "mine": 3.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "measure": "storage",
+   "published": 5120.0,
+   "mine": 5120.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 13712.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "measure": "storage",
+   "published": 7887.0,
+   "mine": 7886.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "measure": "compactions",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 14838.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "measure": "rows",
+   "published": 78.0,
+   "mine": 78.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": 8.0,
+   "mine": 8.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "measure": "storage",
+   "published": 122880.0,
+   "mine": 122880.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "measure": "compactions",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 807340.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "measure": "storage",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "measure": "compactions",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "rows",
+   "published": 16.06,
+   "mine": 16.06,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": 6.26,
+   "mine": 6.26,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "storage",
+   "published": 7045.12,
+   "mine": 7086.08,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 175084.92,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "log bytes (my strace)",
+   "published": 175084.92,
+   "mine": 174342.4,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "rows",
+   "published": 1.02,
+   "mine": 1.02,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": 1.04,
+   "mine": 1.04,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "storage",
+   "published": 220.16,
+   "mine": 220.16,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 1185.12,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "log bytes (my strace)",
+   "published": 1185.12,
+   "mine": 1185.1,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": 30.05,
+   "mine": 30.05,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "storage",
+   "published": 5775.78,
+   "mine": 5776.78,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "compactions",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 13043.14,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "log bytes (my strace)",
+   "published": 13043.14,
+   "mine": 13044.1,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "rows",
+   "published": 54.24,
+   "mine": 54.24,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": 12.46,
+   "mine": 12.46,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "storage",
+   "published": 6840.32,
+   "mine": 6840.32,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "compactions",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 530896.2,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "log bytes (my strace)",
+   "published": 530896.2,
+   "mine": 530896.2,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "rows",
+   "published": 1.02,
+   "mine": 1.02,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "storage",
+   "published": 220.16,
+   "mine": 220.16,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 1185.12,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "log bytes (my strace)",
+   "published": 1185.12,
+   "mine": 1185.1,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "storage",
+   "published": 5775.78,
+   "mine": 5775.79,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "compactions",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 13043.14,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "log bytes (my strace)",
+   "published": 13043.14,
+   "mine": 13044.1,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "rows",
+   "published": 54.24,
+   "mine": 54.24,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": 0.44,
+   "mine": 0.44,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "storage",
+   "published": 6840.32,
+   "mine": 6840.32,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "compactions",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 530896.2,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "log bytes (my strace)",
+   "published": 530896.2,
+   "mine": 530896.2,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "measure": "storage",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "measure": "compactions",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "measure": "compactions",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "rows",
+   "published": 16.012,
+   "mine": 16.012,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": 6.146,
+   "mine": 6.146,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "storage",
+   "published": 6471.68,
+   "mine": 6488.064,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 3.0,
+   "mine": 3.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 204349.348,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "log bytes (my strace)",
+   "published": 204349.348,
+   "mine": 205258.2,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "rows",
+   "published": 1.008,
+   "mine": 1.008,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": 1.007,
+   "mine": 1.007,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "storage",
+   "published": 224.256,
+   "mine": 224.256,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 3.0,
+   "mine": 3.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 1239.992,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "log bytes (my strace)",
+   "published": 1239.992,
+   "mine": 1240.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": 30.083,
+   "mine": 30.083,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "storage",
+   "published": 5818.41,
+   "mine": 5817.41,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 6.0,
+   "mine": 6.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 13216.646,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "log bytes (my strace)",
+   "published": 13216.646,
+   "mine": 13215.6,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "rows",
+   "published": 54.162,
+   "mine": 54.162,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": 12.418,
+   "mine": 12.418,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "storage",
+   "published": 5890.048,
+   "mine": 5890.048,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 6.0,
+   "mine": 6.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 562637.804,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "log bytes (my strace)",
+   "published": 562637.804,
+   "mine": 562637.8,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "rows",
+   "published": 1.008,
+   "mine": 1.008,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "storage",
+   "published": 224.256,
+   "mine": 224.256,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 3.0,
+   "mine": 3.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 1239.992,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "log bytes (my strace)",
+   "published": 1239.992,
+   "mine": 1240.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "storage",
+   "published": 5818.41,
+   "mine": 5818.414,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 6.0,
+   "mine": 6.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 13216.646,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "log bytes (my strace)",
+   "published": 13216.646,
+   "mine": 13217.6,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "rows",
+   "published": 54.162,
+   "mine": 54.162,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": 0.398,
+   "mine": 0.398,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "storage",
+   "published": 5890.048,
+   "mine": 5890.048,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 6.0,
+   "mine": 6.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 562637.804,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "log bytes (my strace)",
+   "published": 562637.804,
+   "mine": 562637.8,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 3.0,
+   "mine": 3.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 3.0,
+   "mine": 3.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "measure": "storage",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 3.0,
+   "mine": 3.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "measure": "compactions",
+   "published": 6.0,
+   "mine": 6.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "measure": "rows",
+   "published": 16.008125,
+   "mine": 16.008125,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": 6.1384375,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "measure": "storage",
+   "published": 6474.88,
+   "mine": 6478.72,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 23.0,
+   "mine": 23.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 231828.199375,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "measure": "rows",
+   "published": 1.0065625,
+   "mine": 1.0065625,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": 1.0046875,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "measure": "storage",
+   "published": 377.2,
+   "mine": 377.2,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 20.0,
+   "mine": 20.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 1565.38875,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": 30.10234375,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "measure": "storage",
+   "published": 5862.66609375,
+   "mine": 5862.92,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 50.0,
+   "mine": 50.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 13353.3125,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "measure": "rows",
+   "published": 54.1834375,
+   "mine": 54.1834375,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": 12.4196875,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "measure": "storage",
+   "published": 5833.6,
+   "mine": 5833.6,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 50.0,
+   "mine": 50.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 570201.100625,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "measure": "rows",
+   "published": 1.0065625,
+   "mine": 1.0065625,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "measure": "storage",
+   "published": 377.2,
+   "mine": 377.2,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 20.0,
+   "mine": 20.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 1565.38875,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "measure": "storage",
+   "published": 5864.66609375,
+   "mine": 5862.66609375,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 50.0,
+   "mine": 50.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 13355.3125,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "measure": "rows",
+   "published": 54.1834375,
+   "mine": 54.1834375,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": 0.3959375,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "measure": "storage",
+   "published": 5833.6,
+   "mine": 5833.6,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 50.0,
+   "mine": 50.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 570201.100625,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 23.0,
+   "mine": 23.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 23.0,
+   "mine": 23.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "measure": "storage",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 20.0,
+   "mine": 20.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "measure": "rows",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "measure": "fsyncs",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "measure": "storage",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "measure": "compactions",
+   "published": 50.0,
+   "mine": 50.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "measure": "log bytes",
+   "published": 0.0,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "measure": "wchar",
+   "published": 387300.0,
+   "mine": 387300.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": 14017.0,
+   "mine": 13999.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "measure": "raw content",
+   "published": 5230.0,
+   "mine": 5230.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "measure": "wchar",
+   "published": 14129.0,
+   "mine": 14138.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "measure": "wchar",
+   "published": 18302.0,
+   "mine": 18375.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "measure": "wchar",
+   "published": 807356.0,
+   "mine": 807364.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": 14017.0,
+   "mine": 13999.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "measure": "raw content",
+   "published": 5230.0,
+   "mine": 5230.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "measure": "wchar",
+   "published": 14137.0,
+   "mine": 14138.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "measure": "wchar",
+   "published": 17086.0,
+   "mine": 18045.0,
+   "verdict": "differs"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "measure": "wchar",
+   "published": 807356.0,
+   "mine": 807356.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "measure": "wchar",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "measure": "wchar",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": 14017.0,
+   "mine": 13999.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "measure": "raw content",
+   "published": 5230.0,
+   "mine": 5230.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "measure": "wchar",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "measure": "wchar",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "measure": "wchar",
+   "published": 175085.0,
+   "mine": 173477.32,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": 219541.0,
+   "mine": 219523.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "raw content",
+   "published": 527.5,
+   "mine": 527.5,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "measure": "wchar",
+   "published": 2654.35,
+   "mine": 2654.13,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "measure": "wchar",
+   "published": 15626.34,
+   "mine": 15623.82,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "measure": "wchar",
+   "published": 530896.44,
+   "mine": 530896.44,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": 219541.0,
+   "mine": 219523.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "raw content",
+   "published": 527.5,
+   "mine": 527.5,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "measure": "wchar",
+   "published": 2654.37,
+   "mine": 2654.24,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "measure": "wchar",
+   "published": 14663.78,
+   "mine": 14666.91,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "measure": "wchar",
+   "published": 530896.44,
+   "mine": 530896.44,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "measure": "wchar",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "measure": "wchar",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": 219541.0,
+   "mine": 219523.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "measure": "raw content",
+   "published": 527.5,
+   "mine": 527.5,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "measure": "wchar",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "measure": "model requests",
+   "published": 2.0,
+   "mine": 2.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "measure": "wchar",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": 204349.356,
+   "mine": 205366.196,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": 2.003,
+   "mine": 2.003,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": 651467.866,
+   "mine": 651449.839,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": 485.8,
+   "mine": 485.8,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": 3417.376,
+   "mine": 3417.458,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": 2.006,
+   "mine": 2.006,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": 15805.03,
+   "mine": 15814.47,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": 2.006,
+   "mine": 2.006,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": 565602.128,
+   "mine": 565602.128,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": 2.003,
+   "mine": 2.003,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": 651467.866,
+   "mine": 651449.839,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": 485.8,
+   "mine": 485.8,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": 3417.359,
+   "mine": 3417.424,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": 2.006,
+   "mine": 2.006,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": 14833.974,
+   "mine": 14836.474,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": 2.006,
+   "mine": 2.006,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": 565602.128,
+   "mine": 565602.128,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": 2.003,
+   "mine": 2.003,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": 651467.866,
+   "mine": 651449.839,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": 485.8,
+   "mine": 485.8,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "measure": "model requests",
+   "published": 2.006,
+   "mine": 2.006,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "measure": "wchar",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": 231828.200625,
+   "mine": 231725.651875,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": 2.003125,
+   "mine": 2.003125,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": 674535.67875,
+   "mine": 674517.650625,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": 481.8359375,
+   "mine": 481.8359375,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": 3981.90921875,
+   "mine": 3981.98609375,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": 2.0078125,
+   "mine": 2.0078125,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": 15938.91375,
+   "mine": 15950.17140625,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": 2.0078125,
+   "mine": 2.0078125,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": 573477.260625,
+   "mine": 573477.260625,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": 2.003125,
+   "mine": 2.003125,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": 674535.67875,
+   "mine": 674517.650625,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": 481.8359375,
+   "mine": 481.8359375,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": 3981.93734375,
+   "mine": 3981.971875,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": 2.0078125,
+   "mine": 2.0078125,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": 14970.97625,
+   "mine": 14970.84,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": 2.0078125,
+   "mine": 2.0078125,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": 573477.260625,
+   "mine": 573477.260625,
+   "verdict": "match"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": 2.003125,
+   "mine": 2.003125,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": 1.0,
+   "mine": 1.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": 674535.67875,
+   "mine": 674517.650625,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": 481.8359375,
+   "mine": 481.8359375,
+   "verdict": "match"
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "measure": "model requests",
+   "published": 2.0078125,
+   "mine": 2.0078125,
+   "verdict": "match"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "measure": "tool calls",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "measure": "request bytes",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "measure": "raw content",
+   "published": null,
+   "mine": null,
+   "verdict": "no data"
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "measure": "wchar",
+   "published": 0.0,
+   "mine": 0.0,
+   "verdict": "match"
+  }
+ ],
+ "timings": [
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1,
+   "turn_ms_published": 1.962,
+   "turn_ms_mine": 32.208,
+   "resume_ms_published": 2.266,
+   "resume_ms_mine": 19.101
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1,
+   "turn_ms_published": 1.431,
+   "turn_ms_mine": 8.142,
+   "resume_ms_published": 1.87,
+   "resume_ms_mine": 3.637
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1,
+   "turn_ms_published": 27.52,
+   "turn_ms_mine": 241.772,
+   "resume_ms_published": 18.107,
+   "resume_ms_mine": 87.957
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1,
+   "turn_ms_published": 19.943,
+   "turn_ms_mine": 136.503,
+   "resume_ms_published": 16.065,
+   "resume_ms_mine": 72.959
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1,
+   "turn_ms_published": 1.262,
+   "turn_ms_mine": 2.963,
+   "resume_ms_published": 1.805,
+   "resume_ms_mine": 3.494
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1,
+   "turn_ms_published": 21.699,
+   "turn_ms_mine": 90.525,
+   "resume_ms_published": 16.768,
+   "resume_ms_mine": 54.899
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1,
+   "turn_ms_published": 18.182,
+   "turn_ms_mine": 56.351,
+   "resume_ms_published": 16.073,
+   "resume_ms_mine": 57.652
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1,
+   "turn_ms_published": 0.159,
+   "turn_ms_mine": 0.458,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1,
+   "turn_ms_published": 1.313,
+   "turn_ms_mine": 2.066,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1,
+   "turn_ms_published": 0.75,
+   "turn_ms_mine": 2.153,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1,
+   "turn_ms_published": 15.004,
+   "turn_ms_mine": 54.443,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 100,
+   "turn_ms_published": 1.391,
+   "turn_ms_mine": 34.49,
+   "resume_ms_published": 8.173,
+   "resume_ms_mine": 24.225
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 100,
+   "turn_ms_published": 0.734,
+   "turn_ms_mine": 6.833,
+   "resume_ms_published": 6.442,
+   "resume_ms_mine": 14.462
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 100,
+   "turn_ms_published": 9.969,
+   "turn_ms_mine": 177.756,
+   "resume_ms_published": 34.422,
+   "resume_ms_mine": 135.455
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 100,
+   "turn_ms_published": 5.648,
+   "turn_ms_mine": 80.611,
+   "resume_ms_published": 25.153,
+   "resume_ms_mine": 80.231
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 100,
+   "turn_ms_published": 0.597,
+   "turn_ms_mine": 1.506,
+   "resume_ms_published": 6.719,
+   "resume_ms_mine": 14.5
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 100,
+   "turn_ms_published": 5.903,
+   "turn_ms_mine": 25.997,
+   "resume_ms_published": 36.45,
+   "resume_ms_mine": 118.698
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 100,
+   "turn_ms_published": 4.984,
+   "turn_ms_mine": 16.356,
+   "resume_ms_published": 23.046,
+   "resume_ms_mine": 63.432
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 100,
+   "turn_ms_published": 0.223,
+   "turn_ms_mine": 0.665,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 100,
+   "turn_ms_published": 1.194,
+   "turn_ms_mine": 2.095,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 100,
+   "turn_ms_published": 0.319,
+   "turn_ms_mine": 1.204,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 100,
+   "turn_ms_published": 2.406,
+   "turn_ms_mine": 9.097,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 1000,
+   "turn_ms_published": 1.347,
+   "turn_ms_mine": 34.101,
+   "resume_ms_published": 100.846,
+   "resume_ms_mine": 80.454
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "turn_ms_published": 0.747,
+   "turn_ms_mine": 7.028,
+   "resume_ms_published": 5.359,
+   "resume_ms_mine": 10.31
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 1000,
+   "turn_ms_published": 9.675,
+   "turn_ms_mine": 180.61,
+   "resume_ms_published": 121.196,
+   "resume_ms_mine": 357.172
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 1000,
+   "turn_ms_published": 6.086,
+   "turn_ms_mine": 81.985,
+   "resume_ms_published": 38.868,
+   "resume_ms_mine": 99.06
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 1000,
+   "turn_ms_published": 0.635,
+   "turn_ms_mine": 1.725,
+   "resume_ms_published": 6.01,
+   "resume_ms_mine": 10.555
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 1000,
+   "turn_ms_published": 5.562,
+   "turn_ms_mine": 29.467,
+   "resume_ms_published": 116.032,
+   "resume_ms_mine": 331.236
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 1000,
+   "turn_ms_published": 5.221,
+   "turn_ms_mine": 17.935,
+   "resume_ms_published": 32.755,
+   "resume_ms_mine": 81.017
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 1000,
+   "turn_ms_published": 1.193,
+   "turn_ms_mine": 4.625,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 1000,
+   "turn_ms_published": 1.096,
+   "turn_ms_mine": 3.344,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 1000,
+   "turn_ms_published": 0.342,
+   "turn_ms_mine": 1.239,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 1000,
+   "turn_ms_published": 2.884,
+   "turn_ms_mine": 9.806,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "allen-sqlite-strict",
+   "turns": 6400,
+   "turn_ms_published": 1.4635,
+   "turn_ms_mine": 25.335,
+   "resume_ms_published": 651.9780000000001,
+   "resume_ms_mine": 264.044
+  },
+  {
+   "arm": "nc-gatelog-sqlite-strict",
+   "turns": 6400,
+   "turn_ms_published": 0.714,
+   "turn_ms_mine": 4.008,
+   "resume_ms_published": 13.157499999999999,
+   "resume_ms_mine": 13.464
+  },
+  {
+   "arm": "pi-jsonl-strict",
+   "turns": 6400,
+   "turn_ms_published": 9.4125,
+   "turn_ms_mine": 119.405,
+   "resume_ms_published": 499.1175,
+   "resume_ms_mine": 872.084
+  },
+  {
+   "arm": "pi-sqlite-strict",
+   "turns": 6400,
+   "turn_ms_published": 6.0,
+   "turn_ms_mine": 55.002,
+   "resume_ms_published": 20.991,
+   "resume_ms_mine": 56.069
+  },
+  {
+   "arm": "nc-gatelog-sqlite-process",
+   "turns": 6400,
+   "turn_ms_published": 0.641,
+   "turn_ms_mine": 1.316,
+   "resume_ms_published": 12.613,
+   "resume_ms_mine": 14.691
+  },
+  {
+   "arm": "pi-jsonl-process",
+   "turns": 6400,
+   "turn_ms_published": 5.277,
+   "turn_ms_mine": 16.058,
+   "resume_ms_published": 502.602,
+   "resume_ms_mine": 887.227
+  },
+  {
+   "arm": "pi-sqlite-process",
+   "turns": 6400,
+   "turn_ms_published": 5.194,
+   "turn_ms_mine": 10.544,
+   "resume_ms_published": 20.7235,
+   "resume_ms_mine": 46.964
+  },
+  {
+   "arm": "allen-mem",
+   "turns": 6400,
+   "turn_ms_published": 6.5525,
+   "turn_ms_mine": 17.577,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "allen-sqlite-tmpfs",
+   "turns": 6400,
+   "turn_ms_published": 1.2,
+   "turn_ms_mine": 2.63,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "nc-mem",
+   "turns": 6400,
+   "turn_ms_published": 0.8065,
+   "turn_ms_mine": 1.028,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  },
+  {
+   "arm": "pi-mem",
+   "turns": 6400,
+   "turn_ms_published": 2.529,
+   "turn_ms_mine": 5.011,
+   "resume_ms_published": null,
+   "resume_ms_mine": null
+  }
+ ],
+ "gaps": [
+  {
+   "turns": 1,
+   "class": "strict",
+   "rival": "allen-sqlite-strict",
+   "published_ratio": 1.371069182389937,
+   "mine_ratio": 3.9557848194546796,
+   "same_winner": true
+  },
+  {
+   "turns": 1,
+   "class": "strict",
+   "rival": "pi-jsonl-strict",
+   "published_ratio": 19.23130677847659,
+   "mine_ratio": 29.694423974453453,
+   "same_winner": true
+  },
+  {
+   "turns": 1,
+   "class": "strict",
+   "rival": "pi-sqlite-strict",
+   "published_ratio": 13.936408106219428,
+   "mine_ratio": 16.765291083271922,
+   "same_winner": true
+  },
+  {
+   "turns": 1,
+   "class": "process",
+   "rival": "pi-jsonl-process",
+   "published_ratio": 17.194136291600636,
+   "mine_ratio": 30.551805602429972,
+   "same_winner": true
+  },
+  {
+   "turns": 1,
+   "class": "process",
+   "rival": "pi-sqlite-process",
+   "published_ratio": 14.40729001584786,
+   "mine_ratio": 19.018224772190347,
+   "same_winner": true
+  },
+  {
+   "turns": 1,
+   "class": "none",
+   "rival": "allen-mem",
+   "published_ratio": 0.212,
+   "mine_ratio": 0.2127264282396656,
+   "same_winner": true
+  },
+  {
+   "turns": 1,
+   "class": "none",
+   "rival": "allen-sqlite-tmpfs",
+   "published_ratio": 1.7506666666666666,
+   "mine_ratio": 0.9595912679981421,
+   "same_winner": false
+  },
+  {
+   "turns": 1,
+   "class": "none",
+   "rival": "pi-mem",
+   "published_ratio": 20.005333333333333,
+   "mine_ratio": 25.28704133766837,
+   "same_winner": true
+  },
+  {
+   "turns": 100,
+   "class": "strict",
+   "rival": "allen-sqlite-strict",
+   "published_ratio": 1.8950953678474114,
+   "mine_ratio": 5.047563295770526,
+   "same_winner": true
+  },
+  {
+   "turns": 100,
+   "class": "strict",
+   "rival": "pi-jsonl-strict",
+   "published_ratio": 13.58174386920981,
+   "mine_ratio": 26.014342163032342,
+   "same_winner": true
+  },
+  {
+   "turns": 100,
+   "class": "strict",
+   "rival": "pi-sqlite-strict",
+   "published_ratio": 7.694822888283379,
+   "mine_ratio": 11.797307185716377,
+   "same_winner": true
+  },
+  {
+   "turns": 100,
+   "class": "process",
+   "rival": "pi-jsonl-process",
+   "published_ratio": 9.887772194304857,
+   "mine_ratio": 17.262284196547146,
+   "same_winner": true
+  },
+  {
+   "turns": 100,
+   "class": "process",
+   "rival": "pi-sqlite-process",
+   "published_ratio": 8.348408710217756,
+   "mine_ratio": 10.860557768924304,
+   "same_winner": true
+  },
+  {
+   "turns": 100,
+   "class": "none",
+   "rival": "allen-mem",
+   "published_ratio": 0.6990595611285266,
+   "mine_ratio": 0.5523255813953489,
+   "same_winner": true
+  },
+  {
+   "turns": 100,
+   "class": "none",
+   "rival": "allen-sqlite-tmpfs",
+   "published_ratio": 3.7429467084639496,
+   "mine_ratio": 1.7400332225913624,
+   "same_winner": true
+  },
+  {
+   "turns": 100,
+   "class": "none",
+   "rival": "pi-mem",
+   "published_ratio": 7.542319749216301,
+   "mine_ratio": 7.555647840531561,
+   "same_winner": true
+  },
+  {
+   "turns": 1000,
+   "class": "strict",
+   "rival": "allen-sqlite-strict",
+   "published_ratio": 1.8032128514056225,
+   "mine_ratio": 4.852162777461582,
+   "same_winner": true
+  },
+  {
+   "turns": 1000,
+   "class": "strict",
+   "rival": "pi-jsonl-strict",
+   "published_ratio": 12.951807228915664,
+   "mine_ratio": 25.698634035287427,
+   "same_winner": true
+  },
+  {
+   "turns": 1000,
+   "class": "strict",
+   "rival": "pi-sqlite-strict",
+   "published_ratio": 8.147255689424364,
+   "mine_ratio": 11.66548093340922,
+   "same_winner": true
+  },
+  {
+   "turns": 1000,
+   "class": "process",
+   "rival": "pi-jsonl-process",
+   "published_ratio": 8.759055118110236,
+   "mine_ratio": 17.08231884057971,
+   "same_winner": true
+  },
+  {
+   "turns": 1000,
+   "class": "process",
+   "rival": "pi-sqlite-process",
+   "published_ratio": 8.222047244094489,
+   "mine_ratio": 10.397101449275361,
+   "same_winner": true
+  },
+  {
+   "turns": 1000,
+   "class": "none",
+   "rival": "allen-mem",
+   "published_ratio": 3.4883040935672516,
+   "mine_ratio": 3.7328490718321223,
+   "same_winner": true
+  },
+  {
+   "turns": 1000,
+   "class": "none",
+   "rival": "allen-sqlite-tmpfs",
+   "published_ratio": 3.2046783625730995,
+   "mine_ratio": 2.6989507667473767,
+   "same_winner": true
+  },
+  {
+   "turns": 1000,
+   "class": "none",
+   "rival": "pi-mem",
+   "published_ratio": 8.432748538011696,
+   "mine_ratio": 7.9144471347861165,
+   "same_winner": true
+  },
+  {
+   "turns": 6400,
+   "class": "strict",
+   "rival": "allen-sqlite-strict",
+   "published_ratio": 2.0497198879551823,
+   "mine_ratio": 6.321107784431138,
+   "same_winner": true
+  },
+  {
+   "turns": 6400,
+   "class": "strict",
+   "rival": "pi-jsonl-strict",
+   "published_ratio": 13.182773109243698,
+   "mine_ratio": 29.791666666666668,
+   "same_winner": true
+  },
+  {
+   "turns": 6400,
+   "class": "strict",
+   "rival": "pi-sqlite-strict",
+   "published_ratio": 8.403361344537815,
+   "mine_ratio": 13.72305389221557,
+   "same_winner": true
+  },
+  {
+   "turns": 6400,
+   "class": "process",
+   "rival": "pi-jsonl-process",
+   "published_ratio": 8.232449297971918,
+   "mine_ratio": 12.202127659574467,
+   "same_winner": true
+  },
+  {
+   "turns": 6400,
+   "class": "process",
+   "rival": "pi-sqlite-process",
+   "published_ratio": 8.102964118564742,
+   "mine_ratio": 8.012158054711247,
+   "same_winner": true
+  },
+  {
+   "turns": 6400,
+   "class": "none",
+   "rival": "allen-mem",
+   "published_ratio": 8.124612523248606,
+   "mine_ratio": 17.098249027237355,
+   "same_winner": true
+  },
+  {
+   "turns": 6400,
+   "class": "none",
+   "rival": "allen-sqlite-tmpfs",
+   "published_ratio": 1.4879107253564785,
+   "mine_ratio": 2.5583657587548636,
+   "same_winner": true
+  },
+  {
+   "turns": 6400,
+   "class": "none",
+   "rival": "pi-mem",
+   "published_ratio": 3.1357718536887784,
+   "mine_ratio": 4.874513618677042,
+   "same_winner": true
+  }
+ ],
+ "count_tally": {
+  "match": 108,
+  "strace match": 14,
+  "shape match": 103,
+  "shape differs": 1
+ },
+ "fsync_cost_ms": [
+  {
+   "set": "published",
+   "pair": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "ms": 0.1112214498510427
+  },
+  {
+   "set": "published",
+   "pair": "pi-sqlite-strict",
+   "turns": 1000,
+   "ms": 0.07196339434276208
+  },
+  {
+   "set": "published",
+   "pair": "pi-jsonl-strict",
+   "turns": 1000,
+   "ms": 0.13672173652893663
+  },
+  {
+   "set": "mine",
+   "pair": "nc-gatelog-sqlite-strict",
+   "turns": 1000,
+   "ms": 5.2661370407149946
+  },
+  {
+   "set": "mine",
+   "pair": "pi-sqlite-strict",
+   "turns": 1000,
+   "ms": 5.3286189683860234
+  },
+  {
+   "set": "mine",
+   "pair": "pi-jsonl-strict",
+   "turns": 1000,
+   "ms": 5.024199714124258
+  }
+ ]
+}

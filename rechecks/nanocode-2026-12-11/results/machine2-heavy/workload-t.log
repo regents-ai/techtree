@@ -1,0 +1,61 @@
+[workload-t] host={'hostname': '0f6d6d0b6262', 'kernel': '6.6.159+', 'cpu': 'AMD EPYC 7B12', 'cpus': 8, 'mem_gib': 51.0}
+
+=== SWEEP N=1 ===
+  [nc-mem N=1] run... OK turn=25.307ms rss=12.398MB iso=-MiB disk=0B maxVal=- wall=0.092s
+  [nc-gatelog-sqlite-strict N=1] run... OK turn=45.53ms rss=12.504MB iso=-MiB disk=572416B maxVal=- wall=0.138s
+  [nc-gatelog-sqlite-strict N=1] resume (drop_caches=False, warmed=1)... OK resume=7.646ms retention=0.8542 intact=21/24
+  [nc-gatelog-sqlite-process N=1] run... OK turn=31.379ms rss=13.0MB iso=-MiB disk=572416B maxVal=- wall=0.1s
+  [nc-gatelog-sqlite-process N=1] resume (drop_caches=False, warmed=1)... OK resume=7.544ms retention=0.8542 intact=21/24
+  [pi-mem N=1] run... OK turn=106.425ms rss=93.738MB iso=-MiB disk=NoneB maxVal=- wall=0.317s
+  [pi-sqlite-strict N=1] run... OK turn=385.257ms rss=93.734MB iso=-MiB disk=798720B maxVal=132778 wall=0.632s
+  [pi-sqlite-strict N=1] resume (drop_caches=False, warmed=13622)... OK resume=83.613ms retention=1 intact=24/24
+  [pi-sqlite-process N=1] run... OK turn=136.361ms rss=96.84MB iso=-MiB disk=798720B maxVal=132778 wall=0.374s
+  [pi-sqlite-process N=1] resume (drop_caches=False, warmed=13622)... OK resume=56.571ms retention=1 intact=24/24
+
+=== SWEEP N=10 ===
+  [nc-mem N=10] run... OK turn=28.372ms rss=25.777MB iso=-MiB disk=0B maxVal=- wall=0.345s
+  [nc-gatelog-sqlite-strict N=10] run... OK turn=59.384ms rss=24.461MB iso=-MiB disk=3481088B maxVal=- wall=0.686s
+  [nc-gatelog-sqlite-strict N=10] resume (drop_caches=False, warmed=1)... OK resume=7.537ms retention=0.1805 intact=21/240
+  [nc-gatelog-sqlite-strict N=10] fsync... OK fsyncs=46
+  [nc-gatelog-sqlite-process N=10] run... OK turn=41.219ms rss=24.387MB iso=-MiB disk=3481088B maxVal=- wall=0.478s
+  [nc-gatelog-sqlite-process N=10] resume (drop_caches=False, warmed=1)... OK resume=7.106ms retention=0.1805 intact=21/240
+  [nc-gatelog-sqlite-process N=10] fsync... OK fsyncs=0
+  [pi-mem N=10] run... DNF (exit=1) wall=0.812s
+  [pi-sqlite-strict N=10] run... DNF (exit=1) wall=3.715s
+  [pi-sqlite-process N=10] run... DNF (exit=1) wall=1.301s
+
+=== SWEEP N=50 ===
+  [nc-mem N=50] run... OK turn=29.372ms rss=40.359MB iso=-MiB disk=0B maxVal=- wall=1.535s
+  [nc-gatelog-sqlite-strict N=50] run... OK turn=54.915ms rss=27.887MB iso=-MiB disk=15917056B maxVal=- wall=2.839s
+  [nc-gatelog-sqlite-strict N=50] resume (drop_caches=False, warmed=1)... OK resume=8.057ms retention=0.1805 intact=21/1200
+  [nc-gatelog-sqlite-process N=50] run... OK turn=41.611ms rss=27.926MB iso=-MiB disk=15917056B maxVal=- wall=2.15s
+  [nc-gatelog-sqlite-process N=50] resume (drop_caches=False, warmed=1)... OK resume=7.429ms retention=0.1805 intact=21/1200
+  [pi-mem N=50] SKIP (prior DNF at N=10)
+  [pi-sqlite-strict N=50] SKIP (prior DNF at N=10)
+  [pi-sqlite-process N=50] SKIP (prior DNF at N=10)
+
+=== SWEEP N=100 ===
+  [nc-mem N=100] run... OK turn=29.295ms rss=58.113MB iso=-MiB disk=0B maxVal=- wall=2.998s
+  [nc-gatelog-sqlite-strict N=100] run... OK turn=54.51ms rss=27.965MB iso=-MiB disk=31503360B maxVal=- wall=5.542s
+  [nc-gatelog-sqlite-strict N=100] resume (drop_caches=False, warmed=1)... OK resume=7.46ms retention=0.1805 intact=21/2400
+  [nc-gatelog-sqlite-process N=100] run... OK turn=41.52ms rss=28.043MB iso=-MiB disk=31503360B maxVal=- wall=4.226s
+  [nc-gatelog-sqlite-process N=100] resume (drop_caches=False, warmed=1)... OK resume=8.675ms retention=0.1805 intact=21/2400
+  [pi-mem N=100] SKIP (prior DNF at N=10)
+  [pi-sqlite-strict N=100] SKIP (prior DNF at N=10)
+  [pi-sqlite-process N=100] SKIP (prior DNF at N=10)
+
+=== SWEEP N=250 ===
+  [nc-mem N=250] run... OK turn=29.765ms rss=113.625MB iso=-MiB disk=0B maxVal=- wall=7.516s
+  [nc-gatelog-sqlite-strict N=250] run... OK turn=55.411ms rss=30.777MB iso=-MiB disk=78536192B maxVal=- wall=13.943s
+  [nc-gatelog-sqlite-strict N=250] resume (drop_caches=False, warmed=1)... OK resume=8.132ms retention=0.1805 intact=21/6000
+  [nc-gatelog-sqlite-process N=250] run... OK turn=42.192ms rss=29.715MB iso=-MiB disk=78536704B maxVal=- wall=10.621s
+  [nc-gatelog-sqlite-process N=250] resume (drop_caches=False, warmed=1)... OK resume=8.482ms retention=0.1805 intact=21/6000
+  [pi-mem N=250] SKIP (prior DNF at N=10)
+  [pi-sqlite-strict N=250] SKIP (prior DNF at N=10)
+  [pi-sqlite-process N=250] SKIP (prior DNF at N=10)
+
+=== CRASH RECOVERY (mid-turn kill after Round 1 of 3, post-edit) ===
+  [nc-gatelog-sqlite-strict] crash... OK dupes=1 ext_dupes=0 parity=True ret=None
+  [pi-sqlite-strict] crash... OK dupes=0 ext_dupes=0 parity=True ret=-
+
+[workload-t] done -> /content/recheck/out-t/results.jsonl

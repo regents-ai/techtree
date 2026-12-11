@@ -1,0 +1,14 @@
+warning: field `held_tool_bytes` is never read
+   --> /content/recheck/bench/nanocode-driver/src/workload_t.rs:246:9
+    |
+239 | pub struct RetentionStats {
+    |            -------------- field in this struct
+...
+246 |     pub held_tool_bytes: u64,
+    |         ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+{"harness": "nanocode", "version": "8e5adef2cafedfd017dac3ebbb9945f55580f0a4", "nanocode": "8e5adef2cafedfd017dac3ebbb9945f55580f0a4", "nanocode_ref": "8e5adef2cafedfd017dac3ebbb9945f55580f0a4",
+ "bench": "196572055bed005751447fcd5440f45858dc6357", "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "profile": "dist", "allocator": "nanocode-heap", "sqlite": "rusqlite 0.38 bundled", "postgres": ""}

@@ -1,0 +1,15 @@
+[workload-t] host={'hostname': '0f6d6d0b6262', 'kernel': '6.6.159+', 'cpu': 'AMD EPYC 7B12', 'cpus': 8, 'mem_gib': 51.0}
+
+=== SWEEP N=9 ===
+  [nc-mem N=9] run... OK turn=24.787ms rss=18.102MB iso=-MiB disk=0B maxVal=- wall=0.285s
+  [nc-gatelog-sqlite-strict N=9] run... OK turn=52.956ms rss=17.367MB iso=-MiB disk=2347008B maxVal=- wall=0.571s
+  [nc-gatelog-sqlite-strict N=9] resume (drop_caches=False, warmed=1)... OK resume=7.722ms retention=0.8542 intact=21/216
+  [nc-gatelog-sqlite-process N=9] run... OK turn=35.027ms rss=17.379MB iso=-MiB disk=2347008B maxVal=- wall=0.385s
+  [nc-gatelog-sqlite-process N=9] resume (drop_caches=False, warmed=1)... OK resume=7.439ms retention=0.8542 intact=21/216
+  [pi-mem N=9] run... OK turn=56.858ms rss=126.969MB iso=-MiB disk=NoneB maxVal=- wall=0.722s
+  [pi-sqlite-strict N=9] run... OK turn=340.935ms rss=130.352MB iso=-MiB disk=6664192B maxVal=530296 wall=3.334s
+  [pi-sqlite-strict N=9] resume (drop_caches=False, warmed=13833)... DNF resume=Nonems retention=- intact=-/-
+  [pi-sqlite-process N=9] run... OK turn=104.087ms rss=132.941MB iso=-MiB disk=6664192B maxVal=530296 wall=1.187s
+  [pi-sqlite-process N=9] resume (drop_caches=False, warmed=13833)... DNF resume=Nonems retention=- intact=-/-
+
+[workload-t] done -> /content/recheck/out-t3/results.jsonl

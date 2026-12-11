@@ -4,6 +4,11 @@
 
 ### Added
 
+- **Re-checks.** A new folder, `rechecks/`, for independent re-checks of other
+  teams' published results. The first is `rechecks/nanocode-2026-12-11/`: a
+  recount of the published Nanocode eval records and a fresh run of its
+  durability benchmark on two cloud machines, with the report, every script
+  and the raw outputs.
 - **Skill Check.** A free, read-only check for any Skill folder, in
   `skill-check/`. One command, with no account and nothing to install first,
   answers seven things: can Techtree carry the folder as it is, which of its

@@ -1,0 +1,1185 @@
+{
+  "repo_commit_checked": null,
+  "pairs": {
+    "nanocode-astra": {
+      "trials": 310,
+      "unique_slots": 310,
+      "duplicate_slots": 0,
+      "tasks": 62,
+      "non_cpu_tasks": [],
+      "every_task_has_repeats_1_to_5": true,
+      "outcomes": {
+        "failed": 94,
+        "passed": 212,
+        "errored": 4
+      },
+      "passed": 212,
+      "pass_rate_pct": 68.39,
+      "published_passed": 212,
+      "passed_matches_published": true
+    },
+    "nanocode-sol": {
+      "trials": 310,
+      "unique_slots": 310,
+      "duplicate_slots": 0,
+      "tasks": 62,
+      "non_cpu_tasks": [],
+      "every_task_has_repeats_1_to_5": true,
+      "outcomes": {
+        "failed": 109,
+        "passed": 200,
+        "errored": 1
+      },
+      "passed": 200,
+      "pass_rate_pct": 64.52,
+      "published_passed": 200,
+      "passed_matches_published": true
+    },
+    "nanocode-opus": {
+      "trials": 310,
+      "unique_slots": 310,
+      "duplicate_slots": 0,
+      "tasks": 62,
+      "non_cpu_tasks": [],
+      "every_task_has_repeats_1_to_5": true,
+      "outcomes": {
+        "failed": 94,
+        "passed": 211,
+        "errored": 5
+      },
+      "passed": 211,
+      "pass_rate_pct": 68.06,
+      "published_passed": 211,
+      "passed_matches_published": true
+    },
+    "pi-astra": {
+      "trials": 310,
+      "unique_slots": 310,
+      "duplicate_slots": 0,
+      "tasks": 62,
+      "non_cpu_tasks": [],
+      "every_task_has_repeats_1_to_5": true,
+      "outcomes": {
+        "failed": 98,
+        "passed": 212
+      },
+      "passed": 212,
+      "pass_rate_pct": 68.39,
+      "published_passed": 212,
+      "passed_matches_published": true
+    },
+    "pi-sol": {
+      "trials": 310,
+      "unique_slots": 310,
+      "duplicate_slots": 0,
+      "tasks": 62,
+      "non_cpu_tasks": [],
+      "every_task_has_repeats_1_to_5": true,
+      "outcomes": {
+        "failed": 114,
+        "passed": 196
+      },
+      "passed": 196,
+      "pass_rate_pct": 63.23,
+      "published_passed": 196,
+      "passed_matches_published": true
+    },
+    "codex-astra": {
+      "trials": 310,
+      "unique_slots": 310,
+      "duplicate_slots": 0,
+      "tasks": 62,
+      "non_cpu_tasks": [],
+      "every_task_has_repeats_1_to_5": true,
+      "outcomes": {
+        "failed": 116,
+        "passed": 194
+      },
+      "passed": 194,
+      "pass_rate_pct": 62.58,
+      "published_passed": 194,
+      "passed_matches_published": true
+    },
+    "codex-sol": {
+      "trials": 310,
+      "unique_slots": 310,
+      "duplicate_slots": 0,
+      "tasks": 62,
+      "non_cpu_tasks": [],
+      "every_task_has_repeats_1_to_5": true,
+      "outcomes": {
+        "failed": 115,
+        "passed": 195
+      },
+      "passed": 195,
+      "pass_rate_pct": 62.9,
+      "published_passed": 195,
+      "passed_matches_published": true
+    },
+    "claudecode-opus": {
+      "trials": 310,
+      "unique_slots": 310,
+      "duplicate_slots": 0,
+      "tasks": 62,
+      "non_cpu_tasks": [],
+      "every_task_has_repeats_1_to_5": true,
+      "outcomes": {
+        "failed": 108,
+        "passed": 202
+      },
+      "passed": 202,
+      "pass_rate_pct": 65.16,
+      "published_passed": 202,
+      "passed_matches_published": true
+    },
+    "claudecode-fable": {
+      "trials": 310,
+      "unique_slots": 310,
+      "duplicate_slots": 0,
+      "tasks": 62,
+      "non_cpu_tasks": [],
+      "every_task_has_repeats_1_to_5": true,
+      "outcomes": {
+        "passed": 199,
+        "failed": 111
+      },
+      "passed": 199,
+      "pass_rate_pct": 64.19,
+      "published_passed": 199,
+      "passed_matches_published": true
+    },
+    "claudecode-sonnet": {
+      "trials": 310,
+      "unique_slots": 310,
+      "duplicate_slots": 0,
+      "tasks": 62,
+      "non_cpu_tasks": [],
+      "every_task_has_repeats_1_to_5": true,
+      "outcomes": {
+        "failed": 116,
+        "passed": 194
+      },
+      "passed": 194,
+      "pass_rate_pct": 62.58,
+      "published_passed": 194,
+      "passed_matches_published": true
+    }
+  },
+  "findings": {
+    "pi_stitching": {
+      "pi-astra": {
+        "raw_attempts": 647,
+        "slots": 310,
+        "attempts_per_slot": {
+          "1": 49,
+          "2": 186,
+          "3": 74,
+          "4": 1
+        },
+        "slots_with_more_than_one_settled_attempt": 0,
+        "multi_settled_examples": [],
+        "first_attempt_outcomes": {
+          "errored": 261,
+          "failed": 19,
+          "passed": 30
+        },
+        "run1_only_outcomes": {
+          "errored": 261,
+          "failed": 19,
+          "passed": 30
+        },
+        "passed_if_earliest_settled_chosen": 212,
+        "errored_attempts_that_made_model_calls": 213,
+        "errored_attempts_with_model_calls_median_calls": 9,
+        "error_kinds_top": [
+          [
+            [
+              "agent",
+              "pi ended with an error: nanoeval API error (500): 500 Error proxying r"
+            ],
+            204
+          ],
+          [
+            [
+              "environment",
+              "Converter.ConvertError: the converter failed at tools: /workspace/nano"
+            ],
+            102
+          ],
+          [
+            [
+              "environment",
+              "Converter.ConvertError: the converter failed at tools: nanoeval-krun: "
+            ],
+            9
+          ],
+          [
+            [
+              "agent",
+              "pi ended with an error: Request timed out.: The operation was aborted."
+            ],
+            6
+          ],
+          [
+            [
+              "agent",
+              "pi ended with an error: Error reading response: malformed server-sent "
+            ],
+            5
+          ],
+          [
+            [
+              "agent",
+              "pi ended with an error: nanoeval API error (500): 500 Container sudden"
+            ],
+            4
+          ]
+        ]
+      },
+      "pi-sol": {
+        "raw_attempts": 654,
+        "slots": 310,
+        "attempts_per_slot": {
+          "1": 46,
+          "2": 188,
+          "3": 72,
+          "4": 4
+        },
+        "slots_with_more_than_one_settled_attempt": 4,
+        "multi_settled_examples": [
+          [
+            [
+              "ks-solver-cpp",
+              1
+            ],
+            [
+              [
+                "1cb0d57b",
+                "errored"
+              ],
+              [
+                "67eeb7de",
+                "errored"
+              ],
+              [
+                "050d1281",
+                "passed"
+              ],
+              [
+                "1d584e30",
+                "passed"
+              ]
+            ]
+          ],
+          [
+            [
+              "ks-solver-cpp",
+              2
+            ],
+            [
+              [
+                "1cb0d57b",
+                "errored"
+              ],
+              [
+                "67eeb7de",
+                "errored"
+              ],
+              [
+                "050d1281",
+                "passed"
+              ],
+              [
+                "1d584e30",
+                "passed"
+              ]
+            ]
+          ],
+          [
+            [
+              "ks-solver-cpp",
+              4
+            ],
+            [
+              [
+                "1cb0d57b",
+                "errored"
+              ],
+              [
+                "67eeb7de",
+                "passed"
+              ],
+              [
+                "1d584e30",
+                "passed"
+              ]
+            ]
+          ],
+          [
+            [
+              "ks-solver-cpp",
+              5
+            ],
+            [
+              [
+                "1cb0d57b",
+                "errored"
+              ],
+              [
+                "67eeb7de",
+                "passed"
+              ],
+              [
+                "1d584e30",
+                "passed"
+              ]
+            ]
+          ]
+        ],
+        "first_attempt_outcomes": {
+          "errored": 264,
+          "passed": 24,
+          "failed": 22
+        },
+        "run1_only_outcomes": {
+          "errored": 264,
+          "passed": 24,
+          "failed": 22
+        },
+        "passed_if_earliest_settled_chosen": 196,
+        "errored_attempts_that_made_model_calls": 217,
+        "errored_attempts_with_model_calls_median_calls": 8,
+        "error_kinds_top": [
+          [
+            [
+              "agent",
+              "pi ended with an error: nanoeval API error (500): 500 Error proxying r"
+            ],
+            208
+          ],
+          [
+            [
+              "environment",
+              "Converter.ConvertError: the converter failed at tools: /workspace/nano"
+            ],
+            86
+          ],
+          [
+            [
+              "agent",
+              "pi ended with an error: Request timed out.: The operation was aborted."
+            ],
+            11
+          ],
+          [
+            [
+              "agent",
+              "pi ended with an error: OpenAI Responses stream ended before a termina"
+            ],
+            10
+          ],
+          [
+            [
+              "environment",
+              "Converter.ConvertError: the converter failed at tools: nanoeval-krun: "
+            ],
+            9
+          ],
+          [
+            [
+              "agent",
+              "pi ended with an error: Error reading response: malformed server-sent "
+            ],
+            9
+          ]
+        ]
+      }
+    },
+    "costs": {
+      "nanocode-astra": {
+        "token_list_usd": 1462.99,
+        "token_list_per_pass": 6.9,
+        "sum_of_per_attempt_metered_usd": 357.48,
+        "run_level_metered_usd": 361.05,
+        "run_level_per_pass": 1.7,
+        "run_unpriced_responses": 17407,
+        "run_listed_responses": 0,
+        "run_uncosted_attempts": 61,
+        "attempts_without_usage": 3,
+        "cache_write_tokens": 0,
+        "published_per_pass": 6.9,
+        "run_state": "finished",
+        "provider": "codex"
+      },
+      "nanocode-sol": {
+        "token_list_usd": 331.88,
+        "token_list_per_pass": 1.66,
+        "sum_of_per_attempt_metered_usd": 130.13,
+        "run_level_metered_usd": 131.42,
+        "run_level_per_pass": 0.66,
+        "run_unpriced_responses": 16439,
+        "run_listed_responses": 0,
+        "run_uncosted_attempts": 30,
+        "attempts_without_usage": 1,
+        "cache_write_tokens": 0,
+        "published_per_pass": 1.66,
+        "run_state": "finished",
+        "provider": "codex"
+      },
+      "nanocode-opus": {
+        "token_list_usd": 3647.88,
+        "token_list_per_pass": 17.29,
+        "sum_of_per_attempt_metered_usd": 4054.89,
+        "run_level_metered_usd": 4177.94,
+        "run_level_per_pass": 19.8,
+        "run_unpriced_responses": 551,
+        "run_listed_responses": 33245,
+        "run_uncosted_attempts": 11,
+        "attempts_without_usage": 5,
+        "cache_write_tokens": 142149143,
+        "published_per_pass": 19.8,
+        "run_state": "running",
+        "provider": "claude"
+      },
+      "pi-astra": {
+        "token_list_usd_stitched_310": 1290.23,
+        "per_pass_stitched": 6.09,
+        "token_list_usd_all_attempts": 1525.49,
+        "per_pass_all_attempts": 7.2,
+        "published_per_pass": 6.09
+      },
+      "pi-sol": {
+        "token_list_usd_stitched_310": 355.75,
+        "per_pass_stitched": 1.82,
+        "token_list_usd_all_attempts": 426.86,
+        "per_pass_all_attempts": 2.18,
+        "published_per_pass": 1.82
+      },
+      "codex-astra": {
+        "harbor_total_cost_usd_66_tasks": 1409.14,
+        "harbor_successes_66_tasks": 205,
+        "per_pass_66_over_66": 6.87,
+        "per_pass_if_66_task_cost_over_62_task_passes": 7.26,
+        "published_per_pass": 6.87,
+        "token_fields": {
+          "total_tokens": 1115258588,
+          "uncached_input_tokens": 1098793512,
+          "cached_input_tokens": 1066174201,
+          "output_tokens": 16465076
+        },
+        "uncached_plus_output_equals_total": true,
+        "cached_exceeds_what_uncached_label_allows": true
+      },
+      "codex-sol": {
+        "harbor_total_cost_usd_66_tasks": 349.16,
+        "harbor_successes_66_tasks": 203,
+        "per_pass_66_over_66": 1.72,
+        "per_pass_if_66_task_cost_over_62_task_passes": 1.79,
+        "published_per_pass": 1.72,
+        "token_fields": {
+          "total_tokens": 1085250438,
+          "uncached_input_tokens": 1069225149,
+          "cached_input_tokens": 1034590540,
+          "output_tokens": 16025289
+        },
+        "uncached_plus_output_equals_total": true,
+        "cached_exceeds_what_uncached_label_allows": true
+      },
+      "claudecode-opus": {
+        "harbor_total_cost_usd_66_tasks": 4718.65,
+        "harbor_successes_66_tasks": 217,
+        "per_pass_66_over_66": 21.74,
+        "per_pass_if_66_task_cost_over_62_task_passes": 23.36,
+        "published_per_pass": 21.74,
+        "token_fields": {
+          "total_tokens": 8034082467,
+          "uncached_input_tokens": 7945267860,
+          "cached_input_tokens": 7699681320,
+          "output_tokens": 88814607
+        },
+        "uncached_plus_output_equals_total": true,
+        "cached_exceeds_what_uncached_label_allows": true
+      },
+      "claudecode-fable": {
+        "harbor_total_cost_usd_66_tasks": 16492.76,
+        "harbor_successes_66_tasks": 217,
+        "per_pass_66_over_66": 76.0,
+        "per_pass_if_66_task_cost_over_62_task_passes": 82.88,
+        "published_per_pass": 76.0,
+        "token_fields": {
+          "total_tokens": 15726404102,
+          "uncached_input_tokens": 15564257872,
+          "cached_input_tokens": 14858870781,
+          "output_tokens": 162146230
+        },
+        "uncached_plus_output_equals_total": true,
+        "cached_exceeds_what_uncached_label_allows": true
+      },
+      "claudecode-sonnet": {
+        "harbor_total_cost_usd_66_tasks": 7333.64,
+        "harbor_successes_66_tasks": 211,
+        "per_pass_66_over_66": 34.76,
+        "per_pass_if_66_task_cost_over_62_task_passes": 37.8,
+        "published_per_pass": 34.76,
+        "token_fields": {
+          "total_tokens": 19413047384,
+          "uncached_input_tokens": 19226469499,
+          "cached_input_tokens": 18580542667,
+          "output_tokens": 186577885
+        },
+        "uncached_plus_output_equals_total": true,
+        "cached_exceeds_what_uncached_label_allows": true
+      }
+    },
+    "task_checksums": {
+      "tasks_checked": 62,
+      "tasks_with_more_than_one_checksum_across_sources": 1,
+      "examples": {
+        "payments-pipeline-fix": [
+          "sha256:6bbdef6a878cd5b34e951623d0e404adb19ea2f4699cfa89a803ec91b08398a7",
+          "sha256:ed92bf0b59203522407a2f628f186ccd11ee300a7a1ee04641f9510e46db1f14"
+        ]
+      }
+    },
+    "durations": {
+      "codex-astra": {
+        "agent_execution": {
+          "n": 310,
+          "median_min": 12.7,
+          "p90_min": 24.4,
+          "max_min": 291.9
+        },
+        "whole_trial": {
+          "n": 310,
+          "median_min": 15.6,
+          "p90_min": 27.4,
+          "max_min": 293.7
+        },
+        "trials_without_agent_execution_times": 0,
+        "trial_dates": [
+          "2026-11-17",
+          "2026-11-17"
+        ],
+        "row_date": "2026-11-17",
+        "avg_trial_duration_sec_published_66": 1349.5,
+        "exceptions_in_cpu_trials": {}
+      },
+      "codex-sol": {
+        "agent_execution": {
+          "n": 310,
+          "median_min": 9.2,
+          "p90_min": 19.3,
+          "max_min": 292.5
+        },
+        "whole_trial": {
+          "n": 310,
+          "median_min": 12.1,
+          "p90_min": 22.4,
+          "max_min": 294.9
+        },
+        "trials_without_agent_execution_times": 0,
+        "trial_dates": [
+          "2026-11-17",
+          "2026-11-17"
+        ],
+        "row_date": "2026-11-17",
+        "avg_trial_duration_sec_published_66": 1214.3,
+        "exceptions_in_cpu_trials": {}
+      },
+      "claudecode-opus": {
+        "agent_execution": {
+          "n": 1,
+          "median_min": 140.8,
+          "p90_min": 140.8,
+          "max_min": 140.8
+        },
+        "whole_trial": {
+          "n": 310,
+          "median_min": 0.7,
+          "p90_min": 3.7,
+          "max_min": 144.8
+        },
+        "trials_without_agent_execution_times": 309,
+        "trial_dates": [
+          "2026-09-29",
+          "2026-11-03"
+        ],
+        "row_date": "2026-09-22",
+        "avg_trial_duration_sec_published_66": 4790.4,
+        "exceptions_in_cpu_trials": {
+          "AgentSafetyRefusalError": 2,
+          "RewardFileNotFoundError": 1,
+          "OutputTokenExceededError": 4
+        }
+      },
+      "claudecode-fable": {
+        "agent_execution": {
+          "n": 310,
+          "median_min": 87.1,
+          "p90_min": 258.8,
+          "max_min": 425.6
+        },
+        "whole_trial": {
+          "n": 310,
+          "median_min": 88.8,
+          "p90_min": 263.5,
+          "max_min": 428.4
+        },
+        "trials_without_agent_execution_times": 0,
+        "trial_dates": [
+          "2026-11-09",
+          "2026-11-10"
+        ],
+        "row_date": "2026-11-09",
+        "avg_trial_duration_sec_published_66": 7333,
+        "exceptions_in_cpu_trials": {
+          "OutputTokenExceededError": 7,
+          "AgentSafetyRefusalError": 1
+        }
+      },
+      "claudecode-sonnet": {
+        "agent_execution": {
+          "n": 0
+        },
+        "whole_trial": {
+          "n": 310,
+          "median_min": 0.7,
+          "p90_min": 3.3,
+          "max_min": 17.2
+        },
+        "trials_without_agent_execution_times": 310,
+        "trial_dates": [
+          "2026-11-03",
+          "2026-11-03"
+        ],
+        "row_date": "2026-09-28",
+        "avg_trial_duration_sec_published_66": 7431.6,
+        "exceptions_in_cpu_trials": {
+          "OutputTokenExceededError": 3,
+          "AgentSafetyRefusalError": 1
+        }
+      },
+      "nanocode-astra": {
+        "agent_execution_field": {
+          "n": 310,
+          "median_min": 26.3,
+          "p90_min": 71.5,
+          "max_min": 475.4
+        },
+        "attempts_where_agent_execution_field_is_zero": 4,
+        "started_to_finished": {
+          "n": 310,
+          "median_min": 28.6,
+          "p90_min": 78.5,
+          "max_min": 491.8
+        },
+        "attempts_longer_than_longest_harbor_agent_run_on_same_task": 17,
+        "of_those_passed": 12,
+        "passes_over_1h": 32,
+        "passes_over_2h": 12,
+        "passes_over_4h": 6
+      },
+      "nanocode-sol": {
+        "agent_execution_field": {
+          "n": 310,
+          "median_min": 16.2,
+          "p90_min": 42.6,
+          "max_min": 318.6
+        },
+        "attempts_where_agent_execution_field_is_zero": 1,
+        "started_to_finished": {
+          "n": 310,
+          "median_min": 17.2,
+          "p90_min": 45.0,
+          "max_min": 716.7
+        },
+        "attempts_longer_than_longest_harbor_agent_run_on_same_task": 12,
+        "of_those_passed": 11,
+        "passes_over_1h": 14,
+        "passes_over_2h": 5,
+        "passes_over_4h": 5
+      },
+      "nanocode-opus": {
+        "agent_execution_field": {
+          "n": 305,
+          "median_min": 58.0,
+          "p90_min": 228.0,
+          "max_min": 480.1
+        },
+        "attempts_where_agent_execution_field_is_zero": 0,
+        "started_to_finished": {
+          "n": 305,
+          "median_min": 59.1,
+          "p90_min": 232.6,
+          "max_min": 482.8
+        },
+        "attempts_longer_than_longest_harbor_agent_run_on_same_task": 63,
+        "of_those_passed": 39,
+        "passes_over_1h": 103,
+        "passes_over_2h": 55,
+        "passes_over_4h": 15
+      },
+      "pi-astra": {
+        "agent_execution_field": {
+          "n": 310,
+          "median_min": 26.4,
+          "p90_min": 65.1,
+          "max_min": 289.6
+        },
+        "attempts_where_agent_execution_field_is_zero": 0,
+        "started_to_finished": {
+          "n": 310,
+          "median_min": 27.6,
+          "p90_min": 66.5,
+          "max_min": 289.8
+        },
+        "attempts_longer_than_longest_harbor_agent_run_on_same_task": 7,
+        "of_those_passed": 6,
+        "passes_over_1h": 24,
+        "passes_over_2h": 6,
+        "passes_over_4h": 5
+      },
+      "pi-sol": {
+        "agent_execution_field": {
+          "n": 310,
+          "median_min": 23.0,
+          "p90_min": 67.6,
+          "max_min": 293.0
+        },
+        "attempts_where_agent_execution_field_is_zero": 0,
+        "started_to_finished": {
+          "n": 310,
+          "median_min": 23.7,
+          "p90_min": 71.0,
+          "max_min": 293.2
+        },
+        "attempts_longer_than_longest_harbor_agent_run_on_same_task": 11,
+        "of_those_passed": 8,
+        "passes_over_1h": 33,
+        "passes_over_2h": 3,
+        "passes_over_4h": 3
+      }
+    },
+    "run_limits": {
+      "nanocode-astra": {
+        "limits": {
+          "attachSec": 60,
+          "claims": 3,
+          "leaseSec": 60,
+          "noDeadline": true,
+          "setupSec": 600,
+          "stepRetries": 3
+        },
+        "web_blocklist_entries": 20,
+        "state": "finished",
+        "pins": {
+          "hands": [
+            "nanocode-cli-1a946f3"
+          ],
+          "harness": "nanocode-ts build-18a755f"
+        }
+      },
+      "nanocode-sol": {
+        "limits": {
+          "attachSec": 60,
+          "claims": 3,
+          "leaseSec": 60,
+          "noDeadline": true,
+          "setupSec": 600,
+          "stepRetries": 3
+        },
+        "web_blocklist_entries": 20,
+        "state": "finished",
+        "pins": {
+          "hands": [
+            "nanocode-cli-1a946f3"
+          ],
+          "harness": "nanocode-ts build-18a755f"
+        }
+      },
+      "nanocode-opus": {
+        "limits": {
+          "attachSec": 60,
+          "claims": 3,
+          "leaseSec": 60,
+          "noDeadline": true,
+          "setupSec": 3600,
+          "stepRetries": 3
+        },
+        "web_blocklist_entries": null,
+        "state": "running",
+        "pins": {
+          "hands": [
+            "nanocode-cli-37fc0e8"
+          ],
+          "harness": "nanocode-ts build-e2c39f6"
+        }
+      }
+    },
+    "pi_run_limits": {
+      "1cb0d57b": {
+        "limits": {
+          "attachSec": 60,
+          "claims": 3,
+          "leaseSec": 60,
+          "noDeadline": true,
+          "setupSec": 600,
+          "stepRetries": 3
+        },
+        "web_blocklist": null,
+        "pins": {
+          "hands": [
+            "nanocode-cli-1a946f3"
+          ],
+          "harness": "nanocode-ts build-a648294"
+        },
+        "counts": {
+          "total": 620,
+          "passed": 54,
+          "failed": 41,
+          "errored": 525
+        }
+      },
+      "67eeb7de": {
+        "limits": {
+          "attachSec": 60,
+          "claims": 3,
+          "leaseSec": 60,
+          "noDeadline": true,
+          "setupSec": 600,
+          "stepRetries": 3
+        },
+        "web_blocklist": null,
+        "pins": {
+          "hands": [
+            "nanocode-cli-1a946f3"
+          ],
+          "harness": "nanocode-ts build-a648294"
+        },
+        "counts": {
+          "total": 524,
+          "passed": 249,
+          "failed": 126,
+          "errored": 149
+        }
+      },
+      "050d1281": {
+        "limits": {
+          "attachSec": 60,
+          "claims": 3,
+          "leaseSec": 60,
+          "noDeadline": true,
+          "setupSec": 600,
+          "stepRetries": 3
+        },
+        "web_blocklist": null,
+        "pins": {
+          "hands": [
+            "nanocode-cli-1a946f3"
+          ],
+          "harness": "nanocode-ts build-1f41a77"
+        },
+        "counts": {
+          "total": 148,
+          "passed": 102,
+          "failed": 43,
+          "errored": 3
+        }
+      },
+      "5641c7c4": {
+        "limits": {
+          "attachSec": 60,
+          "claims": 3,
+          "leaseSec": 60,
+          "noDeadline": true,
+          "setupSec": 600,
+          "stepRetries": 3
+        },
+        "web_blocklist": null,
+        "pins": {
+          "hands": [
+            "nanocode-cli-1a946f3"
+          ],
+          "harness": "nanocode-ts build-e792f2a"
+        },
+        "counts": {
+          "total": 3,
+          "passed": 2,
+          "failed": 1,
+          "errored": 0
+        }
+      },
+      "1d584e30": {
+        "limits": {
+          "attachSec": 60,
+          "claims": 3,
+          "leaseSec": 60,
+          "noDeadline": true,
+          "setupSec": 600,
+          "stepRetries": 3
+        },
+        "web_blocklist": null,
+        "pins": {
+          "hands": [
+            "nanocode-cli-1a946f3"
+          ],
+          "harness": "nanocode-ts build-e792f2a"
+        },
+        "counts": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "errored": 0
+        }
+      },
+      "2c228d21": {
+        "limits": {
+          "attachSec": 60,
+          "claims": 3,
+          "leaseSec": 60,
+          "noDeadline": true,
+          "setupSec": 600,
+          "stepRetries": 3
+        },
+        "web_blocklist": null,
+        "pins": {
+          "hands": [
+            "nanocode-cli-1a946f3"
+          ],
+          "harness": "nanocode-ts build-e792f2a"
+        },
+        "counts": {
+          "total": 1,
+          "passed": 0,
+          "failed": 1,
+          "errored": 0
+        }
+      }
+    },
+    "nanocode_errored": {
+      "nanocode-astra": [
+        {
+          "task": "heat-pump-warranty",
+          "repeat": 2,
+          "claims": 3,
+          "kind": "environment",
+          "message": "the attempt lost its runner 3 times, the limit of the run: the lease of runner 5 was released in the run phase"
+        },
+        {
+          "task": "vba-userform-port",
+          "repeat": 3,
+          "claims": 1,
+          "kind": "environment",
+          "message": "Error: /rows/a00181/agent answered 504: {\"error\":\"session request timed out\"}"
+        },
+        {
+          "task": "heat-pump-warranty",
+          "repeat": 4,
+          "claims": 3,
+          "kind": "environment",
+          "message": "the attempt lost its runner 3 times, the limit of the run: the lease of runner 6 was released in the run phase"
+        },
+        {
+          "task": "heat-pump-warranty",
+          "repeat": 5,
+          "claims": 3,
+          "kind": "environment",
+          "message": "the attempt lost its runner 3 times, the limit of the run: the lease of runner 7 was released in the run phase"
+        }
+      ],
+      "nanocode-sol": [
+        {
+          "task": "heat-pump-warranty",
+          "repeat": 1,
+          "claims": 3,
+          "kind": "environment",
+          "message": "the attempt lost its runner 3 times, the limit of the run: the lease of runner 5 expired in the run phase"
+        }
+      ],
+      "nanocode-opus": [
+        {
+          "task": "heat-pump-warranty",
+          "repeat": 1,
+          "claims": 3,
+          "kind": "unfinished",
+          "message": "attempt did not settle before run stop; counted as non-pass in 310 denominator"
+        },
+        {
+          "task": "freight-dispatch-shift",
+          "repeat": 4,
+          "claims": 2,
+          "kind": "unfinished",
+          "message": "attempt did not settle before run stop; counted as non-pass in 310 denominator"
+        },
+        {
+          "task": "lake-temp-glm",
+          "repeat": 5,
+          "claims": 2,
+          "kind": "unfinished",
+          "message": "attempt did not settle before run stop; counted as non-pass in 310 denominator"
+        },
+        {
+          "task": "legacy-utility-triage",
+          "repeat": 5,
+          "claims": 2,
+          "kind": "unfinished",
+          "message": "attempt did not settle before run stop; counted as non-pass in 310 denominator"
+        },
+        {
+          "task": "photonic-waveguide-routing",
+          "repeat": 5,
+          "claims": 3,
+          "kind": "unfinished",
+          "message": "attempt did not settle before run stop; counted as non-pass in 310 denominator"
+        }
+      ]
+    },
+    "nanocode_failed_with_failure_note": {
+      "nanocode-astra": [],
+      "nanocode-sol": [],
+      "nanocode-opus": [
+        [
+          [
+            "agent_timeout",
+            "the agent did not finish within 28800 s"
+          ],
+          8
+        ]
+      ]
+    },
+    "nanocode_claims": {
+      "nanocode-astra": {
+        "1": 286,
+        "2": 20,
+        "3": 4
+      },
+      "nanocode-sol": {
+        "1": 286,
+        "3": 7,
+        "2": 17
+      },
+      "nanocode-opus": {
+        "1": 302,
+        "3": 3,
+        "2": 5
+      }
+    },
+    "pass_rate_ci": {
+      "nanocode-astra": {
+        "point_pct": 68.39,
+        "ci95_low": 57.1,
+        "ci95_high": 79.03
+      },
+      "pi-astra": {
+        "point_pct": 68.39,
+        "ci95_low": 57.42,
+        "ci95_high": 79.03
+      },
+      "codex-astra": {
+        "point_pct": 62.58,
+        "ci95_low": 51.29,
+        "ci95_high": 73.55
+      },
+      "nanocode-sol": {
+        "point_pct": 64.52,
+        "ci95_low": 53.87,
+        "ci95_high": 74.84
+      },
+      "pi-sol": {
+        "point_pct": 63.23,
+        "ci95_low": 52.58,
+        "ci95_high": 73.55
+      },
+      "codex-sol": {
+        "point_pct": 62.9,
+        "ci95_low": 52.26,
+        "ci95_high": 73.23
+      },
+      "nanocode-opus": {
+        "point_pct": 68.06,
+        "ci95_low": 58.39,
+        "ci95_high": 77.42
+      },
+      "claudecode-opus": {
+        "point_pct": 65.16,
+        "ci95_low": 55.16,
+        "ci95_high": 74.52
+      },
+      "claudecode-fable": {
+        "point_pct": 64.19,
+        "ci95_low": 53.55,
+        "ci95_high": 74.19
+      },
+      "claudecode-sonnet": {
+        "point_pct": 62.58,
+        "ci95_low": 51.94,
+        "ci95_high": 72.9
+      }
+    },
+    "paired_differences": {
+      "nanocode-astra minus pi-astra": {
+        "point_pct": 0.0,
+        "ci95_low": -3.55,
+        "ci95_high": 3.87,
+        "sign_flip_p": 1.0,
+        "tasks_a_better": 5,
+        "tasks_b_better": 5,
+        "tasks_tied": 52
+      },
+      "nanocode-astra minus codex-astra": {
+        "point_pct": 5.81,
+        "ci95_low": 0.0,
+        "ci95_high": 12.26,
+        "sign_flip_p": 0.0832,
+        "tasks_a_better": 9,
+        "tasks_b_better": 4,
+        "tasks_tied": 49
+      },
+      "nanocode-sol minus pi-sol": {
+        "point_pct": 1.29,
+        "ci95_low": -4.84,
+        "ci95_high": 7.1,
+        "sign_flip_p": 0.7622,
+        "tasks_a_better": 14,
+        "tasks_b_better": 11,
+        "tasks_tied": 37
+      },
+      "nanocode-sol minus codex-sol": {
+        "point_pct": 1.61,
+        "ci95_low": -3.55,
+        "ci95_high": 7.42,
+        "sign_flip_p": 0.6632,
+        "tasks_a_better": 9,
+        "tasks_b_better": 9,
+        "tasks_tied": 44
+      },
+      "nanocode-opus minus claudecode-opus": {
+        "point_pct": 2.9,
+        "ci95_low": -2.58,
+        "ci95_high": 8.71,
+        "sign_flip_p": 0.384,
+        "tasks_a_better": 14,
+        "tasks_b_better": 7,
+        "tasks_tied": 41
+      },
+      "nanocode-opus minus claudecode-fable": {
+        "point_pct": 3.87,
+        "ci95_low": -2.58,
+        "ci95_high": 10.97,
+        "sign_flip_p": 0.3151,
+        "tasks_a_better": 14,
+        "tasks_b_better": 10,
+        "tasks_tied": 38
+      },
+      "nanocode-astra minus claudecode-fable": {
+        "point_pct": 4.19,
+        "ci95_low": -2.58,
+        "ci95_high": 11.61,
+        "sign_flip_p": 0.2985,
+        "tasks_a_better": 14,
+        "tasks_b_better": 9,
+        "tasks_tied": 39
+      }
+    }
+  }
+}

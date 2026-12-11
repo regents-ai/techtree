@@ -1,0 +1,137 @@
+{
+ "official_agent_timeouts": {
+  "atrx-vep-crispr": 28800.0,
+  "batched-eval-parity": 28800.0,
+  "biped-contact-dynamics": 28800.0,
+  "bun-sourcemap-leak": 28800.0,
+  "cad-model": 28800.0,
+  "cargo-flight-dispatch": 28800.0,
+  "coq-block-bound": 28800.0,
+  "ctr-optimization": 28800.0,
+  "cumulative-layout-shift": 28800.0,
+  "data-anonymization": 28800.0,
+  "distributed-dedup": 28800.0,
+  "embedding-drift-monitor": 28800.0,
+  "fin-saccr-rwa": 28800.0,
+  "foodstuff-beta-activity": 28800.0,
+  "formal-crypto": 28800.0,
+  "freecad-impeller": 28800.0,
+  "freecad-platform-drawing": 28800.0,
+  "freecad-spring-clip": 28800.0,
+  "freight-dispatch-shift": 28800.0,
+  "glycan-ms2-elucidation": 28800.0,
+  "gsea-proteomics": 28800.0,
+  "heat-pump-warranty": 28800.0,
+  "hof-topology-interpenetration": 28800.0,
+  "html-js-filter": 28800.0,
+  "interleaved-vigenere": 28800.0,
+  "intrastat-meldung": 28800.0,
+  "ks-solver-cpp": 28800.0,
+  "kv-live-surgery": 28800.0,
+  "lake-temp-glm": 28800.0,
+  "layout-config-recreation": 28800.0,
+  "layout-config-recreation2": 28800.0,
+  "legacy-utility-triage": 28800.0,
+  "live-database-cutover": 28800.0,
+  "mp-checkpoint-consolidation": 28800.0,
+  "music-harmony": 28800.0,
+  "mvcc-lsm-compaction": 28800.0,
+  "nextjs-performance": 28800.0,
+  "ontology-kg-querying": 28800.0,
+  "payments-pipeline-fix": 28800.0,
+  "photonic-waveguide-routing": 28800.0,
+  "pretrain-shard-corruption": 28800.0,
+  "production-planning": 28800.0,
+  "protein-autointerp-disulfide": 28800.0,
+  "react-lead-form": 28800.0,
+  "retro-console-soc": 28800.0,
+  "risk-scorer-replay": 28800.0,
+  "roy-polymorph-cn": 28800.0,
+  "rs-archive-clone": 28800.0,
+  "satb-audio-transcription": 28800.0,
+  "session-window-debug": 28800.0,
+  "sglang-qwen-burst": 28800.0,
+  "shadow-relay": 28800.0,
+  "sound-change-cascade": 28800.0,
+  "takens-embedding-lean": 28800.0,
+  "telecom-entity-resolution": 28800.0,
+  "uefi-bootkit": 28800.0,
+  "vba-userform-port": 28800.0,
+  "vf2-speedup-networkx": 28800.0,
+  "vllm-deepseek-streaming": 28800.0,
+  "vpp-loss-divergence": 28800.0,
+  "wal-recovery-ordering": 28800.0,
+  "wdm-design": 28800.0
+ },
+ "nanocode_vs_timeout": {
+  "nanocode-astra": {
+   "attempts_over_official_agent_timeout": [],
+   "attempts_ending_at_the_timeout": []
+  },
+  "nanocode-sol": {
+   "attempts_over_official_agent_timeout": [],
+   "attempts_ending_at_the_timeout": []
+  },
+  "nanocode-opus": {
+   "attempts_over_official_agent_timeout": [
+    [
+     "legacy-utility-triage",
+     1,
+     28806,
+     28800.0,
+     "failed"
+    ]
+   ],
+   "attempts_ending_at_the_timeout": [
+    [
+     "photonic-waveguide-routing",
+     1,
+     28801,
+     "failed"
+    ],
+    [
+     "session-window-debug",
+     1,
+     28801,
+     "failed"
+    ],
+    [
+     "legacy-utility-triage",
+     2,
+     28803,
+     "failed"
+    ],
+    [
+     "session-window-debug",
+     2,
+     28800,
+     "failed"
+    ],
+    [
+     "freight-dispatch-shift",
+     3,
+     28802,
+     "failed"
+    ],
+    [
+     "legacy-utility-triage",
+     3,
+     28801,
+     "failed"
+    ],
+    [
+     "photonic-waveguide-routing",
+     3,
+     28800,
+     "failed"
+    ],
+    [
+     "biped-contact-dynamics",
+     4,
+     28801,
+     "passed"
+    ]
+   ]
+  }
+ }
+}

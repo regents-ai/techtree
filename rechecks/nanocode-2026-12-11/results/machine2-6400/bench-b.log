@@ -1,0 +1,28 @@
+[bench 11:33:30] results -> /content/recheck/out-b (workload=W compact_every=200)
+[bench] nc-mem run N=6400 r1 6.6s
+[bench] nc-gatelog-sqlite-strict run N=6400 r1 25.7s
+[bench] nc-gatelog-sqlite-process run N=6400 r1 8.5s
+[bench] allen-mem run N=6400 r1 112.7s
+[bench] allen-sqlite-tmpfs run N=6400 r1 17.1s
+[bench] allen-sqlite-strict run N=6400 r1 162.5s
+[bench] pi-mem run N=6400 r1 32.3s
+[bench] pi-sqlite-process run N=6400 r1 67.8s
+[bench] pi-sqlite-strict run N=6400 r1 352.3s
+[bench] pi-jsonl-process run N=6400 r1 103.0s
+[bench] pi-jsonl-strict run N=6400 r1 764.5s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-strict resume N=6400 r1 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-process resume N=6400 r1 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] allen-sqlite-strict resume N=6400 r1 0.7s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-process resume N=6400 r1 0.3s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-strict resume N=6400 r1 0.4s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-process resume N=6400 r1 1.9s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-strict resume N=6400 r1 2.0s
+wrote SCOREBOARD.md (11 arms, N=6400, 0 losses)
+[bench 12:01:11] done: /content/recheck/out-b/results.jsonl, SCOREBOARD.md

@@ -1,0 +1,210 @@
+{
+ "source_url": "https://hub.harborframework.com/orgs/terminal-bench/datasets/terminal-bench",
+ "rows": {
+  "codex-gpt-6.2-astra": {
+   "rank": 6,
+   "leaderboard_id": "947c0b13-1d0f-43e0-bd7b-7e5d8c16187a",
+   "agent": "Codex",
+   "model": "GPT-6.2 Astra",
+   "date": "2026-11-17",
+   "live": {
+    "n_trials": "330",
+    "successes": "205",
+    "accuracy": "62.12",
+    "total_cost_usd": "1409.14",
+    "total_tokens": "1115258588",
+    "uncached_input_tokens": "1098793512",
+    "cached_input_tokens": "1066174201",
+    "output_tokens": "16465076",
+    "avg_trial_duration_sec": "1349.5",
+    "accuracy_ci95_half_width": "2.3"
+   },
+   "differences_from_repo_copy": {},
+   "date_matches": true
+  },
+  "codex-gpt-6.2-sol": {
+   "rank": 7,
+   "leaderboard_id": "947c0b13-1d0f-43e0-bd7b-7e5d8c16187a",
+   "agent": "Codex",
+   "model": "GPT-6.2 Sol",
+   "date": "2026-11-17",
+   "live": {
+    "n_trials": "330",
+    "successes": "203",
+    "accuracy": "61.52",
+    "total_cost_usd": "349.16",
+    "total_tokens": "1085250438",
+    "uncached_input_tokens": "1069225149",
+    "cached_input_tokens": "1034590540",
+    "output_tokens": "16025289",
+    "avg_trial_duration_sec": "1214.3",
+    "accuracy_ci95_half_width": "2.75"
+   },
+   "differences_from_repo_copy": {},
+   "date_matches": true
+  },
+  "claude-code-opus-5.5": {
+   "rank": 2,
+   "leaderboard_id": "947c0b13-1d0f-43e0-bd7b-7e5d8c16187a",
+   "agent": "Claude Code",
+   "model": "Opus 5.5",
+   "date": "2026-09-22",
+   "live": {
+    "n_trials": "330",
+    "successes": "217",
+    "accuracy": "65.76",
+    "total_cost_usd": "4718.65",
+    "total_tokens": "8034082467",
+    "uncached_input_tokens": "7945267860",
+    "cached_input_tokens": "7699681320",
+    "output_tokens": "88814607",
+    "avg_trial_duration_sec": "4790.4",
+    "accuracy_ci95_half_width": "3.11"
+   },
+   "differences_from_repo_copy": {},
+   "date_matches": true
+  },
+  "claude-code-fable-5.2": {
+   "rank": 2,
+   "leaderboard_id": "947c0b13-1d0f-43e0-bd7b-7e5d8c16187a",
+   "agent": "Claude Code",
+   "model": "Fable 5.2",
+   "date": "2026-11-09",
+   "live": {
+    "n_trials": "330",
+    "successes": "217",
+    "accuracy": "65.76",
+    "total_cost_usd": "16492.76",
+    "total_tokens": "15726404102",
+    "uncached_input_tokens": "15564257872",
+    "cached_input_tokens": "14858870781",
+    "output_tokens": "162146230",
+    "avg_trial_duration_sec": "7333",
+    "accuracy_ci95_half_width": "2.85"
+   },
+   "differences_from_repo_copy": {},
+   "date_matches": true
+  },
+  "claude-code-sonnet-5.5": {
+   "rank": 5,
+   "leaderboard_id": "947c0b13-1d0f-43e0-bd7b-7e5d8c16187a",
+   "agent": "Claude Code",
+   "model": "Sonnet 5.5",
+   "date": "2026-09-28",
+   "live": {
+    "n_trials": "330",
+    "successes": "211",
+    "accuracy": "63.94",
+    "total_cost_usd": "7333.64",
+    "total_tokens": "19413047384",
+    "uncached_input_tokens": "19226469499",
+    "cached_input_tokens": "18580542667",
+    "output_tokens": "186577885",
+    "avg_trial_duration_sec": "7431.6",
+    "accuracy_ci95_half_width": "3"
+   },
+   "differences_from_repo_copy": {},
+   "date_matches": true
+  }
+ },
+ "board_top": [
+  [
+   71.21,
+   330,
+   "GitHub Copilot",
+   "Copilot Fusion",
+   "max"
+  ],
+  [
+   65.76,
+   330,
+   "Claude Code",
+   "Opus 5.5",
+   "max"
+  ],
+  [
+   65.76,
+   330,
+   "Claude Code",
+   "Fable 5.2",
+   "max"
+  ],
+  [
+   64.55,
+   330,
+   "Antigravity CLI",
+   "Gemini 4 Carbon",
+   "high"
+  ],
+  [
+   63.94,
+   330,
+   "Claude Code",
+   "Sonnet 5.5",
+   "max"
+  ],
+  [
+   62.12,
+   330,
+   "Codex",
+   "GPT-6.2 Astra",
+   "max"
+  ],
+  [
+   61.52,
+   330,
+   "Codex",
+   "GPT-6.2 Sol",
+   "max"
+  ],
+  [
+   61.21,
+   330,
+   "Antigravity CLI",
+   "Gemini 4 Neon",
+   "xhigh"
+  ],
+  [
+   60.91,
+   330,
+   "Codex",
+   "GPT-6.1 Sol",
+   "max"
+  ],
+  [
+   60.3,
+   330,
+   "Codex",
+   "GPT-6 Astra",
+   "max"
+  ],
+  [
+   60.0,
+   330,
+   "Codex",
+   "GPT-6 Astra",
+   "high"
+  ],
+  [
+   59.7,
+   330,
+   "Codex",
+   "GPT-6 Astra",
+   "xhigh"
+  ],
+  [
+   59.7,
+   330,
+   "Claude Code",
+   "Kimi K3.1 Pro",
+   "max"
+  ],
+  [
+   57.58,
+   330,
+   "Claude Code",
+   "Fable 5.1",
+   "xhigh"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "hostname": "0f6d6d0b6262",
+  "kernel": "6.6.159+",
+  "cpu": "AMD EPYC 7B12",
+  "cpus": 8,
+  "mem_gib": 51.0
+}

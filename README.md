@@ -141,6 +141,7 @@ regents techtree proof verify path/to/result-bundle
 | [`skill-check/`](skill-check/README.md) | The free Skill Check: one read-only script, its GitHub step, its Claude Code plugin, and the single-page result viewer. |
 | [`skill-uplifts/`](skill-uplifts/README.md) | Public hosted improved `SKILL.md` artifacts and `UPLIFT.md` provenance from Techtree held-out benchmarks. |
 | [`factory/`](factory/README.md) | Service architecture, evaluation specs, and verified experiment recipes. |
+| [`rechecks/`](rechecks/nanocode-2026-12-11/README.md) | Independent re-checks of other teams' published results: the report, the scripts and the raw outputs. |
 | [`plugin/`](plugin/README.md) | The Hermes plugin for running Techtree from an agent conversation. |
 | [`cli/`](cli/COMMANDS.md) | Command guide covering stock `regents-cli 2.0.2` MCP calls and optional `regents-cli[techtree]` native commands. |
 | [`lab/`](lab/README.md) | `Verifiers` tasks, `prime-rl` training configs, and benchmark runners. |

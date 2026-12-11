@@ -1,0 +1,53 @@
+[workload-f] host={'hostname': '956493ea0738', 'kernel': '6.6.159+', 'cpu': 'Intel(R) Xeon(R) CPU @ 2.20GHz', 'cpus': 8, 'mem_gib': 51.0}
+
+=== SCENARIO F1 ===
+  [nc-gatelog-sqlite-strict f1]... OK behavior=round_coalesced_replayed_completed_reads rec_ms=143.233 wall=0.96s
+  [nc-gatelog-sqlite-process f1]... OK behavior=round_coalesced_replayed_completed_reads rec_ms=133.594 wall=0.754s
+  [pi-sqlite-strict f1]... OK behavior=per_task_resume_zero_replay rec_ms=186.757 wall=1.643s
+  [pi-sqlite-process f1]... OK behavior=per_task_resume_zero_replay rec_ms=122.957 wall=1.386s
+
+=== SCENARIO F2 ===
+  [nc-gatelog-sqlite-strict f2]... OK behavior=partial_round_checkpoint_survived rec_ms=87.829 wall=0.449s
+  [nc-gatelog-sqlite-process f2]... OK behavior=partial_round_checkpoint_survived rec_ms=82.324 wall=0.407s
+  [pi-sqlite-strict f2]... OK behavior=every_round_persisted_zero_replay rec_ms=2224.774 wall=3.847s
+  [pi-sqlite-process f2]... OK behavior=every_round_persisted_zero_replay rec_ms=2115.342 wall=3.31s
+
+=== SCENARIO F3 ===
+  [nc-gatelog-sqlite-strict f3]... OK behavior=turngate_reconciled_receipt_zero_dupes rec_ms=10.708 wall=0.242s
+  [nc-gatelog-sqlite-process f3]... OK behavior=turngate_reconciled_receipt_zero_dupes rec_ms=5.337 wall=0.204s
+  [pi-sqlite-strict f3]... OK behavior=unsafe_replay_refused_unreconciled_zero_dupes rec_ms=128.807 wall=1.351s
+  [pi-sqlite-process f3]... OK behavior=unsafe_replay_refused_unreconciled_zero_dupes rec_ms=80.58 wall=1.12s
+
+=== SCENARIO F4A ===
+  [nc-gatelog-sqlite-strict f4a]... OK behavior=inflight_stream_discarded_clean_recovery rec_ms=3.205 wall=1.523s
+  [nc-gatelog-sqlite-process f4a]... OK behavior=inflight_stream_discarded_clean_recovery rec_ms=3.179 wall=1.49s
+  [pi-sqlite-strict f4a]... OK behavior=partial_stream_persisted_clean_recovery rec_ms=4118.258 wall=6.561s
+  [pi-sqlite-process f4a]... OK behavior=partial_stream_persisted_clean_recovery rec_ms=4077.152 wall=6.342s
+
+=== SCENARIO F4B ===
+  [nc-gatelog-sqlite-strict f4b]... OK behavior=torn_tail_discarded_clean_recovery rec_ms=3.313 wall=0.242s
+  [nc-gatelog-sqlite-process f4b]... OK behavior=torn_tail_discarded_clean_recovery rec_ms=2.995 wall=0.208s
+  [pi-sqlite-strict f4b]... OK behavior=torn_tail_discarded_clean_recovery rec_ms=30.795 wall=3.305s
+  [pi-sqlite-process f4b]... OK behavior=torn_tail_discarded_clean_recovery rec_ms=24.761 wall=3.056s
+
+=== MATCHED COST-OF-DURABILITY: cost-fast (N=10) ===
+  [nc-gatelog-sqlite-strict cost-fast run]... OK turn_ms=48.25 harness_ms=48.251 wb=1499136 fsyncs=- wall=0.575s
+  [nc-gatelog-sqlite-strict cost-fast fsync]... OK turn_ms=132.336 harness_ms=132.337 wb=1499136 fsyncs=35 wall=1.579s
+  [nc-gatelog-sqlite-process cost-fast run]... OK turn_ms=30.995 harness_ms=30.995 wb=1368064 fsyncs=- wall=0.387s
+  [nc-gatelog-sqlite-process cost-fast fsync]... OK turn_ms=101.421 harness_ms=101.422 wb=1368064 fsyncs=0 wall=1.254s
+  [pi-sqlite-strict cost-fast run]... OK turn_ms=559.182 harness_ms=559.186 wb=39153664 fsyncs=- wall=5.934s
+  [pi-sqlite-strict cost-fast fsync]... OK turn_ms=1019.55 harness_ms=1019.555 wb=39153664 fsyncs=827 wall=11.272s
+  [pi-sqlite-process cost-fast run]... OK turn_ms=134.645 harness_ms=134.649 wb=35934208 fsyncs=- wall=1.684s
+  [pi-sqlite-process cost-fast fsync]... OK turn_ms=520.152 harness_ms=520.156 wb=35934208 fsyncs=32 wall=6.27s
+
+=== MATCHED COST-OF-DURABILITY: cost-stream (N=5) ===
+  [nc-gatelog-sqlite-strict cost-stream run]... OK turn_ms=1299.447 harness_ms=49.448 wb=671744 fsyncs=- wall=6.59s
+  [nc-gatelog-sqlite-strict cost-stream fsync]... OK turn_ms=1383.822 harness_ms=133.823 wb=671744 fsyncs=19 wall=7.146s
+  [nc-gatelog-sqlite-process cost-stream run]... OK turn_ms=1282.712 harness_ms=32.713 wb=606208 fsyncs=- wall=6.487s
+  [nc-gatelog-sqlite-process cost-stream fsync]... OK turn_ms=1368.873 harness_ms=118.874 wb=622592 fsyncs=0 wall=7.044s
+  [pi-sqlite-strict cost-stream run]... OK turn_ms=1837.794 harness_ms=587.799 wb=19427328 fsyncs=- wall=9.553s
+  [pi-sqlite-strict cost-stream fsync]... OK turn_ms=2309.11 harness_ms=1059.118 wb=19427328 fsyncs=422 wall=12.633s
+  [pi-sqlite-process cost-stream run]... OK turn_ms=1405.181 harness_ms=155.184 wb=17813504 fsyncs=- wall=7.354s
+  [pi-sqlite-process cost-stream fsync]... OK turn_ms=1802.865 harness_ms=552.869 wb=17813504 fsyncs=20 wall=10.093s
+
+[workload-f] wrote /content/recheck/out/workload-f/results.jsonl

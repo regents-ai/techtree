@@ -25,6 +25,7 @@ Keep changes scoped to the repository and component that owns the behavior:
 - **[`regents-ai/regents-cli`](https://github.com/regents-ai/regents-cli)** (`2.0.2+`) owns stock `regents tools` / `regents call` / `regents yukon` plus the optional `regents-cli[techtree]` local Forge/Climb/proof plugin.
 - `skill-uplifts/` owns public hosted improved `SKILL.md` artifacts and `UPLIFT.md` provenance.
 - `factory/` owns service specs and evaluation recipes.
+- `rechecks/` owns independent re-checks of other teams' published results: one dated folder each, holding the report, the scripts and the raw outputs. Nothing private and none of the other team's own data goes in.
 - `contracts/` owns registry Solidity and scripts; run Foundry checks there.
 - `plugin/` owns the Hermes integration and Skills.
 - `lab/` owns the payment-terms environment and its runner; run `make -C lab check` there.

@@ -1,0 +1,292 @@
+[bench 11:10:19] results -> /content/recheck/out (workload=W compact_every=200)
+[bench] nc-mem run N=1 r1 0.1s
+[bench] nc-gatelog-sqlite-strict run N=1 r1 0.1s
+[bench] nc-gatelog-sqlite-process run N=1 r1 0.1s
+[bench] allen-mem run N=1 r1 0.0s
+[bench] allen-sqlite-tmpfs run N=1 r1 0.0s
+[bench] allen-sqlite-strict run N=1 r1 0.1s
+[bench] pi-mem run N=1 r1 0.4s
+[bench] pi-sqlite-process run N=1 r1 0.4s
+[bench] pi-sqlite-strict run N=1 r1 0.5s
+[bench] pi-jsonl-process run N=1 r1 0.4s
+[bench] pi-jsonl-strict run N=1 r1 0.6s
+[bench] nc-gatelog-sqlite-strict run N=1 r2 0.1s
+[bench] nc-gatelog-sqlite-process run N=1 r2 0.1s
+[bench] allen-mem run N=1 r2 0.0s
+[bench] allen-sqlite-tmpfs run N=1 r2 0.0s
+[bench] allen-sqlite-strict run N=1 r2 0.1s
+[bench] pi-mem run N=1 r2 0.4s
+[bench] pi-sqlite-process run N=1 r2 0.4s
+[bench] pi-sqlite-strict run N=1 r2 0.5s
+[bench] pi-jsonl-process run N=1 r2 0.4s
+[bench] pi-jsonl-strict run N=1 r2 0.6s
+[bench] nc-mem run N=1 r2 0.1s
+[bench] nc-gatelog-sqlite-process run N=1 r3 0.1s
+[bench] allen-mem run N=1 r3 0.0s
+[bench] allen-sqlite-tmpfs run N=1 r3 0.0s
+[bench] allen-sqlite-strict run N=1 r3 0.1s
+[bench] pi-mem run N=1 r3 0.4s
+[bench] pi-sqlite-process run N=1 r3 0.4s
+[bench] pi-sqlite-strict run N=1 r3 0.5s
+[bench] pi-jsonl-process run N=1 r3 0.4s
+[bench] pi-jsonl-strict run N=1 r3 0.6s
+[bench] nc-mem run N=1 r3 0.1s
+[bench] nc-gatelog-sqlite-strict run N=1 r3 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-strict resume N=1 r1 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-process resume N=1 r1 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] allen-sqlite-strict resume N=1 r1 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-process resume N=1 r1 0.5s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-strict resume N=1 r1 0.5s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-process resume N=1 r1 0.4s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-strict resume N=1 r1 0.7s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-process resume N=1 r2 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] allen-sqlite-strict resume N=1 r2 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-process resume N=1 r2 0.4s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-strict resume N=1 r2 0.6s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-process resume N=1 r2 0.4s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-strict resume N=1 r2 0.7s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-strict resume N=1 r2 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] allen-sqlite-strict resume N=1 r3 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-process resume N=1 r3 0.4s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-strict resume N=1 r3 0.6s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-process resume N=1 r3 0.4s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-strict resume N=1 r3 0.7s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-strict resume N=1 r3 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-process resume N=1 r3 0.1s
+[bench] nc-mem fsync N=1 r1 0.2s
+[bench] nc-gatelog-sqlite-strict fsync N=1 r1 0.2s
+[bench] nc-gatelog-sqlite-process fsync N=1 r1 0.2s
+[bench] allen-sqlite-strict fsync N=1 r1 0.3s
+[bench] pi-sqlite-process fsync N=1 r1 1.0s
+[bench] pi-sqlite-strict fsync N=1 r1 1.1s
+[bench] pi-jsonl-process fsync N=1 r1 1.2s
+[bench] pi-jsonl-strict fsync N=1 r1 1.5s
+[bench] nc-mem run N=100 r1 0.2s
+[bench] nc-gatelog-sqlite-strict run N=100 r1 0.8s
+[bench] nc-gatelog-sqlite-process run N=100 r1 0.2s
+[bench] allen-mem run N=100 r1 0.1s
+[bench] allen-sqlite-tmpfs run N=100 r1 0.2s
+[bench] allen-sqlite-strict run N=100 r1 3.4s
+[bench] pi-mem run N=100 r1 1.3s
+[bench] pi-sqlite-process run N=100 r1 2.0s
+[bench] pi-sqlite-strict run N=100 r1 8.6s
+[bench] pi-jsonl-process run N=100 r1 2.9s
+[bench] pi-jsonl-strict run N=100 r1 18.1s
+[bench] nc-gatelog-sqlite-strict run N=100 r2 0.8s
+[bench] nc-gatelog-sqlite-process run N=100 r2 0.2s
+[bench] allen-mem run N=100 r2 0.1s
+[bench] allen-sqlite-tmpfs run N=100 r2 0.2s
+[bench] allen-sqlite-strict run N=100 r2 3.5s
+[bench] pi-mem run N=100 r2 1.2s
+[bench] pi-sqlite-process run N=100 r2 2.0s
+[bench] pi-sqlite-strict run N=100 r2 8.4s
+[bench] pi-jsonl-process run N=100 r2 2.9s
+[bench] pi-jsonl-strict run N=100 r2 18.3s
+[bench] nc-mem run N=100 r2 0.2s
+[bench] nc-gatelog-sqlite-process run N=100 r3 0.2s
+[bench] allen-mem run N=100 r3 0.1s
+[bench] allen-sqlite-tmpfs run N=100 r3 0.3s
+[bench] allen-sqlite-strict run N=100 r3 3.6s
+[bench] pi-mem run N=100 r3 1.1s
+[bench] pi-sqlite-process run N=100 r3 2.0s
+[bench] pi-sqlite-strict run N=100 r3 8.4s
+[bench] pi-jsonl-process run N=100 r3 3.1s
+[bench] pi-jsonl-strict run N=100 r3 18.1s
+[bench] nc-mem run N=100 r3 0.2s
+[bench] nc-gatelog-sqlite-strict run N=100 r3 0.8s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-strict resume N=100 r1 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-process resume N=100 r1 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] allen-sqlite-strict resume N=100 r1 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-process resume N=100 r1 0.5s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-strict resume N=100 r1 0.6s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-process resume N=100 r1 0.5s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-strict resume N=100 r1 0.9s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-process resume N=100 r2 0.2s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] allen-sqlite-strict resume N=100 r2 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-process resume N=100 r2 0.7s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-strict resume N=100 r2 0.8s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-process resume N=100 r2 0.9s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-strict resume N=100 r2 0.9s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-strict resume N=100 r2 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] allen-sqlite-strict resume N=100 r3 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-process resume N=100 r3 0.5s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-strict resume N=100 r3 0.6s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-process resume N=100 r3 0.5s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-strict resume N=100 r3 0.8s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-strict resume N=100 r3 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-process resume N=100 r3 0.1s
+[bench] nc-mem fsync N=100 r1 0.4s
+[bench] nc-gatelog-sqlite-strict fsync N=100 r1 1.4s
+[bench] nc-gatelog-sqlite-process fsync N=100 r1 0.7s
+[bench] allen-sqlite-strict fsync N=100 r1 7.3s
+[bench] pi-sqlite-process fsync N=100 r1 8.2s
+[bench] pi-sqlite-strict fsync N=100 r1 16.1s
+[bench] pi-jsonl-process fsync N=100 r1 24.3s
+[bench] pi-jsonl-strict fsync N=100 r1 50.1s
+[bench] nc-mem run N=1000 r1 1.3s
+[bench] nc-gatelog-sqlite-strict run N=1000 r1 7.5s
+[bench] nc-gatelog-sqlite-process run N=1000 r1 1.8s
+[bench] allen-mem run N=1000 r1 4.7s
+[bench] allen-sqlite-tmpfs run N=1000 r1 3.7s
+[bench] allen-sqlite-strict run N=1000 r1 34.3s
+[bench] pi-mem run N=1000 r1 10.9s
+[bench] pi-sqlite-process run N=1000 r1 18.9s
+[bench] pi-sqlite-strict run N=1000 r1 95.3s
+[bench] pi-jsonl-process run N=1000 r1 29.8s
+[bench] pi-jsonl-strict run N=1000 r1 181.0s
+[bench] nc-gatelog-sqlite-strict run N=1000 r2 7.1s
+[bench] nc-gatelog-sqlite-process run N=1000 r2 1.8s
+[bench] allen-mem run N=1000 r2 4.7s
+[bench] allen-sqlite-tmpfs run N=1000 r2 3.4s
+[bench] allen-sqlite-strict run N=1000 r2 35.4s
+[bench] pi-mem run N=1000 r2 10.1s
+[bench] pi-sqlite-process run N=1000 r2 18.3s
+[bench] pi-sqlite-strict run N=1000 r2 81.0s
+[bench] pi-jsonl-process run N=1000 r2 26.3s
+[bench] pi-jsonl-strict run N=1000 r2 172.5s
+[bench] nc-mem run N=1000 r2 1.3s
+[bench] nc-gatelog-sqlite-process run N=1000 r3 1.8s
+[bench] allen-mem run N=1000 r3 4.4s
+[bench] allen-sqlite-tmpfs run N=1000 r3 3.4s
+[bench] allen-sqlite-strict run N=1000 r3 33.5s
+[bench] pi-mem run N=1000 r3 9.8s
+[bench] pi-sqlite-process run N=1000 r3 18.3s
+[bench] pi-sqlite-strict run N=1000 r3 82.3s
+[bench] pi-jsonl-process run N=1000 r3 36.1s
+[bench] pi-jsonl-strict run N=1000 r3 186.0s
+[bench] nc-mem run N=1000 r3 1.4s
+[bench] nc-gatelog-sqlite-strict run N=1000 r3 7.0s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-strict resume N=1000 r1 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-process resume N=1000 r1 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] allen-sqlite-strict resume N=1000 r1 0.3s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-process resume N=1000 r1 0.5s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-strict resume N=1000 r1 0.6s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-process resume N=1000 r1 1.0s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-strict resume N=1000 r1 1.2s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-process resume N=1000 r2 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] allen-sqlite-strict resume N=1000 r2 0.3s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-process resume N=1000 r2 0.5s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-strict resume N=1000 r2 0.6s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-process resume N=1000 r2 1.0s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-strict resume N=1000 r2 1.2s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-strict resume N=1000 r2 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] allen-sqlite-strict resume N=1000 r3 0.3s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-process resume N=1000 r3 0.5s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-sqlite-strict resume N=1000 r3 0.6s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-process resume N=1000 r3 1.0s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] pi-jsonl-strict resume N=1000 r3 1.3s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-strict resume N=1000 r3 0.1s
+tee: /proc/sys/vm/drop_caches: Read-only file system
+[bench] nc-gatelog-sqlite-process resume N=1000 r3 0.1s
+[bench] nc-mem fsync N=1000 r1 2.5s
+[bench] nc-gatelog-sqlite-strict fsync N=1000 r1 16.4s
+[bench] nc-gatelog-sqlite-process fsync N=1000 r1 10.3s
+[bench] allen-sqlite-strict fsync N=1000 r1 74.6s
+[bench] pi-sqlite-process fsync N=1000 r1 67.4s
+[bench] pi-sqlite-strict fsync N=1000 r1 133.9s
+[bench] pi-jsonl-process fsync N=1000 r1 188.5s
+[bench] pi-jsonl-strict fsync N=1000 r1 481.0s
+[bench] nc-mem idle N=1 r1 0.1s
+[bench] nc-gatelog-sqlite-strict idle N=1 r1 0.2s
+[bench] nc-gatelog-sqlite-process idle N=1 r1 0.2s
+[bench] allen-mem idle N=1 r1 0.3s
+[bench] allen-sqlite-strict idle N=1 r1 15.7s
+[bench] pi-mem idle N=1 r1 0.8s
+[bench] pi-sqlite-process idle N=1 r1 2.2s
+[bench] pi-sqlite-strict idle N=1 r1 7.4s
+[bench] pi-jsonl-process idle N=1 r1 3.2s
+[bench] pi-jsonl-strict idle N=1 r1 28.8s
+[bench] nc-mem start N=1 r1 0.1s
+[bench] nc-gatelog-sqlite-strict start N=1 r1 0.1s
+[bench] nc-gatelog-sqlite-process start N=1 r1 0.1s
+[bench] allen-mem start N=1 r1 0.0s
+[bench] allen-sqlite-strict start N=1 r1 0.1s
+[bench] pi-mem start N=1 r1 0.3s
+[bench] pi-sqlite-process start N=1 r1 0.3s
+[bench] pi-sqlite-strict start N=1 r1 0.3s
+[bench] pi-jsonl-process start N=1 r1 0.3s
+[bench] pi-jsonl-strict start N=1 r1 0.4s
+[bench] nc-gatelog-sqlite-strict start N=1 r2 0.1s
+[bench] nc-gatelog-sqlite-process start N=1 r2 0.1s
+[bench] allen-mem start N=1 r2 0.0s
+[bench] allen-sqlite-strict start N=1 r2 0.1s
+[bench] pi-mem start N=1 r2 0.3s
+[bench] pi-sqlite-process start N=1 r2 0.3s
+[bench] pi-sqlite-strict start N=1 r2 0.3s
+[bench] pi-jsonl-process start N=1 r2 0.3s
+[bench] pi-jsonl-strict start N=1 r2 0.3s
+[bench] nc-mem start N=1 r2 0.1s
+[bench] nc-gatelog-sqlite-process start N=1 r3 0.1s
+[bench] allen-mem start N=1 r3 0.0s
+[bench] allen-sqlite-strict start N=1 r3 0.1s
+[bench] pi-mem start N=1 r3 0.3s
+[bench] pi-sqlite-process start N=1 r3 0.3s
+[bench] pi-sqlite-strict start N=1 r3 0.3s
+[bench] pi-jsonl-process start N=1 r3 0.3s
+[bench] pi-jsonl-strict start N=1 r3 0.3s
+[bench] nc-mem start N=1 r3 0.1s
+[bench] nc-gatelog-sqlite-strict start N=1 r3 0.1s
+wrote SCOREBOARD.md (11 arms, N=1,100,1000, 1 losses)
+[bench 11:51:20] done: /content/recheck/out/results.jsonl, SCOREBOARD.md

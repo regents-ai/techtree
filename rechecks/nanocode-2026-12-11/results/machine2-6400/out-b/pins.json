@@ -1,0 +1,56 @@
+{
+ "bench_sha": "196572055bed005751447fcd5440f45858dc6357",
+ "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver,allen-driver,pi-driver --arms nc-mem,nc-gatelog-sqlite-strict,nc-gatelog-sqlite-process,allen-mem,allen-sqlite-tmpfs,allen-sqlite-strict,pi-mem,pi-sqlite-process,pi-sqlite-strict,pi-jsonl-process,pi-jsonl-strict --turns 6400 --repeats 1 --modes run,resume --timeout 3600 --out /content/recheck/out-b",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 7B12",
+  "vcpus": 8,
+  "kernel": "6.6.159+",
+  "governor": "n/a",
+  "box": "colab-cpu-highmem-2",
+  "mem_gib": 51.0
+ },
+ "date": "2026-12-11T11:33:30+00:00",
+ "drivers": {
+  "allen-driver": {
+   "driver": "allen-driver",
+   "harness": "allen",
+   "version": "8d9ac00d70864c68a8bc191ddd51cb43073e338c",
+   "allen_ref": "8d9ac00d70864c68a8bc191ddd51cb43073e338c",
+   "repo": "https://github.com/National-Compute/allen",
+   "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+   "libsqlite3_sys": "0.40.0",
+   "sqlite": "bundled"
+  },
+  "nanocode-driver": {
+   "harness": "nanocode",
+   "version": "8e5adef2cafedfd017dac3ebbb9945f55580f0a4",
+   "nanocode": "8e5adef2cafedfd017dac3ebbb9945f55580f0a4",
+   "nanocode_ref": "8e5adef2cafedfd017dac3ebbb9945f55580f0a4",
+   "bench": "196572055bed005751447fcd5440f45858dc6357",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "profile": "dist",
+   "allocator": "nanocode-heap",
+   "sqlite": "rusqlite 0.38 bundled",
+   "postgres": ""
+  },
+  "pi-driver": {
+   "harness": "pi-durable",
+   "version": "1.7.0",
+   "pi-ai": "1.7.0",
+   "chord": "1.7.0",
+   "pi-schema": "1.7.0",
+   "workerd": "1.20261201.1",
+   "rolldown": "1.2.15",
+   "node": "v24.23.0",
+   "sqlite": "3.54.1"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "",
+  "strace": "strace -- version 6.8"
+ }
+}
