@@ -35,6 +35,10 @@ means the folder or file could not be read (the reason is printed).
 Lead with `outcome` in one plain sentence, then `next.text`, then only the sections that
 matter for this person.
 
+This is a preliminary check. No Climb ran. To view a comparison, use the original
+`comparison.json` saved by Forge. The check's JSON is only a report on the folder
+and any comparison supplied. Report scores only when `evidence.state` is `current`.
+
 - `refused`: name each entry in `skill.problems` and what to do about it.
 - `untested`: there is no measured result. Say so. Never say a Skill helps, improves or
   works better without one.

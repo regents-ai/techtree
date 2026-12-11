@@ -26,6 +26,7 @@ import argparse
 import hashlib
 import http.client
 import json
+import math
 import os
 import re
 import shlex
@@ -693,7 +694,10 @@ def read_comparison(path: Path) -> dict[str, Any]:
     except ValueError:
         raise InputError(f"{path} is not a JSON file.") from None
     if not isinstance(data, dict) or data.get("schema_version") != COMPARISON_VERSION:
-        raise InputError(f"{path} is not a Techtree comparison file this check reads.")
+        raise InputError(
+            f"Use the comparison.json saved by Forge for --evidence. "
+            f"{path} is not a measured comparison."
+        )
     return data
 
 
@@ -702,8 +706,37 @@ def check_evidence(
 ) -> tuple[EvidenceReport, ReproduceReport]:
     data = read_comparison(Path(given))
     try:
+        if (
+            not isinstance(data["pairs"], list)
+            or len(data["pairs"]) != data["pairs_planned"]
+            or any(
+                not isinstance(pair["task_id"], str)
+                or not pair["task_id"]
+                or pair["result"] not in ("win", "loss", "tie", "unresolved")
+                for pair in data["pairs"]
+            )
+        ):
+            raise InputError(f"{given} does not list the planned task pairs.")
+        notes = data["not_established"]
+        if not isinstance(notes, list) or not all(
+            isinstance(note, str) and note for note in notes
+        ):
+            raise InputError(f"{given} has invalid comparison notes.")
+        for group in (data, data["held_out"], data["study"]):
+            if group["verdict"] not in RESULTS:
+                raise InputError(f"{given} has an unknown verdict.")
+            scores = (
+                (data["baseline"]["mean_reward"], data["candidate"]["mean_reward"])
+                if group is data
+                else (group["baseline_mean_reward"], group["candidate_mean_reward"])
+            )
+            for value in (*scores, group["mean_delta"]):
+                if value is None and group["pairs_graded"] == 0:
+                    continue
+                if type(value) not in (int, float) or not math.isfinite(value):
+                    raise InputError(f"{given} has an invalid score.")
         return evidence_report(data, given, current), reproduce_report(data)
-    except (KeyError, TypeError, AttributeError):
+    except (KeyError, TypeError, AttributeError, OverflowError):
         raise InputError(f"{given} is missing parts of a comparison file.") from None
 
 
@@ -740,7 +773,9 @@ def reproduce_report(data: dict[str, Any]) -> ReproduceReport:
     gaps = []
     if not sides["controlled"] or sides["violations"]:
         gaps.append("The two sides were not set up alike.")
-    if not data["complete"]:
+    if data["pairs_planned"] == 0:
+        gaps.append("No task pairs were measured.")
+    elif not data["complete"]:
         gaps.append(
             f"{data['unresolved']} of {data['pairs_planned']} pairs have no grade."
         )
@@ -776,7 +811,6 @@ def next_step(
     machine: MachineReport,
     evidence: EvidenceReport,
     reproduce: ReproduceReport,
-    ci: bool,
 ) -> NextStep:
     """The first step that applies, from fixing the folder to sharing the result."""
     if skill.problems:
@@ -790,14 +824,10 @@ def next_step(
         return NextStep(
             "Measure this version, with the provider and model used before.", candidate
         )
-    if evidence.state == "none" and ci:
-        return NextStep(
-            "Measure this Skill on a computer with Docker and Hermes.", inspect
-        )
     if evidence.state == "none" and missing:
         return NextStep(*MACHINE_FIXES[missing[0]])
     if evidence.state == "none":
-        return NextStep("Have Techtree look at the Skill; nothing in it runs.", inspect)
+        return NextStep("Inspect the Skill locally before planning a test.", inspect)
     if evidence.result == "inconclusive":
         baseline = forge_run("baseline", collection, None, 3)
         both = baseline + "\n" + forge_run("candidate", collection, skill.path, 3)
@@ -810,7 +840,7 @@ def next_step(
         return NextStep(
             "Results went both ways; revise the Skill and measure again.", candidate
         )
-    return NextStep("Nothing to fix; the result can be shared.", None)
+    return NextStep("Open the original comparison.json to review the result.", None)
 
 
 def outcome(skill: SkillReport, evidence: EvidenceReport) -> str:
@@ -825,7 +855,7 @@ def exit_code(report: Report, fail_on: list[str]) -> int:
     if report.skill.state == "refused":
         return 1
     holds = {
-        "regressed": report.evidence.verdict == "regressed",
+        "regressed": report.outcome == "regressed",
         "stale": report.evidence.state == "stale",
         "missing": report.evidence.state == "none",
     }
@@ -919,7 +949,11 @@ def model_lines(model: ModelReport) -> list[str]:
 
 def evidence_lines(evidence: EvidenceReport) -> list[str]:
     if evidence.state == "none":
-        return ["No result given; add one with --evidence"]
+        return ["No measurement supplied. Use --evidence comparison.json."]
+    if evidence.state == "stale":
+        return ["The Skill changed since this comparison. No score for this version."]
+    if evidence.state == "unknown":
+        return ["The folder was refused. Its result could not be matched."]
     pairs = plural(evidence.pairs_planned or 0, "pair")
     without, with_skill = evidence.baseline_mean_reward, evidence.candidate_mean_reward
     lines = [
@@ -932,11 +966,7 @@ def evidence_lines(evidence: EvidenceReport) -> list[str]:
         held = evidence.held_out
         graded = f"{held.pairs_graded} of {held.pairs_planned} graded"
         lines.append(f"Held out: {RESULTS[held.verdict]}, {graded}")
-    if evidence.state == "current":
-        return [*lines, f"Measured {str(evidence.created_at)[:10]} on this version"]
-    if evidence.state == "stale":
-        return [*lines, "Measured on a different version of this Skill"]
-    return [*lines, "Not matched: the Skill above is refused"]
+    return [*lines, f"Measured {str(evidence.created_at)[:10]} on this version"]
 
 
 def reproduce_lines(reproduce: ReproduceReport) -> list[str]:
@@ -976,6 +1006,7 @@ def render(console: Console, report: Report) -> None:
             (skill.path, "dim"),
         )
     )
+    console.print("Preliminary file check. No Climb ran.")
     console.print()
     table = Table.grid(padding=(0, 2))
     table.add_column(no_wrap=True)
@@ -986,11 +1017,13 @@ def render(console: Console, report: Report) -> None:
     if report.machine.state != "skipped":
         section(table, "Machine", report.machine.state, machine_lines(report.machine))
         section(table, "Model", report.model.state, model_lines(report.model))
-    matched = str(evidence.result) if evidence.state == "unknown" else evidence.state
+    matched = "unmatched" if evidence.state == "unknown" else evidence.state
     section(table, "Evidence", matched, evidence_lines(evidence))
-    section(
-        table, "Reproduce", report.reproduce.state, reproduce_lines(report.reproduce)
-    )
+    if evidence.state in {"stale", "unknown"}:
+        section(table, "Reproduce", "skipped", ["No matching comparison to repeat."])
+    else:
+        repeat = report.reproduce
+        section(table, "Reproduce", repeat.state, reproduce_lines(repeat))
     console.print(table)
     console.print()
     console.print(Text.assemble(("Next  ", "bold"), (report.next.text, "bold")))
@@ -1054,7 +1087,7 @@ def build_report(args: argparse.Namespace) -> Report:
         model=model,
         evidence=evidence,
         reproduce=reproduce,
-        next=next_step(skill, machine, evidence, reproduce, args.ci),
+        next=next_step(skill, machine, evidence, reproduce),
     )
 
 

@@ -48,7 +48,16 @@ one.
 The one-word outcome is `refused`, `untested`, `stale`, `improved`, `preserved`,
 `regressed`, `mixed` or `inconclusive`.
 
+In JSON, use `outcome` for the folder you checked. The `evidence` and
+`reproduce` sections describe the supplied file. Only use its scores for this
+folder when `evidence.state` is `current`.
+
 ## Result page
+
+The free check inspects files. It never runs a Climb. Its `--json` output
+is a check report. For a score, open the original `comparison.json` saved by
+`regents techtree forge compare`. The viewers display that comparison as
+recorded. To see whether it still applies to your folder, use `--evidence`.
 
 [`viewer/index.html`](viewer/index.html) is a single page that shows a result: the verdict,
 both scores, the held-out tasks, every task, the limits and the fingerprints of what was
@@ -108,7 +117,8 @@ skill_check.py SKILL [--evidence FILE] [--json] [--ci] [--fail-on LIST]
 
 - `--json` prints one JSON document with the seven sections and the one-word `outcome`.
 - `--ci` leaves out Machine and Model, for a build server.
-- `--fail-on` takes `regressed`, `stale` and `missing`, comma-separated.
+- `--fail-on` takes `regressed` for a current regression, `stale` for a changed
+  Skill and `missing` for absent evidence, comma-separated.
 
 | Exit code | Meaning |
 | --- | --- |

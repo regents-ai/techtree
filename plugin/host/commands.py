@@ -49,7 +49,7 @@ PROOF_BUNDLE_INVALID = "proof_bundle_invalid"
 SLASH_USAGE: Mapping[str, str] = {
     "setup": "check whether Techtree is installed and this machine is ready",
     "climbs": "list the Climbs this build offers",
-    "check": "say whether Techtree can use a Skill — /techtree check <path>",
+    "check": "inspect Skill files without running a Climb — /techtree check <path>",
     "demo": "prepare Techtree Hello World, stopping before it spends",
     "status": "how a run is going — /techtree status [run-id]",
     "cancel": "stop a run — /techtree cancel <run-id>",
@@ -76,10 +76,19 @@ class CliCommand(NamedTuple):
 
 def parse_slash_args(raw_args: str) -> tuple[str, list[str]]:
     """Split ``/techtree status run_…`` into a subcommand and its arguments."""
-    parts = (raw_args or "").split()
+    parts = (raw_args or "").strip().split(maxsplit=1)
     if not parts:
         return "", []
-    return parts[0].lower(), parts[1:]
+    command = parts[0].lower()
+    if len(parts) == 1:
+        return command, []
+    if command != "check":
+        return command, parts[1].split()
+    # A check takes one path. Keep embedded spaces and apostrophes intact.
+    path = parts[1]
+    if len(path) >= 2 and path[0] in ("'", '"') and path[-1] == path[0]:
+        path = path[1:-1]
+    return command, [path] if path else []
 
 
 def handle_slash_command(raw_args: str, services: Any) -> str:
@@ -178,10 +187,19 @@ def _slash_check(services: Any, arguments: Sequence[str]) -> str:
     answer = _tool(services, "techtree_skill_check", {"skill_path": arguments[0]})
     if "error" in answer:
         return _error_line(answer)
+    if answer.get("truncated"):
+        return str(answer["message"])
+    omitted = any(
+        entry["disposition"] == "unsupported" for entry in answer["record"]["entries"]
+    )
+    next_step = (
+        "A Climb needs the whole folder. Fix the omitted files below and check again. "
+        "Forge can only use the files it kept."
+        if omitted
+        else "All files were included. You can ask me to prepare a Climb."
+    )
     return (
-        f"{answer['report']}\n"
-        "Next: ask me to prepare this Skill for a Climb. "
-        "A Climb takes it only when no file is left out."
+        f"Preliminary inspection only. No Climb ran.\n{next_step}\n{answer['report']}"
     )
 
 

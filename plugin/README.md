@@ -85,10 +85,10 @@ it, follow it, and read the result.
 ## Skill environments
 
 The plugin has one tool for this work: looking at a Skill. Ask Hermes to check
-one of your Skills, or type `/techtree check <path>`, and Techtree says whether
-it can use that Skill as it is, and why not when it cannot. A Climb is
-stricter: it takes a Skill only when no file is left out, and the look lists
-any that are. Each look keeps a
+one of your Skills, or type `/techtree check <path>`. A path with spaces works
+with or without matching quotes. This preliminary inspection lists the files
+Techtree kept and any it left out. Fix omissions and check again before
+preparing a Climb. The check gives no score. Each look keeps a
 record on your machine under `~/.regents/techtree/forge/sources/`, with a copy
 of the Skill's files when Techtree can use it; nothing in the Skill is run, no
 model is asked about it, and the look sends nothing off your machine. Its

@@ -133,6 +133,7 @@ p, dl, dd { margin: 0; }
   max-inline-size: 72rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
+  overflow-wrap: anywhere;
 }
 
 .mono {
@@ -180,6 +181,7 @@ p, dl, dd { margin: 0; }
 
 .actions__buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
 }
 
@@ -233,7 +235,7 @@ p, dl, dd { margin: 0; }
   border: 1px solid color-mix(in oklab, currentColor 24%, transparent);
   border-radius: var(--radius-full);
   font-weight: 500;
-  white-space: nowrap;
+  max-inline-size: 100%;
 }
 
 .pill::before {
@@ -388,6 +390,7 @@ p, dl, dd { margin: 0; }
 .meter-fill--candidate { background: var(--color-chart-line); }
 
 .meter-value {
+  white-space: nowrap;
   font-size: 1.375rem;
   line-height: 1.75rem;
   font-variant-numeric: tabular-nums;
@@ -443,6 +446,7 @@ p, dl, dd { margin: 0; }
 
 .part__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -594,6 +598,7 @@ tbody th { font-weight: 500; }
 
 .kv__value {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
   min-inline-size: 0;
@@ -651,14 +656,7 @@ tbody th { font-weight: 500; }
 }
 
 .notices {
-  position: fixed;
-  inset-inline: 0;
-  inset-block-end: var(--space-2);
-  z-index: 20;
-  display: flex;
-  justify-content: center;
-  padding-inline: var(--space-2);
-  pointer-events: none;
+  margin-block-start: var(--space-3);
 }
 
 .notice {
@@ -671,15 +669,15 @@ tbody th { font-weight: 500; }
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-lg);
   background: var(--color-surface-elevated);
-  box-shadow: var(--shadow-lg);
-  pointer-events: auto;
 }
 
 .notice__text { flex: 1 1 16rem; }
 
 @media (max-width: 480px) {
   .card { padding: 20px var(--space-2); }
-  .meter-row { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 3.5rem; gap: 12px; }
+  .meter-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1); }
+  .meter-track { grid-column: 1 / -1; grid-row: 2; }
+  .meter-row--total > :empty { display: none; }
   .meter-value { font-size: 1.125rem; }
   .kv { flex-direction: column; align-items: stretch; }
   .kv__value { justify-content: space-between; }
@@ -705,6 +703,8 @@ tbody th { font-weight: 500; }
     </div>
   </header>
 
+  <p class="hint">Open a Forge comparison.json to see measured scores. A preliminary Skill Check runs no Climb.</p>
+  <div class="notices" id="notices" aria-live="polite"></div>
   <main id="result">
     <noscript><p class="noscript">Turn on JavaScript to see this result.</p></noscript>
 
@@ -805,7 +805,6 @@ tbody th { font-weight: 500; }
 </div>
 
 <div class="drop" id="drop" hidden><p>Drop to open</p></div>
-<div class="notices" id="notices" aria-live="assertive"></div>
 
 <script type="application/json" id="example">
 {
@@ -1076,8 +1075,7 @@ tbody th { font-weight: 500; }
     "collection_digest": "sha256:5ce52d4aa2b5ba23ffdc5e7982a508b7ad9bc938f7f46a1b06feb324a7bab808",
     "collection_id": "forgecol_ffa133338756407eba327098051f996c",
     "kind": "collection",
-    "membership_digest": "sha256:131c60f49239d2fc8dacb4d6aee3671bae73fe7b626eb86e6990f1dccc625031",
-    "version": 1
+    "membership_digest": "sha256:131c60f49239d2fc8dacb4d6aee3671bae73fe7b626eb86e6990f1dccc625031"
   },
   "ties": 3,
   "unresolved": 0,
@@ -1091,9 +1089,9 @@ tbody th { font-weight: 500; }
 
 const SCHEMA = "techtree.forge-comparison.v1alpha5";
 const DASH = "—";
-const NOT_READABLE = "This file is not a Techtree result this page can read.";
-const MISSING_PARTS = "This result is missing parts this page needs.";
-const LINK_FAILED = "The linked result could not be opened, so the example is showing.";
+const NOT_READABLE = "Could not read this file. Open the original comparison.json saved by Forge.";
+const MISSING_PARTS = "This comparison is incomplete or invalid. Open the original comparison.json.";
+const LINK_FAILED = "Could not open the link. Check the HTTPS address or open the file locally.";
 const HELD_OUT = "Held-out";
 const STUDY = "Study";
 const PART_ORDER = [HELD_OUT, STUDY];
@@ -1202,17 +1200,24 @@ function verdictView(value) {
 }
 
 function problemWith(data) {
+  if (data?.schema_version === "techtree.skill-check.v1" ||
+      data?.record?.schema_version === "techtree.forge-source.v1alpha1") {
+    return "This is a preliminary check. Open Forge’s comparison.json for measured scores.";
+  }
   if (!isObject(data) || data.schema_version !== SCHEMA) return NOT_READABLE;
+  const validScores = (group, baseline, candidate) =>
+    VERDICTS.has(group?.verdict) &&
+    [baseline, candidate, group.mean_delta].every(value =>
+      Number.isFinite(value) || (value === null && group.pairs_graded === 0));
   const usable =
-    VERDICTS.has(data.verdict) &&
-    typeof data.summary === "string" &&
-    isObject(data.candidate_skill) &&
-    typeof data.candidate_skill.name === "string" &&
-    isObject(data.baseline) &&
-    isObject(data.candidate) &&
-    isObject(data.held_out) &&
-    isObject(data.study) &&
-    Array.isArray(data.pairs);
+    isText(data.summary) && isText(data.candidate_skill?.name) &&
+    isText(data.candidate_skill.digest) &&
+    Array.isArray(data.not_established) && data.not_established.every(isText) &&
+    validScores(data, data.baseline?.mean_reward, data.candidate?.mean_reward) &&
+    [data.held_out, data.study].every(part =>
+      validScores(part, part?.baseline_mean_reward, part?.candidate_mean_reward)) &&
+    Array.isArray(data.pairs) && data.pairs.length === data.pairs_planned &&
+    data.pairs.every(pair => isText(pair?.task_id) && RESULTS.has(pair.result));
   return usable ? null : MISSING_PARTS;
 }
 
@@ -1225,15 +1230,6 @@ function readResult(source) {
   }
   const problem = problemWith(data);
   return problem ? { problem } : { result: data };
-}
-
-function readLink(address) {
-  try {
-    const url = new URL(address);
-    return url.protocol === "https:" ? url : null;
-  } catch {
-    return null;
-  }
 }
 
 function baselineName(r) {
@@ -1571,17 +1567,15 @@ function renderRecords(r) {
   );
 }
 
-function notify(message) {
+function notify(message, cancel) {
   const box = node("div", "notice");
-  const close = node("button", "button button--quiet", "Dismiss");
-  close.type = "button";
-  close.addEventListener("click", clearNotice);
-  box.append(node("p", "notice__text", message), close);
+  box.append(node("p", "notice__text", message));
+  if (cancel) {
+    const button = node("button", "button button--quiet", "Cancel");
+    button.addEventListener("click", cancel);
+    box.append(button);
+  }
   notices.replaceChildren(box);
-}
-
-function clearNotice() {
-  notices.replaceChildren();
 }
 
 function render(r, source) {
@@ -1593,45 +1587,55 @@ function render(r, source) {
   renderEffort(r);
   renderLimits(r);
   renderRecords(r);
-  clearNotice();
+  notices.replaceChildren();
+  resultView.hidden = false;
   resultView.classList.remove("fresh");
   void resultView.offsetWidth;
   resultView.classList.add("fresh");
 }
 
-function show(source, name) {
-  const { result, problem } = readResult(source);
-  if (problem) notify(problem);
-  else render(result, name);
+let pending;
+
+async function openResult(name, read, failure = NOT_READABLE) {
+  pending?.abort();
+  const request = new AbortController();
+  pending = request;
+  resultView.hidden = true;
+  document.title = "Skill Check | Techtree";
+  notify(`Opening ${name}…`, () => {
+    request.abort();
+    notify("Opening cancelled. Choose a file or the example.");
+  });
+  try {
+    const source = await read(request.signal);
+    if (request.signal.aborted) return;
+    const { result, problem } = readResult(source);
+    if (problem) notify(problem);
+    else render(result, name);
+  } catch {
+    if (!request.signal.aborted) notify(failure);
+  }
 }
 
 function openFile(file) {
-  file.text().then(
-    (source) => show(source, file.name),
-    () => notify(NOT_READABLE),
-  );
+  return openResult(file.name, () => file.text());
 }
 
-async function openLink(address) {
-  const url = readLink(address);
-  if (url === null) {
-    notify(LINK_FAILED);
-    return;
-  }
-  try {
-    const response = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" });
-    if (!response.ok) {
-      notify(LINK_FAILED);
-      return;
-    }
-    show(await response.text(), url.hostname);
-  } catch {
-    notify(LINK_FAILED);
-  }
+function openLink(address) {
+  return openResult(address, async (signal) => {
+    const url = new URL(address);
+    if (url.protocol !== "https:") throw new Error(LINK_FAILED);
+    const response = await fetch(url, {
+      signal, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
+    });
+    if (!response.ok) throw new Error(LINK_FAILED);
+    return response.text();
+  }, LINK_FAILED);
 }
 
+const showExample = () => openResult("Example", () => EXAMPLE);
 byId("open").addEventListener("click", () => picker.click());
-byId("show-example").addEventListener("click", () => show(EXAMPLE, "Example"));
+byId("show-example").addEventListener("click", showExample);
 
 picker.addEventListener("change", () => {
   const file = picker.files[0];
@@ -1673,9 +1677,9 @@ document.addEventListener("drop", (event) => {
   if (file) openFile(file);
 });
 
-show(EXAMPLE, "Example");
 const linked = new URLSearchParams(location.search).get("src");
-if (linked !== null) openLink(linked);
+if (linked === null) showExample();
+else openLink(linked);
 </script>
 </body>
 </html>

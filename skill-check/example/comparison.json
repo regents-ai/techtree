@@ -266,8 +266,7 @@
     "collection_digest": "sha256:5ce52d4aa2b5ba23ffdc5e7982a508b7ad9bc938f7f46a1b06feb324a7bab808",
     "collection_id": "forgecol_ffa133338756407eba327098051f996c",
     "kind": "collection",
-    "membership_digest": "sha256:131c60f49239d2fc8dacb4d6aee3671bae73fe7b626eb86e6990f1dccc625031",
-    "version": 1
+    "membership_digest": "sha256:131c60f49239d2fc8dacb4d6aee3671bae73fe7b626eb86e6990f1dccc625031"
   },
   "ties": 3,
   "unresolved": 0,
