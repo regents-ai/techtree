@@ -26,6 +26,8 @@
   Techtree comparison: the verdict, both scores, the held-out tasks, every
   task, the stated limits and the fingerprints of what was compared. It opens
   with a real example and reads a dropped file without sending it anywhere.
+  The same result reads at https://regents.sh/techtree/skill-check, which
+  opens a result file kept on GitHub from a `?src=` link.
 - **Hermes plugin.** Hermes can now ask Techtree whether it can use one Skill
   as it is, with the new `techtree_skill_check` tool or
   `/techtree check <path>`. The answer is Techtree's own: how many files it

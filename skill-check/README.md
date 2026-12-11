@@ -56,6 +56,10 @@ compared. It opens with the example already loaded. Drop your own `comparison.js
 it; the file stays on your computer. It works offline and from a link, and
 `index.html?src=<https address of a comparison.json>` opens with that result loaded.
 
+The same result reads at <https://regents.sh/techtree/skill-check>. Add
+`?src=<address>` for a `comparison.json` kept on GitHub (`raw.githubusercontent.com` or
+`gist.githubusercontent.com`) to share a link that opens with that result.
+
 ## GitHub
 
 Run the check on every change to a Skill, and fail the job when the Skill has changed
