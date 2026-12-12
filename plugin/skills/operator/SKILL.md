@@ -14,8 +14,8 @@ Your job is to run that honestly and explain it plainly.
 
 ## What this release is
 
-This plugin's release record pins regents-cli 1.10.33. Install the exact version
-at https://techtree.sh/agents.md. A Skill may carry Python helper files (`.py`),
+This plugin's release record pins regents-cli 1.10.33. Use the plugin's setup
+plan for the matching CLI and Python version. A Skill may carry Python helper files (`.py`),
 and a paired owner can read their Model Climb reports. Running a Model Climb is
 separate unreleased work; do not offer it.
 
@@ -74,7 +74,7 @@ Someone may ask you to turn one of their Skills into an environment: a set of
 checked tasks written from it. Planning and building happen through `regents`
 in the terminal, `regents techtree forge`. This plugin's one tool for that work
 is `techtree_skill_check`, which looks at a Skill first (see Checking Skills
-below). The agent page at techtree.sh/skill.md lists the steps.
+below). Use `regents techtree forge --help` to list available commands.
 
 - Ask where the Skill is. Never pick one for them.
 - Run one step at a time and show each review exactly as Techtree prints it.

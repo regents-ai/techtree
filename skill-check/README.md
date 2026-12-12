@@ -1,12 +1,12 @@
 # Techtree Skill Check
 
-A free check for an agent Skill (a folder with a `SKILL.md`). It reads the folder and
-answers seven things in plain English. No account, nothing to install first, and it only
-reads: it changes no file and sends nothing off your computer.
+This free check reads a Skill folder containing `SKILL.md`. It needs no account
+or local Forge runner. It leaves the folder unchanged and runs no Climb.
 
 ## Run
 
-You need [uv](https://docs.astral.sh/uv/).
+You need [uv](https://docs.astral.sh/uv/). It downloads the script and any
+missing dependencies. Quote paths that contain spaces.
 
 ```bash
 uv run https://raw.githubusercontent.com/regents-ai/techtree/main/skill-check/skill_check.py ./my-skill
@@ -52,12 +52,28 @@ In JSON, use `outcome` for the folder you checked. The `evidence` and
 `reproduce` sections describe the supplied file. Only use its scores for this
 folder when `evidence.state` is `current`.
 
+If the result is stale, find a comparison for the current version or measure
+it again when ready. If the check refuses a folder, fix the listed files and
+check again. Keep the comparison outside the Skill folder so adding the
+evidence itself does not change the fingerprint.
+
+## Local runner
+
+The stock `regents-cli` 2.0.2 can print help even when Forge is missing.
+Look for `inspect-skill` in `regents techtree forge --help`. The
+`regents-cli[techtree]` extra depends on `regents-techtree`, which is still
+pending publication on PyPI. If the runner is missing, use `--json` without
+`--ci` and find the `runner` entry in `machine.checks`. Its `fix` field gives
+the pinned source install command. The [Hermes plugin](../plugin/README.md#skill-environments)
+has its own CLI requirement.
+
 ## Result page
 
-The free check inspects files. It never runs a Climb. Its `--json` output
-is a check report. For a score, open the original `comparison.json` saved by
-`regents techtree forge compare`. The viewers display that comparison as
-recorded. To see whether it still applies to your folder, use `--evidence`.
+For completed runs, `regents techtree forge compare BASELINE_RUN_ID CANDIDATE_RUN_ID`
+prints a **Record** directory. Open its `comparison.json` in the viewer or
+pass it to `--evidence`. The check's `--json` report, a Hermes inspection and
+the CLI's JSON response are different files. Only `--evidence` checks the
+comparison against your current folder.
 
 [`viewer/index.html`](viewer/index.html) is a single page that shows a result: the verdict,
 both scores, the held-out tasks, every task, the limits and the fingerprints of what was
@@ -65,9 +81,14 @@ compared. It opens with the example already loaded. Drop your own `comparison.js
 it; the file stays on your computer. It works offline and from a link, and
 `index.html?src=<https address of a comparison.json>` opens with that result loaded.
 
-The same result reads at <https://regents.sh/techtree/skill-check>. Add
-`?src=<address>` for a `comparison.json` kept on GitHub (`raw.githubusercontent.com` or
-`gist.githubusercontent.com`) to share a link that opens with that result.
+The [hosted viewer](https://regents.sh/techtree/skill-check) accepts a public
+raw HTTPS link from `raw.githubusercontent.com` or `gist.githubusercontent.com`.
+For a shared link, put the URL-encoded address in `?src=`.
+
+If the link fails, the hosted page may still show **Example** and its score.
+The website fix is pending. Check the source before quoting any score.
+Retry with the raw link or open the original file in the standalone viewer,
+which clears the score on failure.
 
 ## GitHub
 
@@ -94,10 +115,10 @@ jobs:
 | `evidence` | Path to its comparison file. Keep it outside the Skill folder, since a file inside the folder is part of the Skill. Leave out when there is none. |
 | `fail-on` | Conditions that fail the job: `regressed`, `stale`, `missing`. Default `regressed,stale`. |
 
-The job also fails when Techtree cannot carry the Skill. It writes the answers to the job
-summary and sets two outputs, `outcome` and `fingerprint`. It does not run a test: tests
-need Docker, an agent and a model, and stay on a computer you choose. Pin the step to a
-commit instead of `main` when you want the same check every time.
+The job also fails when Techtree cannot carry the Skill. It writes the answers
+to the job summary and sets two outputs, `outcome` and `fingerprint`. If an
+input cannot be read, the step stops with an error in the log before writing
+either output. Pin the step to a commit for repeatable checks.
 
 ## Claude Code
 
@@ -116,9 +137,10 @@ skill_check.py SKILL [--evidence FILE] [--json] [--ci] [--fail-on LIST]
 ```
 
 - `--json` prints one JSON document with the seven sections and the one-word `outcome`.
-- `--ci` leaves out Machine and Model, for a build server.
+- `--ci` skips the Machine and Model checks. JSON marks both as `skipped`.
 - `--fail-on` takes `regressed` for a current regression, `stale` for a changed
-  Skill and `missing` for absent evidence, comma-separated.
+  Skill and `missing` when you omit evidence, comma-separated. A path to a
+  missing or unreadable file always exits with code 2.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -129,9 +151,10 @@ skill_check.py SKILL [--evidence FILE] [--json] [--ci] [--fail-on LIST]
 
 ## Privacy
 
-The check opens the Skill folder and the comparison file you name, asks uv, Docker, Hermes
-and the Techtree runner for their versions, and asks `127.0.0.1` whether Ollama or LM Studio
-is running. It makes no other request and writes nothing.
+The check reads the Skill folder and any comparison you name. Unless you use
+`--ci`, it checks uv, Docker, Hermes and Forge, reads the configured Hermes
+model and provider, and asks Ollama and LM Studio on `127.0.0.1` for model
+names. The script does not upload the Skill.
 
 ## Limits
 

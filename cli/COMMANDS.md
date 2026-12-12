@@ -19,7 +19,10 @@ Argument syntax for `regents call`:
 
 Stock `regents-cli 2.0.2` also ships **`regents yukon`** (`run`, `seed`, `install-skill`, `status`) with fail-closed `editablePaths` checks and automatic Keyfleet ActiveGraph `dead_end`/`finding` + `submit_task` posting for Yukon `mlx.fast` runs.
 
-Install the optional **`regents-cli[techtree]`** plugin (`uv tool install --python 3.14 'regents-cli[techtree]'`) strictly when you need local execution, `.tar.gz` archive packing, or offline proof verification (`regents techtree forge`, `regents techtree climb`, `regents techtree proof verify`, `regents techtree orders create-skills-promo --materials <path>`, `regents techtree account project-package <id> --out <file>`).
+Local Forge and Climb commands, archive packing and offline proof verification
+need the [local runner](../skill-check/README.md#local-runner).
+The `regents-cli[techtree]` extra depends on a package still awaiting PyPI
+publication. The free [Skill Check](../skill-check/README.md) works without it.
 
 ---
 

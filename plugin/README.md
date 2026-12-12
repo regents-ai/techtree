@@ -1,11 +1,9 @@
 # Techtree Hermes Plugin
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE) [![Python 3.12](https://img.shields.io/badge/python-3.12-lightgrey)](https://www.python.org/downloads/) [![host Hermes ≥ 0.21.3](https://img.shields.io/badge/host%20Hermes-%E2%89%A5%200.21.3-lightgrey)](https://techtree.sh/start)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE) [![Python 3.12](https://img.shields.io/badge/python-3.12-lightgrey)](https://www.python.org/downloads/) [![host Hermes ≥ 0.21.3](https://img.shields.io/badge/host%20Hermes-%E2%89%A5%200.21.3-lightgrey)](#release-status)
 
-![The pinned installation guide at techtree.sh/start](docs/assets/start-page.png)
-
-*The pinned installation guide at techtree.sh/start — the only supported way
-in.*
+For a free folder check, use [Skill Check](../skill-check/README.md).
+The Hermes `/techtree check` command is [pending a plugin release](#skill-environments).
 
 ## Give this plugin to your Hermes agent
 
@@ -54,17 +52,16 @@ Paste this into Hermes:
   command. Its `regents techtree` commands are the campaign kernel and
   evaluation substrate: campaigns, detached runs, signed comparison reports,
   and offline proof verification. Everything a comparison measures and records
-  happens there, on the participant's own machine. It is installed with
-  the exact command at https://techtree.sh/agents.md; the current published
-  release is `uv tool install --python 3.14 regents-cli==1.10.33`. A Skill may
-  carry Python helper files (`.py`), and a paired owner can read their Model Climb
+  happens there, on the participant's own machine. This plugin's
+  [setup code](cli/bootstrap.py) proposes
+  `uv tool install --python 3.12 regents-cli==1.10.33` using the
+  [Python setting](cli/constants.py) and [CLI pin](release-core.json).
+  Stock regents-cli 2.0.2 serves hosted tools separately. A Skill may carry
+  Python helper files (`.py`), and a paired owner can read their Model Climb
   reports; running a Model Climb is separate unreleased work. The plugin's release
   record remains the compatibility authority.
-- **[Public platform](../platform/)** — the website
-  at techtree.sh: the pinned installation guide, the campaign catalog, the
-  published protocol objects, the public run log, and the docs. Everything it
-  shows is served over GET. It has one address that accepts anything, and what
-  that address accepts is a signed run somebody chose to publish.
+- **[Techtree](https://regents.sh/techtree)** hosts the catalog, public results
+  and documentation.
 
 | Layer | What | Pin |
 | --- | --- | --- |
@@ -84,11 +81,17 @@ it, follow it, and read the result.
 
 ## Skill environments
 
-The plugin has one tool for this work: looking at a Skill. Ask Hermes to check
-one of your Skills, or type `/techtree check <path>`. A path with spaces works
-with or without matching quotes. This preliminary inspection lists the files
-Techtree kept and any it left out. Fix omissions and check again before
-preparing a Climb. The check gives no score. Each look keeps a
+The [recorded plugin release](../docs/open-tools.md#release-compatibility)
+and the [revision submitted to the Hermes catalog](https://github.com/regents-ai/techtree/tree/1e20c06da7e840adf0986bd5b48b2296360f8caf/plugin)
+both predate `/techtree check`. If the command is missing, use the
+[standalone check](../skill-check/README.md) to inspect a folder or match a
+saved comparison to the files you have now.
+
+On a build that includes `techtree_skill_check`, type
+`/techtree check "path with spaces/my-skill"`. Matching quotes are optional.
+The reply gives the number of files kept and names any it left out.
+Fix omissions and check again before preparing a Climb. The check gives
+no score. Each look keeps a
 record on your machine under `~/.regents/techtree/forge/sources/`, with a copy
 of the Skill's files when Techtree can use it; nothing in the Skill is run, no
 model is asked about it, and the look sends nothing off your machine. Its
@@ -102,8 +105,7 @@ where the Skill is and never pick one, run one step at a time, show each
 review exactly as Techtree prints it, and run an approving command only after
 the person says yes to that review. Planning and building send the Skill's
 files to the model provider the person chose, on their own sign-in. The steps
-are listed on the agent page at
-[techtree.sh/agents.md](https://techtree.sh/agents.md).
+are described in the [operator guide](skills/operator/SKILL.md#creating-an-environment-from-a-skill).
 
 > [!NOTE]
 > Techtree uploads nothing unless you publish a run yourself. Publishing uploads
@@ -129,10 +131,8 @@ works. It is not a measure of broad capability.
 > installing regents, and starting a run that spends are three separate approvals,
 > and each one waits for you to answer.
 
-Install only from the exact pinned guide at
-[techtree.sh/start](https://techtree.sh/start). The guide reads the install
-vector from the active BootstrapRelease, links the exact 40-character plugin
-commit, and shows the command argument for argument. Do not copy a branch name,
+Confirm the exact plugin revision against the [release record](#release-status).
+Use the installation command for that revision. Do not copy a branch name,
 a floating package version, or an example placeholder into an install command.
 
 **On Hermes 0.21.3, expect Hermes to refuse the first attempt.** It reads the
@@ -196,8 +196,7 @@ caution is refused outright, and the refusal names what would override it:
 Security scan blocked plugin install: Requires confirmation (caution verdict, 14 findings)
 ```
 
-So installing is two deliberate steps rather than one. Run the pinned command
-from [techtree.sh/start](https://techtree.sh/start) first and read what the
+Run the pinned command for your [plugin release](#release-status) and read what the
 scan reports. If it is the fourteen findings above, in the files above, and
 you have looked at the code they name, run the same command again with
 `--force` appended.
@@ -229,7 +228,7 @@ In any session:
 | --- | --- |
 | `/techtree setup` | is Techtree installed, and is this machine ready? |
 | `/techtree climbs` | what this build offers |
-| `/techtree check <path>` | can Techtree use this Skill as it is? |
+| `/techtree check <path>` | inspect one Skill without running a Climb ([pending release](#skill-environments)) |
 | `/techtree demo` | prepare Techtree Hello World, stopping before it spends |
 | `/techtree status` | how a run is going |
 | `/techtree cancel` | stop a run |
@@ -393,8 +392,8 @@ This directory carries the release contract in `release-core.json`, release
 starter Skill for each Climb, so the installed plugin can prepare Techtree Hello
 World and run its comparison. Earlier records required Hermes 0.20.1, and each record's own
 minimum applies to the plugin commit it installs.
-Which plugin commit is installable is decided by the active
-release that [techtree.sh/start](https://techtree.sh/start) publishes;
-repository presence alone is not a public release signal. The monorepo
-[release table](../docs/open-tools.md#release-compatibility) lists every released plugin commit
-beside its CLI version and catalog.
+The [release table](../docs/open-tools.md#release-compatibility) pairs
+`climb-v0.7.34` with plugin commit `67b3068`. The archived
+[bootstrap record](../platform/priv/releases/climb-v0.7.34/bootstrap.json)
+lists Python 3.14 for its CLI command. The plugin itself requests Python 3.12
+during setup.

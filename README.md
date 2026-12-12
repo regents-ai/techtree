@@ -5,7 +5,7 @@
 Techtree puts open agent-engineering systems from Prime Intellect (`Verifiers`, `prime-rl`, `Environments Hub`), NVIDIA (`SkillEvaluator`, `AutoFA`, `NeMo-Relay`, `SoL-Pi`, `Nemotron`), Microsoft (`SkillOpt`), Terminal-Bench (`Harbor`), Nous Research (`Hermes`), Matt Carey (`Everystate`), OpenShell, and Hugging Face to work on your production workflows — proven on unseen held-out cases with **100% artifact ownership and zero vendor lock-in**.
 
 - **Web (live unified platform in [`regents-ai/regents`](https://github.com/regents-ai/regents)):** [regents.sh/techtree](https://regents.sh/techtree) · [App](https://regents.sh/techtree/app) · [Results](https://regents.sh/techtree/results) · [Wallet Bench](https://regents.sh/techtree/wallet-bench) · [Formal Registry](https://regents.sh/techtree/formal) · [Docs](https://regents.sh/techtree/docs)
-- **CLI (PyPI / MIT, zero-plugin hosted access):** `uv tool install regents-cli` (`2.0.2+`, discovers all `41` live Techtree MCP tools via `regents tools --scope techtree`; add `'regents-cli[techtree]'` only for local Forge/Climb runs and offline proof checks — [PyPI](https://pypi.org/project/regents-cli/) · [GitHub](https://github.com/regents-ai/regents-cli))
+- **CLI** — `uv tool install regents-cli` provides hosted access. See [local runner setup](skill-check/README.md#local-runner) for Forge and Climbs. [PyPI](https://pypi.org/project/regents-cli/) · [GitHub](https://github.com/regents-ai/regents-cli)
 - **Sibling flagship:** [Regents Cloak (`0.9.3 Beta`)](https://regents.sh/cloak) — local private AI, Cloak Incognito (`127.0.0.1:8742`) spend/Secret Tripwire guardrails, and the fail-closed **Compete on Yukon** tile in Connected Apps
 - **Contact:** [Book a call](https://calendly.com/techtree/agent-env-intro) · [build@regents.sh](mailto:build@regents.sh)
 
@@ -89,11 +89,13 @@ The same check runs as a GitHub step on every change to a Skill (`uses: regents-
 /plugin install techtree-skill-check --marketplace regents-ai/techtree
 ```
 
-A single-page result viewer shows any Techtree comparison and opens with a real example. See [`skill-check/`](skill-check/README.md).
+The [result viewer](skill-check/README.md#result-page) opens a saved Forge
+`comparison.json`. The free check produces a preliminary report. Add
+`--evidence ./comparison.json` to check whether a result still applies.
 
 ## Quickstart
 
-`regents-cli` (`2.0.2+`) is a **Python package on PyPI** (not npm), requiring Python 3.12–3.14 and `uv`.
+`regents-cli` 2.0.2 requires Python 3.12 or newer. These examples use `uv`.
 
 ```sh
 # 1. Zero-plugin hosted access — discover & call all 41 live Techtree MCP tools
@@ -109,8 +111,14 @@ echo '{"id":"PROJECT_ID"}' | regents call techtree_account_project_package --sco
 regents yukon install-skill
 regents yukon status
 
-# 3. Optional local Forge/Climb/proof plugin (requires Docker for Climb containers)
-uv tool install --python 3.14 'regents-cli[techtree]'
+# 3. With the optional local runner installed, help lists inspect-skill.
+regents techtree forge --help
+```
+
+The [local runner](skill-check/README.md#local-runner) is required for the
+commands below. Its PyPI release is pending. Docker is needed for Climbs.
+
+```sh
 regents techtree doctor
 regents techtree forge inspect-skill path/to/your-skill
 regents techtree climb list
