@@ -17,7 +17,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from typing import Any
+from typing import Any, Self
 
 SKILL_CHECK_DIR = Path(__file__).resolve().parent
 if str(SKILL_CHECK_DIR) not in sys.path:
@@ -405,7 +405,7 @@ class TestSkillCheckBoolValidation(unittest.TestCase):
 
     def test_local_server_null_models_reports_running_zero(self) -> None:
         class _Resp(io.BytesIO):
-            def __enter__(self) -> _Resp:
+            def __enter__(self) -> Self:
                 return self
 
             def __exit__(self, *args: object) -> None:
@@ -877,10 +877,19 @@ resolveSlow(JSON.stringify(badPayload));
 await slowPromise;
 const skillNameAfterStaleResolve = __byId("skill-name").textContent;
 
-// 2. Oversized file rejected before reading, blank file name falls back to "Local file".
+// 2. Oversized file & oversized Content-Length link both report TOO_LARGE;
+//    blank file name falls back to "Local file".
 openFile({ name: "huge.json", size: MAX_FILE_BYTES + 1, text: async () => EXAMPLE });
 const tooLargeHidden = __byId("result").hidden;
 const tooLargeNotice = __byId("notices").children[0].children[0].textContent;
+
+__setFetchImpl(async () => ({
+  ok: true,
+  headers: { get: (name) => (name.toLowerCase() === "content-length" ? String(MAX_FILE_BYTES + 1) : null) },
+  text: async () => EXAMPLE,
+}));
+await openLink("https://example.org/huge.json");
+const tooLargeLinkNotice = __byId("notices").children[0].children[0].textContent;
 
 await openFile({ name: "   ", size: 100, text: async () => EXAMPLE });
 const fallbackSourceLabel = __byId("source").textContent;
@@ -925,6 +934,7 @@ return {
   skillNameAfterStaleResolve,
   tooLargeHidden,
   tooLargeNotice,
+  tooLargeLinkNotice,
   fallbackSourceLabel,
   hiddenAfterNullDrag,
   visibleDuringDrag,
@@ -939,6 +949,7 @@ return {
         self.assertEqual(res["skillNameAfterStaleResolve"], "tdd")
         self.assertTrue(res["tooLargeHidden"])
         self.assertIn("too large", res["tooLargeNotice"])
+        self.assertIn("too large", res["tooLargeLinkNotice"])
         self.assertEqual(res["fallbackSourceLabel"], "Local file")
         self.assertTrue(res["hiddenAfterNullDrag"])
         self.assertTrue(res["visibleDuringDrag"])

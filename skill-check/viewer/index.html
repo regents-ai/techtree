@@ -1892,10 +1892,10 @@ async function openResult(sourceInfo, read, failure = NOT_READABLE) {
   let source;
   try {
     source = await read(request.signal);
-  } catch {
+  } catch (err) {
     if (pending === request && !request.signal.aborted) {
       pending = undefined;
-      notify(failure);
+      notify(err instanceof Error && err.message === TOO_LARGE ? TOO_LARGE : failure);
     }
     return;
   }
