@@ -204,6 +204,16 @@ class TestSlashCheck(unittest.TestCase):
         self.assertNotIn(ALL_INCLUDED, rendered)
         self.assertIn("Skipped binary.bin", rendered)
 
+    def test_whitespace_quoted_check_path_returns_usage(self) -> None:
+        services = _FakeServices({})
+        out = handle_slash_command('check "   "', services)
+        self.assertEqual(out, "Name the Skill to check: /techtree check <path>")
+        self.assertEqual(services.bridge.calls, [])
+
+        out_single = handle_slash_command("check '  '", services)
+        self.assertEqual(out_single, "Name the Skill to check: /techtree check <path>")
+        self.assertEqual(services.bridge.calls, [])
+
 
 if __name__ == "__main__":
     unittest.main()

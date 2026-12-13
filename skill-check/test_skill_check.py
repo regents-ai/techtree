@@ -336,6 +336,93 @@ class TestSkillCheckBoolValidation(unittest.TestCase):
             self.assertEqual(report["outcome"], "inconclusive")
             self.assertEqual(report["evidence"]["pairs_graded"], 0)
 
+    def test_malformed_reproduce_and_metadata_fields_rejected_without_crash(
+        self,
+    ) -> None:
+        cases: list[tuple[str, Any]] = [
+            ("complete=str", lambda d: d.__setitem__("complete", "false")),
+            ("summary=empty", lambda d: d.__setitem__("summary", "   ")),
+            ("created_at=empty", lambda d: d.__setitem__("created_at", "")),
+            ("baseline_run_id=none", lambda d: d.__setitem__("baseline_run_id", None)),
+            (
+                "candidate_run_id=int",
+                lambda d: d.__setitem__("candidate_run_id", 42),
+            ),
+            (
+                "comparability.controlled=str",
+                lambda d: d["comparability"].__setitem__("controlled", "true"),
+            ),
+            (
+                "comparability.violations=str",
+                lambda d: d["comparability"].__setitem__("violations", "drift"),
+            ),
+            (
+                "comparability.violations_item=int",
+                lambda d: d["comparability"].__setitem__("violations", [123]),
+            ),
+            (
+                "tasks_from.collection_id=none",
+                lambda d: d["tasks_from"].__setitem__("collection_id", None),
+            ),
+            (
+                "tasks_from.collection_id=int",
+                lambda d: d["tasks_from"].__setitem__("collection_id", 99),
+            ),
+            (
+                "tasks_from.version=bool",
+                lambda d: d["tasks_from"].__setitem__("version", True),
+            ),
+        ]
+        for label, mutate in cases:
+            mutated = copy.deepcopy(self.base_comparison)
+            mutate(mutated)
+            self._assert_rejected(mutated, label)
+
+    def test_empty_skill_md_emits_front_matter_note_and_segment_space_refused(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            skill_dir = Path(td) / "clean-skill"
+            skill_dir.mkdir()
+            (skill_dir / "SKILL.md").write_text("", encoding="utf-8")
+            report, text = skill_check.check_skill(str(skill_dir))
+            self.assertEqual(report.state, "ready")
+            self.assertEqual(text, "")
+            self.assertTrue(
+                any("no name or description" in note for note in report.notes),
+                msg=f"expected missing front-matter note, got {report.notes!r}",
+            )
+
+            nested = skill_dir / "sub "
+            nested.mkdir()
+            (nested / "notes.md").write_text("# Note\n", encoding="utf-8")
+            report_bad, _ = skill_check.check_skill(str(skill_dir))
+            self.assertEqual(report_bad.state, "refused")
+            self.assertTrue(
+                any(p.reason == "path" for p in report_bad.problems),
+                msg=f"expected path problem, got {report_bad.problems!r}",
+            )
+
+    def test_local_server_null_models_reports_running_zero(self) -> None:
+        class _Resp(io.BytesIO):
+            def __enter__(self) -> _Resp:
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+        original = skill_check.DIRECT.open
+        skill_check.DIRECT.open = lambda *_a, **_kw: _Resp(b'{"models": null}')  # type: ignore[method-assign]
+        try:
+            server = skill_check.local_server(
+                "ollama", "Ollama", "http://127.0.0.1:11434/api/tags", "models", "name"
+            )
+        finally:
+            skill_check.DIRECT.open = original  # type: ignore[method-assign]
+        self.assertTrue(server.running)
+        self.assertEqual(server.count, 0)
+        self.assertEqual(server.models, [])
+
 
 class TestSkillCheckViewer(unittest.TestCase):
     @classmethod
@@ -414,6 +501,9 @@ const byIdMap = new Map();
 const exampleEl = new FakeElement("script");
 exampleEl.textContent = payload.exampleJson;
 byIdMap.set("example", exampleEl);
+const dropEl = new FakeElement("div");
+dropEl.hidden = true;
+byIdMap.set("drop", dropEl);
 
 const docListeners = {};
 const document = {
@@ -461,6 +551,7 @@ const sandbox = {
   },
   __setFetchImpl: (fn) => { fetchImpl = fn; },
   __fetchCalls: fetchCalls,
+  __docListeners: docListeners,
   __byId: (id) => document.getElementById(id),
 };
 vm.createContext(sandbox);
@@ -764,6 +855,193 @@ return {
         self.assertFalse(res["shownBefore"])
         self.assertTrue(res["hiddenAfter"])
         self.assertEqual(res["noticeAfter"], res["missingPartsConst"])
+
+    def test_viewer_state_machines_stale_reply_cancel_drop_and_offline_copy(
+        self,
+    ) -> None:
+        res = self._run_viewer_harness(
+            r"""
+// 1. Stale async openResult must NOT clobber a newer showExample() result,
+//    and clicking the old Cancel button must NOT cancel or overwrite the newer state.
+let resolveSlow;
+const slowPromise = openResult("slow.json", () => new Promise((r) => { resolveSlow = r; }));
+const staleCancelBtn = __byId("notices").children[0].children[1];
+showExample();
+const afterExampleHidden = __byId("result").hidden;
+const afterExampleNotices = __byId("notices").children.length;
+staleCancelBtn.click();
+const afterStaleCancelNotices = __byId("notices").children.length;
+const badPayload = JSON.parse(EXAMPLE);
+badPayload.candidate_skill.name = "stale-override";
+resolveSlow(JSON.stringify(badPayload));
+await slowPromise;
+const skillNameAfterStaleResolve = __byId("skill-name").textContent;
+
+// 2. Oversized file rejected before reading, blank file name falls back to "Local file".
+openFile({ name: "huge.json", size: MAX_FILE_BYTES + 1, text: async () => EXAMPLE });
+const tooLargeHidden = __byId("result").hidden;
+const tooLargeNotice = __byId("notices").children[0].children[0].textContent;
+
+await openFile({ name: "   ", size: 100, text: async () => EXAMPLE });
+const fallbackSourceLabel = __byId("source").textContent;
+
+// 3. Drag-and-drop overlay resets cleanly on Escape & null dataTransfer does not throw.
+const dispatchDoc = (type, ev) => {
+  for (const fn of __docListeners[type] || []) fn(ev);
+};
+dispatchDoc("dragenter", { dataTransfer: null, preventDefault() {} });
+const hiddenAfterNullDrag = __byId("drop").hidden;
+dispatchDoc("dragenter", { dataTransfer: { types: ["Files"] }, preventDefault() {} });
+const visibleDuringDrag = !__byId("drop").hidden;
+dispatchDoc("keydown", { key: "Escape" });
+const hiddenAfterEscape = __byId("drop").hidden;
+
+// 4. Offline copyText falls back to execCommand when navigator.clipboard is absent.
+const origClipboard = navigator.clipboard;
+navigator.clipboard = undefined;
+let copiedViaExec = null;
+document.body = { append(el) { this._el = el; } };
+document.execCommand = (cmd) => {
+  if (cmd === "copy" && document.body._el) {
+    copiedViaExec = document.body._el.value;
+    return true;
+  }
+  return false;
+};
+const origCreate = document.createElement.bind(document);
+document.createElement = (tag) => {
+  const el = origCreate(tag);
+  el.select = () => {};
+  el.remove = () => {};
+  return el;
+};
+await copyText("sha256:offline-test");
+navigator.clipboard = origClipboard;
+
+return {
+  afterExampleHidden,
+  afterExampleNotices,
+  afterStaleCancelNotices,
+  skillNameAfterStaleResolve,
+  tooLargeHidden,
+  tooLargeNotice,
+  fallbackSourceLabel,
+  hiddenAfterNullDrag,
+  visibleDuringDrag,
+  hiddenAfterEscape,
+  copiedViaExec,
+};
+"""
+        )
+        self.assertFalse(res["afterExampleHidden"])
+        self.assertEqual(res["afterExampleNotices"], 0)
+        self.assertEqual(res["afterStaleCancelNotices"], 0)
+        self.assertEqual(res["skillNameAfterStaleResolve"], "tdd")
+        self.assertTrue(res["tooLargeHidden"])
+        self.assertIn("too large", res["tooLargeNotice"])
+        self.assertEqual(res["fallbackSourceLabel"], "Local file")
+        self.assertTrue(res["hiddenAfterNullDrag"])
+        self.assertTrue(res["visibleDuringDrag"])
+        self.assertTrue(res["hiddenAfterEscape"])
+        self.assertEqual(res["copiedViaExec"], "sha256:offline-test")
+
+    def test_viewer_break_ui_formatting_and_1000_row_pagination(self) -> None:
+        res = self._run_viewer_harness(
+            r"""
+const durations = [0, 45, 484, 14465, 4622400, -5].map(duration);
+const rewards = [1234.56789, -42.5, -0.001, 0, null].map(reward);
+const signeds = [-1277.06789, 1234.5, -0.001, 0, null].map(signed);
+const shortIds = [
+  shortId("sha256:7dc0ee968fc1f3717b653a11b172f4c89b080edb0d4290d61b21135ffad14099"),
+  shortId("forgecol_enterprise_platform_billing_reconciliation_v12_9f8e7d6c5b4a1234"),
+  shortId("9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f"),
+];
+const dates = [dateView("123").text, dateView("2025-12-31T23:30:00-08:00").text];
+const attempts = attemptWords([-1, 0, 1, 2, 3]);
+
+// Pagination on 1,000 rows vs 6 rows
+const demo = JSON.parse(EXAMPLE);
+render(demo, "Example");
+const demoPagerHidden = __byId("task-pager").hidden;
+const demoRowCount = __byId("task-rows").children.length;
+
+const big = JSON.parse(EXAMPLE);
+const bigPairs = [];
+for (let i = 0; i < 1000; i += 1) {
+  bigPairs.push({
+    attempt: (i % 4) + 1,
+    baseline_outcome: "graded",
+    baseline_reward: 0.0,
+    candidate_outcome: "graded",
+    candidate_reward: 1.0,
+    delta: 1.0,
+    result: "win",
+    task_id: `task_${String(i).padStart(4, "0")}`,
+  });
+}
+big.pairs = bigPairs;
+big.pairs_planned = 1000;
+big.pairs_graded = 1000;
+big.wins = 1000;
+big.losses = 0;
+big.ties = 0;
+big.unresolved = 0;
+render(big, "1000.json");
+
+const pager = __byId("task-pager");
+const initialRows = __byId("task-rows").children.length;
+const initialPagerHidden = pager.hidden;
+const initialPagerText = pager.children[0].textContent;
+// Click "Show 50 more"
+pager.children[1].children[0].click();
+const afterMoreRows = __byId("task-rows").children.length;
+// Click "Show all 1,000"
+pager.children[1].children[1].click();
+const afterAllRows = __byId("task-rows").children.length;
+// Click "Show first 50"
+pager.children[1].children[0].click();
+const afterCollapseRows = __byId("task-rows").children.length;
+
+return {
+  durations,
+  rewards,
+  signeds,
+  shortIds,
+  dates,
+  attempts,
+  demoPagerHidden,
+  demoRowCount,
+  initialRows,
+  initialPagerHidden,
+  initialPagerText,
+  afterMoreRows,
+  afterAllRows,
+  afterCollapseRows,
+};
+"""
+        )
+        self.assertEqual(
+            res["durations"],
+            ["0 s", "45 s", "8 min 4 s", "4 h 1 min", "53 d 12 h", "—"],
+        )
+        self.assertEqual(res["rewards"], ["1,234.57", "−42.50", "0.00", "0.00", "—"])
+        self.assertEqual(
+            res["signeds"], ["−1,277.07", "+1,234.50", "0.00", "0.00", "—"]
+        )
+        self.assertEqual(res["shortIds"][0], "sha256:7dc0…4099")
+        self.assertLessEqual(len(res["shortIds"][1]), 24)
+        self.assertIn("…", res["shortIds"][1])
+        self.assertLessEqual(len(res["shortIds"][2]), 24)
+        self.assertEqual(res["dates"], ["—", "1 Jan 2026"])
+        self.assertEqual(res["attempts"], "attempts 1, 2 and 3")
+        self.assertTrue(res["demoPagerHidden"])
+        self.assertEqual(res["demoRowCount"], 6)
+        self.assertFalse(res["initialPagerHidden"])
+        self.assertEqual(res["initialRows"], 50)
+        self.assertEqual(res["initialPagerText"], "Showing 50 of 1,000 task pairs")
+        self.assertEqual(res["afterMoreRows"], 100)
+        self.assertEqual(res["afterAllRows"], 1000)
+        self.assertEqual(res["afterCollapseRows"], 50)
 
 
 if __name__ == "__main__":

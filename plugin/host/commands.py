@@ -88,7 +88,7 @@ def parse_slash_args(raw_args: str) -> tuple[str, list[str]]:
     path = parts[1]
     if len(path) >= 2 and path[0] in ("'", '"') and path[-1] == path[0]:
         path = path[1:-1]
-    return command, [path] if path else []
+    return command, [path] if path.strip() else []
 
 
 def handle_slash_command(raw_args: str, services: Any) -> str:
@@ -136,14 +136,17 @@ def _slash_setup(services: Any, arguments: Sequence[str]) -> str:
     answer = _tool(services, "techtree_bootstrap_check", {"include_doctor": True})
     lines = [_release_line(answer)]
 
-    cli = answer.get("cli", {})
+    cli = answer.get("cli")
+    if not isinstance(cli, Mapping):
+        cli = {}
     lines.append(
         f"regents: {cli.get('version') or 'not installed'}"
         if cli.get("installed")
         else "regents: not installed"
     )
-    if answer.get("refusal"):
-        lines.append(str(answer["refusal"]["message"]))
+    refusal = answer.get("refusal")
+    if isinstance(refusal, Mapping) and refusal.get("message"):
+        lines.append(str(refusal["message"]))
     doctor = answer.get("doctor")
     if isinstance(doctor, dict) and doctor.get("ran"):
         blocking = doctor.get("blocking_failures") or []
@@ -299,7 +302,9 @@ def _slash_status(services: Any, arguments: Sequence[str]) -> str:
     answer = _tool(services, "techtree_run_status", {"run_id": run_id})
     if "error" in answer:
         return _error_line(answer)
-    summary = answer.get("summary", {})
+    summary = answer.get("summary")
+    if not isinstance(summary, Mapping):
+        summary = {}
     return (
         f"Run {run_id}: {summary.get('phase')}"
         + (" — finished" if summary.get("finished") else " — still going")
@@ -470,7 +475,9 @@ def _slash_result(services: Any, arguments: Sequence[str]) -> str:
     answer = _tool(services, "techtree_run_result", {"run_id": run_id})
     if "error" in answer:
         return _error_line(answer)
-    presentation = answer.get("presentation") or {}
+    presentation = answer.get("presentation")
+    if not isinstance(presentation, Mapping):
+        presentation = {}
     lines = [f"Run {run_id}"]
     if presentation:
         lines += [
@@ -708,7 +715,9 @@ def _error_line(answer: Mapping[str, Any]) -> str:
 
 
 def _release_line(answer: Mapping[str, Any]) -> str:
-    release = answer.get("release") or {}
+    release = answer.get("release")
+    if not isinstance(release, Mapping):
+        release = {}
     return (
         f"Plugin {answer.get('plugin_version')}, release {release.get('release_id')}."
     )

@@ -140,6 +140,14 @@ p, dl, dd { margin: 0; }
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   overflow-wrap: anywhere;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.ltr-val {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .muted { color: var(--color-fg-muted); }
@@ -231,11 +239,18 @@ p, dl, dd { margin: 0; }
 .pill {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 6px;
   border: 1px solid color-mix(in oklab, currentColor 24%, transparent);
   border-radius: var(--radius-full);
   font-weight: 500;
+  white-space: nowrap;
   max-inline-size: 100%;
+}
+
+.kv--wide .pill {
+  white-space: normal;
+  text-wrap: pretty;
 }
 
 .pill::before {
@@ -275,6 +290,7 @@ p, dl, dd { margin: 0; }
 
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   padding-block: var(--space-4) var(--space-1);
 }
@@ -284,17 +300,22 @@ p, dl, dd { margin: 0; }
   flex-wrap: wrap;
   align-items: center;
   gap: 12px var(--space-3);
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .hero__name {
   min-inline-size: 0;
-  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
-  line-height: 1.05;
-  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+  font-size: clamp(1.75rem, 1.125rem + 2.5vw, 3.25rem);
+  line-height: 1.08;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .hero__summary {
-  max-inline-size: 62ch;
+  min-inline-size: 0;
+  max-inline-size: min(100%, 62ch);
   font-size: 1.125rem;
   line-height: 1.6;
   text-wrap: pretty;
@@ -305,24 +326,31 @@ p, dl, dd { margin: 0; }
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
   font-size: 0.875rem;
   color: var(--color-fg-muted);
 }
 
 .source {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   max-inline-size: 100%;
-  padding: 2px 10px;
-  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  border-radius: var(--radius-md);
   background: var(--color-surface-sunken);
   overflow-wrap: anywhere;
 }
 
 .source__link {
+  min-inline-size: 0;
   color: inherit;
   text-decoration: none;
+  overflow-wrap: anywhere;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .source__link:hover {
@@ -331,9 +359,11 @@ p, dl, dd { margin: 0; }
 }
 
 .source .copy {
-  min-inline-size: 0;
-  padding: 1px 8px;
+  flex: none;
+  min-inline-size: auto;
+  padding: 2px 10px;
   border-radius: var(--radius-full);
+  white-space: nowrap;
 }
 
 .section { margin-block-start: var(--space-7); }
@@ -362,12 +392,13 @@ p, dl, dd { margin: 0; }
 
 .meters {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
 .meter-row {
   display: grid;
-  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 4rem;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) minmax(4rem, auto);
   align-items: center;
   gap: var(--space-2);
 }
@@ -383,7 +414,10 @@ p, dl, dd { margin: 0; }
   min-inline-size: 0;
 }
 
-.meter-label { font-weight: 500; }
+.meter-label {
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
 
 .meter-skill {
   font-size: 0.8125rem;
@@ -414,6 +448,8 @@ p, dl, dd { margin: 0; }
   line-height: 1.75rem;
   font-variant-numeric: tabular-nums;
   text-align: end;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .meter-row--total .meter-value { font-weight: 600; }
@@ -440,6 +476,31 @@ p, dl, dd { margin: 0; }
   font-variant-numeric: tabular-nums;
 }
 
+.tasks-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding: 12px var(--space-2);
+  border-block-start: 1px solid var(--hairline);
+  background: var(--color-surface-sunken);
+  font-size: 0.8125rem;
+  color: var(--color-fg-muted);
+}
+
+.tasks-pager__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tasks-pager .button {
+  min-block-size: 34px;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+}
+
 /* Parts */
 
 .parts {
@@ -454,6 +515,7 @@ p, dl, dd { margin: 0; }
 
 .part {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--space-2);
 }
@@ -565,6 +627,7 @@ tbody th { font-weight: 500; }
 
 .limits {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
@@ -576,13 +639,23 @@ tbody th { font-weight: 500; }
 
 .limit__list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
-  max-inline-size: 70ch;
+  max-inline-size: min(100%, 70ch);
   margin: 0;
   padding-inline-start: 1.25rem;
 }
 
-.limit__task { margin-inline-end: var(--space-1); }
+.limit__task {
+  display: inline-block;
+  max-inline-size: 100%;
+  margin-inline-end: var(--space-1);
+}
+
+.limit__text {
+  display: inline;
+  unicode-bidi: isolate;
+}
 
 .limit__none { color: var(--color-fg-muted); }
 
@@ -694,10 +767,21 @@ tbody th { font-weight: 500; }
 
 @media (max-width: 480px) {
   .card { padding: 20px var(--space-2); }
-  .meter-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1); }
-  .meter-track { grid-column: 1 / -1; grid-row: 2; }
+  .meter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px var(--space-2);
+  }
+  .meter-who { flex: 1 1 auto; }
+  .meter-value {
+    flex: none;
+    margin-inline-start: auto;
+    font-size: 1.125rem;
+  }
+  .meter-track { flex: 1 0 100%; order: 3; }
   .meter-row--total > :empty { display: none; }
-  .meter-value { font-size: 1.125rem; }
   .kv { flex-direction: column; align-items: stretch; }
   .kv__value { justify-content: space-between; }
 }
@@ -733,7 +817,7 @@ tbody th { font-weight: 500; }
         <span class="pill pill--lg tone-neutral" id="verdict">—</span>
       </div>
       <p class="hero__summary" id="summary">—</p>
-      <p class="hero__meta"><time id="date">—</time><span class="source" id="source">—</span></p>
+      <p class="hero__meta"><time id="date" class="ltr-val">—</time><span class="source" id="source">—</span></p>
     </section>
 
     <section class="section" aria-labelledby="scores-title">
@@ -787,6 +871,7 @@ tbody th { font-weight: 500; }
           </thead>
           <tbody id="task-rows"></tbody>
         </table>
+        <div class="tasks-pager" id="task-pager" hidden></div>
       </div>
     </section>
 
@@ -1116,7 +1201,12 @@ const STUDY = "Study";
 const PART_ORDER = [HELD_OUT, STUDY];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const COUNT = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
-const UNKNOWN = Object.freeze({ word: DASH, tone: "neutral" });
+const REWARD = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const TASKS_PAGE_SIZE = 50;
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+const FETCH_TIMEOUT_MS = 15_000;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:[T\s].*)?$/;
+const TOO_LARGE = "This file is too large to open in the viewer.";
 
 const VERDICTS = new Map([
   ["improved", { word: "Improved", tone: "good" }],
@@ -1140,6 +1230,8 @@ const OUTCOMES = new Map([
   ["verifier_timed_out", "Check timed out"],
   ["no_verdict", "Ungraded"],
 ]);
+
+const UNKNOWN = Object.freeze({ word: DASH, tone: "neutral" });
 
 function isObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -1167,13 +1259,15 @@ function text(value) {
 
 function reward(value) {
   const n = num(value);
-  return n === null ? DASH : n.toFixed(2);
+  if (n === null) return DASH;
+  const formatted = REWARD.format(Math.abs(n));
+  return n < 0 && formatted !== "0.00" ? `−${formatted}` : formatted;
 }
 
 function signed(value) {
   const n = num(value);
   if (n === null) return DASH;
-  const size = Math.abs(n).toFixed(2);
+  const size = REWARD.format(Math.abs(n));
   if (size === "0.00") return size;
   return (n > 0 ? "+" : "−") + size;
 }
@@ -1191,13 +1285,19 @@ function duration(seconds) {
   const n = num(seconds);
   if (n === null || n < 0) return DASH;
   const total = Math.round(n);
-  const minutes = Math.floor(total / 60);
+  if (total < 60) return `${total} s`;
+  const days = Math.floor(total / 86_400);
+  const hours = Math.floor((total % 86_400) / 3_600);
+  const minutes = Math.floor((total % 3_600) / 60);
   const rest = total % 60;
-  return minutes === 0 ? `${rest} s` : `${minutes} min ${rest} s`;
+  if (days > 0) return hours > 0 ? `${COUNT.format(days)} d ${hours} h` : `${COUNT.format(days)} d`;
+  if (hours > 0) return minutes > 0 ? `${COUNT.format(hours)} h ${minutes} min` : `${COUNT.format(hours)} h`;
+  return `${minutes} min ${rest} s`;
 }
 
 function dateView(value) {
-  const time = typeof value === "string" ? Date.parse(value) : NaN;
+  if (typeof value !== "string" || !ISO_DATE.test(value.trim())) return { text: DASH, iso: null };
+  const time = Date.parse(value);
   if (Number.isNaN(time)) return { text: DASH, iso: null };
   const day = new Date(time);
   return {
@@ -1208,9 +1308,17 @@ function dateView(value) {
 
 function shortId(value) {
   if (!isText(value)) return DASH;
-  const cut = Math.max(value.lastIndexOf(":"), value.lastIndexOf("_")) + 1;
-  const tail = value.slice(cut);
-  return tail.length > 12 ? `${value.slice(0, cut)}${tail.slice(0, 4)}…${tail.slice(-4)}` : value;
+  const trimmed = value.trim();
+  const cut = Math.max(trimmed.lastIndexOf(":"), trimmed.lastIndexOf("_")) + 1;
+  const prefix = trimmed.slice(0, cut);
+  const tail = trimmed.slice(cut);
+  if (cut > 0 && prefix.length <= 12 && tail.length > 12) {
+    return `${prefix}${tail.slice(0, 4)}…${tail.slice(-4)}`;
+  }
+  if (trimmed.length > 24) {
+    return `${trimmed.slice(0, 10)}…${trimmed.slice(-8)}`;
+  }
+  return trimmed;
 }
 
 function share(value) {
@@ -1346,7 +1454,7 @@ function taskRows(r) {
     .map((pair) => ({
       task: text(pair.task_id),
       part: partOf(pair.task_id),
-      attempt: count(pair.attempt),
+      attempt: isNonNegInt(pair.attempt) && pair.attempt >= 1 ? count(pair.attempt) : DASH,
       baseline: sideView(pair.baseline_reward, pair.baseline_outcome),
       candidate: sideView(pair.candidate_reward, pair.candidate_outcome),
       result: RESULTS.get(pair.result) ?? UNKNOWN,
@@ -1363,7 +1471,7 @@ function effortRows(r) {
 }
 
 function attemptWords(value) {
-  const numbers = list(value).filter(Number.isInteger);
+  const numbers = list(value).filter((n) => Number.isInteger(n) && n >= 1);
   if (numbers.length === 0) return null;
   if (numbers.length === 1) return `attempt ${numbers[0]}`;
   return `attempts ${numbers.slice(0, -1).join(", ")} and ${numbers[numbers.length - 1]}`;
@@ -1449,16 +1557,22 @@ function pill(view, size) {
 function figures(items) {
   return items.map((item) => {
     const box = node("div", "figure");
-    box.append(node("dt", "figure__label", item.label), node("dd", "figure__value", item.value));
+    const dd = node("dd", "figure__value");
+    dd.append(node("span", "ltr-val", item.value));
+    box.append(node("dt", "figure__label", item.label), dd);
     return box;
   });
 }
 
 function renderHero(r, source) {
   const view = heroView(r);
-  byId("skill-name").textContent = view.name;
+  const nameEl = byId("skill-name");
+  nameEl.textContent = view.name;
+  nameEl.setAttribute("dir", "auto");
   setPill(byId("verdict"), view.verdict, "lg");
-  byId("summary").textContent = view.summary;
+  const summaryEl = byId("summary");
+  summaryEl.textContent = view.summary;
+  summaryEl.setAttribute("dir", "auto");
   const date = byId("date");
   date.textContent = view.date.text;
   if (view.date.iso) date.setAttribute("datetime", view.date.iso);
@@ -1506,39 +1620,91 @@ function renderPart(id, part) {
 }
 
 function sideCell(side) {
-  return node("td", side.muted ? "num muted" : "num", side.text);
+  const td = node("td", side.muted ? "num muted" : "num");
+  td.append(node("span", "ltr-val", side.text));
+  return td;
+}
+
+function buildTaskRow(item) {
+  const row = node("tr");
+  const task = node("th", "task-id", item.task);
+  task.scope = "row";
+  task.setAttribute("title", item.task);
+  task.setAttribute("dir", "ltr");
+  const attempt = node("td", "num");
+  attempt.append(node("span", "ltr-val", item.attempt));
+  const result = node("td");
+  result.append(pill(item.result, "sm"));
+  row.append(
+    task,
+    node("td", item.part === HELD_OUT ? "part-held" : "", item.part),
+    attempt,
+    sideCell(item.baseline),
+    sideCell(item.candidate),
+    result,
+  );
+  return row;
 }
 
 function renderTasks(r) {
   const rows = taskRows(r);
   const body = byId("task-rows");
+  const pager = byId("task-pager");
   if (rows.length === 0) {
     const cell = node("td", "empty", "No tasks in this result.");
     cell.colSpan = 6;
     const row = node("tr");
     row.append(cell);
     body.replaceChildren(row);
+    pager.replaceChildren();
+    pager.hidden = true;
     return;
   }
-  body.replaceChildren(
-    ...rows.map((item) => {
-      const row = node("tr");
-      const task = node("th", "task-id", item.task);
-      task.scope = "row";
-      task.setAttribute("title", item.task);
-      const result = node("td");
-      result.append(pill(item.result, "sm"));
-      row.append(
-        task,
-        node("td", item.part === HELD_OUT ? "part-held" : "", item.part),
-        node("td", "num", item.attempt),
-        sideCell(item.baseline),
-        sideCell(item.candidate),
-        result,
-      );
-      return row;
-    }),
-  );
+
+  let shown = Math.min(rows.length, TASKS_PAGE_SIZE);
+
+  const draw = () => {
+    body.replaceChildren(...rows.slice(0, shown).map(buildTaskRow));
+    if (rows.length <= TASKS_PAGE_SIZE) {
+      pager.replaceChildren();
+      pager.hidden = true;
+      return;
+    }
+    const status = node("span", "ltr-val", `Showing ${COUNT.format(shown)} of ${COUNT.format(rows.length)} task pairs`);
+    const actions = node("div", "tasks-pager__actions");
+    if (shown < rows.length) {
+      const remaining = rows.length - shown;
+      const step = Math.min(TASKS_PAGE_SIZE, remaining);
+      const more = node("button", "button button--secondary", `Show ${COUNT.format(step)} more`);
+      more.type = "button";
+      more.addEventListener("click", () => {
+        shown = Math.min(rows.length, shown + TASKS_PAGE_SIZE);
+        draw();
+      });
+      actions.append(more);
+      if (remaining > TASKS_PAGE_SIZE) {
+        const all = node("button", "button button--quiet", `Show all ${COUNT.format(rows.length)}`);
+        all.type = "button";
+        all.addEventListener("click", () => {
+          shown = rows.length;
+          draw();
+        });
+        actions.append(all);
+      }
+    } else {
+      const less = node("button", "button button--quiet", `Show first ${COUNT.format(TASKS_PAGE_SIZE)}`);
+      less.type = "button";
+      less.addEventListener("click", () => {
+        shown = TASKS_PAGE_SIZE;
+        draw();
+      });
+      actions.append(less);
+    }
+    pager.replaceChildren(status, actions);
+    pager.hidden = false;
+  };
+
+  draw();
 }
 
 function renderEffort(r) {
@@ -1547,7 +1713,11 @@ function renderEffort(r) {
       const row = node("tr");
       const label = node("th", "", item.label);
       label.scope = "row";
-      row.append(label, node("td", "num", item.baseline), node("td", "num", item.candidate));
+      const baseCell = node("td", "num");
+      baseCell.append(node("span", "ltr-val", item.baseline));
+      const candCell = node("td", "num");
+      candCell.append(node("span", "ltr-val", item.candidate));
+      row.append(label, baseCell, candCell);
       return row;
     }),
   );
@@ -1566,8 +1736,14 @@ function renderLimits(r) {
       items.append(
         ...group.items.map((item) => {
           const entry = node("li");
-          if (item.task) entry.append(node("span", "mono limit__task", item.task));
-          entry.append(node("span", "", item.text));
+          if (item.task) {
+            const taskWrap = node("span", "limit__task");
+            taskWrap.append(node("span", "mono", item.task));
+            entry.append(taskWrap);
+          }
+          const textNode = node("span", "limit__text", item.text);
+          textNode.setAttribute("dir", "auto");
+          entry.append(textNode);
           return entry;
         }),
       );
@@ -1577,6 +1753,40 @@ function renderLimits(r) {
   );
 }
 
+const copyTimers = new Set();
+
+function clearCopyTimers() {
+  for (const timer of copyTimers) clearTimeout(timer);
+  copyTimers.clear();
+}
+
+function copyText(value) {
+  if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    return Promise.resolve().then(() => navigator.clipboard.writeText(value));
+  }
+  return new Promise((resolve, reject) => {
+    if (typeof document.execCommand !== "function" || !document.body) {
+      reject(new Error("Clipboard unavailable"));
+      return;
+    }
+    const area = document.createElement("textarea");
+    area.value = value;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } finally {
+      area.remove();
+    }
+    if (ok) resolve();
+    else reject(new Error("Copy failed"));
+  });
+}
+
 function copyButton(label, full) {
   const button = node("button", "copy", "Copy");
   button.type = "button";
@@ -1584,18 +1794,22 @@ function copyButton(label, full) {
   let timer;
   const flash = (word) => {
     button.textContent = word;
-    clearTimeout(timer);
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      copyTimers.delete(timer);
+    }
     timer = setTimeout(() => {
+      copyTimers.delete(timer);
+      timer = undefined;
       button.textContent = "Copy";
     }, 1600);
+    copyTimers.add(timer);
   };
   button.addEventListener("click", () => {
-    Promise.resolve()
-      .then(() => navigator.clipboard.writeText(full))
-      .then(
-        () => flash("Copied"),
-        () => flash("Not copied"),
-      );
+    copyText(full).then(
+      () => flash("Copied"),
+      () => flash("Not copied"),
+    );
   });
   return button;
 }
@@ -1635,6 +1849,7 @@ function notify(message, cancel) {
 }
 
 function render(r, source) {
+  clearCopyTimers();
   renderHero(r, source);
   renderScores(r);
   renderPart("held-out", r.held_out);
@@ -1652,52 +1867,98 @@ function render(r, source) {
 
 let pending;
 
-async function openResult(sourceInfo, read, failure = NOT_READABLE) {
-  const info = typeof sourceInfo === "string" ? { label: sourceInfo, href: null } : sourceInfo;
-  pending?.abort();
-  const request = new AbortController();
-  pending = request;
+function resetView() {
+  clearCopyTimers();
   resultView.hidden = true;
   document.title = "Skill Check | Techtree";
+}
+
+function cancelPending() {
+  pending?.abort();
+  pending = undefined;
+}
+
+async function openResult(sourceInfo, read, failure = NOT_READABLE) {
+  const info = typeof sourceInfo === "string" ? { label: sourceInfo, href: null } : sourceInfo;
+  cancelPending();
+  const request = new AbortController();
+  pending = request;
+  resetView();
   notify(`Opening ${info.label}…`, () => {
-    request.abort();
+    if (pending !== request) return;
+    cancelPending();
     notify("Opening cancelled. Choose a file or the example.");
   });
+  let source;
   try {
-    const source = await read(request.signal);
-    if (request.signal.aborted) return;
-    const { result, problem } = readResult(source);
-    if (problem) notify(problem);
-    else render(result, info);
+    source = await read(request.signal);
   } catch {
-    if (!request.signal.aborted) notify(failure);
+    if (pending === request && !request.signal.aborted) {
+      pending = undefined;
+      notify(failure);
+    }
+    return;
   }
+  if (pending !== request || request.signal.aborted) return;
+  pending = undefined;
+  if (typeof source === "string" && source.length > MAX_FILE_BYTES) {
+    notify(TOO_LARGE);
+    return;
+  }
+  const { result, problem } = readResult(source);
+  if (problem) notify(problem);
+  else render(result, info);
 }
 
 function openFile(file) {
-  return openResult(file.name, () => file.text());
+  const label = isText(file?.name) ? file.name.trim() : "Local file";
+  if (typeof file?.size === "number" && file.size > MAX_FILE_BYTES) {
+    cancelPending();
+    resetView();
+    notify(TOO_LARGE);
+    return;
+  }
+  return openResult(label, () => file.text());
 }
 
 function openLink(address) {
   const url = readLink(address);
   if (url === null) {
-    pending?.abort();
-    pending = undefined;
-    resultView.hidden = true;
-    document.title = "Skill Check | Techtree";
+    cancelPending();
+    resetView();
     notify(LINK_FAILED);
     return;
   }
   return openResult({ label: url.hostname, href: url.href }, async (signal) => {
-    const response = await fetch(url, {
-      signal, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
-    });
-    if (!response.ok) throw new Error(LINK_FAILED);
-    return response.text();
+    const timed = new AbortController();
+    const onAbort = () => timed.abort();
+    signal.addEventListener("abort", onAbort, { once: true });
+    const timer = setTimeout(() => timed.abort(), FETCH_TIMEOUT_MS);
+    try {
+      const response = await fetch(url, {
+        signal: timed.signal, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
+      });
+      if (!response.ok) throw new Error(LINK_FAILED);
+      const lengthHeader = typeof response.headers?.get === "function" ? response.headers.get("content-length") : null;
+      if (lengthHeader && Number(lengthHeader) > MAX_FILE_BYTES) throw new Error(TOO_LARGE);
+      return await response.text();
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", onAbort);
+    }
   }, LINK_FAILED);
 }
 
-const showExample = () => openResult("Example", () => EXAMPLE);
+function showExample() {
+  cancelPending();
+  const { result, problem } = readResult(EXAMPLE);
+  if (problem) {
+    resetView();
+    notify(problem);
+  } else {
+    render(result, "Example");
+  }
+}
 byId("open").addEventListener("click", () => picker.click());
 byId("show-example").addEventListener("click", showExample);
 
@@ -1708,7 +1969,12 @@ picker.addEventListener("change", () => {
 });
 
 let dragDepth = 0;
-const carriesFiles = (event) => Array.from(event.dataTransfer.types).includes("Files");
+const carriesFiles = (event) => Array.from(event.dataTransfer?.types ?? []).includes("Files");
+
+function resetDrop() {
+  dragDepth = 0;
+  dropTarget.hidden = true;
+}
 
 document.addEventListener("dragenter", (event) => {
   if (!carriesFiles(event)) return;
@@ -1726,20 +1992,27 @@ document.addEventListener("dragover", (event) => {
 document.addEventListener("dragleave", (event) => {
   if (!carriesFiles(event)) return;
   dragDepth -= 1;
-  if (dragDepth <= 0) {
-    dragDepth = 0;
-    dropTarget.hidden = true;
-  }
+  if (dragDepth <= 0) resetDrop();
 });
 
 document.addEventListener("drop", (event) => {
   if (!carriesFiles(event)) return;
   event.preventDefault();
-  dragDepth = 0;
-  dropTarget.hidden = true;
-  const file = event.dataTransfer.files[0];
+  resetDrop();
+  const file = event.dataTransfer?.files?.[0];
   if (file) openFile(file);
 });
+
+document.addEventListener("dragend", resetDrop);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) resetDrop();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !dropTarget.hidden) resetDrop();
+});
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("blur", resetDrop);
+}
 
 const linked = new URLSearchParams(location.search).get("src");
 if (linked === null) showExample();

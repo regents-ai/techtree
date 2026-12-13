@@ -467,7 +467,11 @@ def skill_problems(name: str, entries: list[Entry]) -> list[Problem]:
         problems.append(Problem(".", "total_too_large", message))
     carried = [(entry.path, entry.data) for entry in entries if entry.data is not None]
     for path, _ in carried:
-        if path != path.strip() or path[1:2] == ":" or "\\" in path:
+        if (
+            any(part != part.strip() for part in path.split("/"))
+            or path[1:2] == ":"
+            or "\\" in path
+        ):
             problems.append(Problem(path, "path", f"{path} {WORDS['path']}."))
     if SKILL_NAME.fullmatch(name) is None:
         message = (
@@ -526,7 +530,9 @@ def check_skill(given: str) -> tuple[SkillReport, str | None]:
         for entry in entries
         if entry.data is not None
     ]
-    data = next((e.data for e in entries if e.path == "SKILL.md" and e.data), None)
+    data = next(
+        (e.data for e in entries if e.path == "SKILL.md" and e.data is not None), None
+    )
     text = None if data is None else data.decode()
     report = SkillReport(
         state="refused" if problems else "ready",
@@ -658,7 +664,15 @@ def local_server(
     """Ask a model server on this computer which models it holds, never via a proxy."""
     try:
         with DIRECT.open(url, timeout=LOCAL_SECONDS) as response:
-            models = [str(item[label]) for item in json.load(response)[key]]
+            payload = json.load(response)
+        if not isinstance(payload, dict) or key not in payload:
+            return LocalServer(server_id, name, False, 0, [])
+        raw_items = payload[key]
+        if raw_items is None:
+            raw_items = []
+        if not isinstance(raw_items, list):
+            return LocalServer(server_id, name, False, 0, [])
+        models = [str(item[label]) for item in raw_items]
     except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
         return LocalServer(server_id, name, False, 0, [])
     return LocalServer(server_id, name, True, len(models), models[:5])
@@ -774,6 +788,40 @@ def check_evidence(
             raise InputError(f"{given} has an invalid measured Skill fingerprint.")
         if not _is_nonneg_int(data["repetitions"]):
             raise InputError(f"{given} has an invalid repetition count.")
+        if not isinstance(data["complete"], bool):
+            raise InputError(f"{given} has an invalid completion state.")
+        if not _is_text(data["summary"]) or not _is_text(data["created_at"]):
+            raise InputError(f"{given} is missing comparison summary details.")
+        if not _is_text(data["baseline_run_id"]) or not _is_text(
+            data["candidate_run_id"]
+        ):
+            raise InputError(f"{given} is missing run identifiers.")
+        sides = data["comparability"]
+        if (
+            not isinstance(sides, dict)
+            or not isinstance(sides["controlled"], bool)
+            or not isinstance(sides["violations"], list)
+            or not all(isinstance(v, str) for v in sides["violations"])
+        ):
+            raise InputError(f"{given} has invalid comparability details.")
+        source = data["tasks_from"]
+        if (
+            not isinstance(source, dict)
+            or not _is_text(source["collection_id"])
+            or not (
+                source["collection_digest"] is None
+                or isinstance(source["collection_digest"], str)
+            )
+            or not (
+                source["membership_digest"] is None
+                or isinstance(source["membership_digest"], str)
+            )
+            or (
+                source.get("version") is not None
+                and not _is_nonneg_int(source.get("version"))
+            )
+        ):
+            raise InputError(f"{given} has invalid task-set details.")
         _validate_group(
             data,
             data["baseline"]["mean_reward"],
