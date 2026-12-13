@@ -1,4 +1,20 @@
-# Techtree
+# Techtree *(Archived Repository)*
+
+> [!IMPORTANT]
+> **This repository (`regents-ai/techtree`) is archived and read-only.**
+> All active Techtree web platform code, public tools, improved Skills, re-checks, and formal verification suites now live in **[`regents-ai/regents`](https://github.com/regents-ai/regents)**, and the delivery engine + evaluation lab live in **[`regents-ai/uplift-factory`](https://github.com/regents-ai/uplift-factory)**. Existing files remain here untouched so pinned commit links and historical references stay readable.
+>
+> | Moved from `regents-ai/techtree` | Active home |
+> | --- | --- |
+> | Web platform (`regents.sh/techtree`) | [`regents-ai/regents`](https://github.com/regents-ai/regents) (`platform/`) |
+> | Uplift Factory delivery engine | [`regents-ai/uplift-factory`](https://github.com/regents-ai/uplift-factory) |
+> | `skill-check/` (CLI, viewer, GitHub Action, Claude Code plugin) | [`regents-ai/regents/tree/main/techtree/skill-check`](https://github.com/regents-ai/regents/tree/main/techtree/skill-check) |
+> | `plugin/` (Hermes operator plugin) | [`regents-ai/regents/tree/main/plugins/hermes-techtree`](https://github.com/regents-ai/regents/tree/main/plugins/hermes-techtree) |
+> | `skills/techtree/` (`npx skills add regents-ai/regents --skill techtree`) | [`regents-ai/regents/tree/main/skills/techtree`](https://github.com/regents-ai/regents/tree/main/skills/techtree) |
+> | `skill-uplifts/` (public improved Skills) | [`regents-ai/regents/tree/main/techtree/skill-uplifts`](https://github.com/regents-ai/regents/tree/main/techtree/skill-uplifts) |
+> | `rechecks/` (independent benchmark re-checks) | [`regents-ai/regents/tree/main/techtree/rechecks`](https://github.com/regents-ai/regents/tree/main/techtree/rechecks) |
+> | `swarm-verify/` (Everystate TLA+ swarm verification) | [`regents-ai/regents/tree/main/techtree/swarm-verify`](https://github.com/regents-ai/regents/tree/main/techtree/swarm-verify) |
+> | `lab/` (`payment-terms` Verifiers evaluation lab) | [`regents-ai/uplift-factory/tree/main/lab`](https://github.com/regents-ai/uplift-factory/tree/main/lab) |
 
 **Model-tuned Skills, multi-repeat Evals, sealed offline Docker Environments, fast 3B–14B open-weight specialists, and public d/acc verification — built and run by [Regents Labs](https://regents.sh/techtree).**
 
