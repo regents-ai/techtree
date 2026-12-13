@@ -701,6 +701,10 @@ def read_comparison(path: Path) -> dict[str, Any]:
     return data
 
 
+def _is_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def check_evidence(
     given: str, current: str | None
 ) -> tuple[EvidenceReport, ReproduceReport]:
@@ -708,9 +712,11 @@ def check_evidence(
     try:
         if (
             not isinstance(data["pairs"], list)
+            or not _is_int(data["pairs_planned"])
             or len(data["pairs"]) != data["pairs_planned"]
             or any(
-                not isinstance(pair["task_id"], str)
+                not isinstance(pair, dict)
+                or not isinstance(pair["task_id"], str)
                 or not pair["task_id"]
                 or pair["result"] not in ("win", "loss", "tie", "unresolved")
                 for pair in data["pairs"]
@@ -725,6 +731,10 @@ def check_evidence(
         for group in (data, data["held_out"], data["study"]):
             if group["verdict"] not in RESULTS:
                 raise InputError(f"{given} has an unknown verdict.")
+            if not _is_int(group["pairs_planned"]) or group["pairs_planned"] < 0:
+                raise InputError(f"{given} does not list the planned task pairs.")
+            if not _is_int(group["pairs_graded"]) or group["pairs_graded"] < 0:
+                raise InputError(f"{given} has an invalid score.")
             scores = (
                 (data["baseline"]["mean_reward"], data["candidate"]["mean_reward"])
                 if group is data
@@ -811,6 +821,7 @@ def next_step(
     machine: MachineReport,
     evidence: EvidenceReport,
     reproduce: ReproduceReport,
+    ci: bool = False,
 ) -> NextStep:
     """The first step that applies, from fixing the folder to sharing the result."""
     if skill.problems:
@@ -823,6 +834,12 @@ def next_step(
     if evidence.state == "stale":
         return NextStep(
             "Measure this version, with the provider and model used before.", candidate
+        )
+    if evidence.state == "none" and ci:
+        return NextStep(
+            "Measure this Skill on a computer with Docker and Hermes, "
+            "then pass comparison.json with --evidence.",
+            None,
         )
     if evidence.state == "none" and missing:
         return NextStep(*MACHINE_FIXES[missing[0]])
@@ -1087,7 +1104,7 @@ def build_report(args: argparse.Namespace) -> Report:
         model=model,
         evidence=evidence,
         reproduce=reproduce,
-        next=next_step(skill, machine, evidence, reproduce),
+        next=next_step(skill, machine, evidence, reproduce, ci=args.ci),
     )
 
 

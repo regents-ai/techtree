@@ -310,11 +310,30 @@ p, dl, dd { margin: 0; }
 }
 
 .source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   max-inline-size: 100%;
   padding: 2px 10px;
   border-radius: var(--radius-full);
   background: var(--color-surface-sunken);
   overflow-wrap: anywhere;
+}
+
+.source__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.source__link:hover {
+  color: var(--color-fg);
+  text-decoration: underline;
+}
+
+.source .copy {
+  min-inline-size: 0;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
 }
 
 .section { margin-block-start: var(--space-7); }
@@ -1232,6 +1251,15 @@ function readResult(source) {
   return problem ? { problem } : { result: data };
 }
 
+function readLink(address) {
+  try {
+    const url = new URL(address);
+    return url.protocol === "https:" ? url : null;
+  } catch {
+    return null;
+  }
+}
+
 function baselineName(r) {
   if (r.baseline_skill === null) return "No Skill";
   return isObject(r.baseline_skill) ? text(r.baseline_skill.name) : DASH;
@@ -1419,7 +1447,18 @@ function renderHero(r, source) {
   date.textContent = view.date.text;
   if (view.date.iso) date.setAttribute("datetime", view.date.iso);
   else date.removeAttribute("datetime");
-  byId("source").textContent = source;
+  const sourceEl = byId("source");
+  const info = typeof source === "string" ? { label: source, href: null } : source;
+  if (info.href) {
+    const link = node("a", "source__link", info.label);
+    link.href = info.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("title", info.href);
+    sourceEl.replaceChildren(link, copyButton("source URL", info.href));
+  } else {
+    sourceEl.textContent = info.label;
+  }
   document.title = `${view.name} | Skill Check`;
 }
 
@@ -1572,6 +1611,7 @@ function notify(message, cancel) {
   box.append(node("p", "notice__text", message));
   if (cancel) {
     const button = node("button", "button button--quiet", "Cancel");
+    button.type = "button";
     button.addEventListener("click", cancel);
     box.append(button);
   }
@@ -1596,13 +1636,14 @@ function render(r, source) {
 
 let pending;
 
-async function openResult(name, read, failure = NOT_READABLE) {
+async function openResult(sourceInfo, read, failure = NOT_READABLE) {
+  const info = typeof sourceInfo === "string" ? { label: sourceInfo, href: null } : sourceInfo;
   pending?.abort();
   const request = new AbortController();
   pending = request;
   resultView.hidden = true;
   document.title = "Skill Check | Techtree";
-  notify(`Opening ${name}…`, () => {
+  notify(`Opening ${info.label}…`, () => {
     request.abort();
     notify("Opening cancelled. Choose a file or the example.");
   });
@@ -1611,7 +1652,7 @@ async function openResult(name, read, failure = NOT_READABLE) {
     if (request.signal.aborted) return;
     const { result, problem } = readResult(source);
     if (problem) notify(problem);
-    else render(result, name);
+    else render(result, info);
   } catch {
     if (!request.signal.aborted) notify(failure);
   }
@@ -1622,9 +1663,16 @@ function openFile(file) {
 }
 
 function openLink(address) {
-  return openResult(address, async (signal) => {
-    const url = new URL(address);
-    if (url.protocol !== "https:") throw new Error(LINK_FAILED);
+  const url = readLink(address);
+  if (url === null) {
+    pending?.abort();
+    pending = undefined;
+    resultView.hidden = true;
+    document.title = "Skill Check | Techtree";
+    notify(LINK_FAILED);
+    return;
+  }
+  return openResult({ label: url.hostname, href: url.href }, async (signal) => {
     const response = await fetch(url, {
       signal, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
     });

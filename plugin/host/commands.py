@@ -188,18 +188,31 @@ def _slash_check(services: Any, arguments: Sequence[str]) -> str:
     if "error" in answer:
         return _error_line(answer)
     if answer.get("truncated"):
-        return str(answer["message"])
-    omitted = any(
-        entry["disposition"] == "unsupported" for entry in answer["record"]["entries"]
-    )
-    next_step = (
-        "A Climb needs the whole folder. Fix the omitted files below and check again. "
-        "Forge can only use the files it kept."
-        if omitted
-        else "All files were included. You can ask me to prepare a Climb."
-    )
-    return (
-        f"Preliminary inspection only. No Climb ran.\n{next_step}\n{answer['report']}"
+        return str(answer.get("message") or answer.get("report") or "")
+    record = answer.get("record")
+    entries = record.get("entries") if isinstance(record, Mapping) else None
+    report = str(answer.get("report") or "")
+    if not isinstance(entries, list) or not entries:
+        next_step = (
+            "Next: ask me to prepare this Skill for a Climb. "
+            "A Climb takes it only when no file is left out."
+        )
+    else:
+        omitted = any(
+            not isinstance(entry, Mapping)
+            or entry.get("disposition") not in ("admitted", "kept")
+            for entry in entries
+        )
+        next_step = (
+            "A Climb needs the whole folder. Fix the omitted files below and "
+            "check again. Forge can only use the files it kept."
+            if omitted
+            else "All files were included. You can ask me to prepare a Climb."
+        )
+    return "\n".join(
+        part
+        for part in ("Preliminary inspection only. No Climb ran.", next_step, report)
+        if part
     )
 
 
