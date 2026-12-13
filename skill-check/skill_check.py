@@ -701,8 +701,50 @@ def read_comparison(path: Path) -> dict[str, Any]:
     return data
 
 
+TALLY_FIELDS: Final = ("wins", "losses", "ties", "unresolved")
+
+
 def _is_int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _is_nonneg_int(value: Any) -> bool:
+    return _is_int(value) and value >= 0
+
+
+def _is_text(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _validate_group(
+    group: Any,
+    baseline_reward: Any,
+    candidate_reward: Any,
+    given: str,
+) -> None:
+    if not isinstance(group, dict):
+        raise InputError(f"{given} is missing parts of a comparison file.")
+    if group["verdict"] not in RESULTS:
+        raise InputError(f"{given} has an unknown verdict.")
+    if not _is_nonneg_int(group["pairs_planned"]):
+        raise InputError(f"{given} does not list the planned task pairs.")
+    if (
+        not _is_nonneg_int(group["pairs_graded"])
+        or group["pairs_graded"] > group["pairs_planned"]
+    ):
+        raise InputError(f"{given} has an invalid score.")
+    if any(not _is_nonneg_int(group[name]) for name in TALLY_FIELDS):
+        raise InputError(f"{given} has an invalid tally.")
+    if (
+        group["wins"] + group["losses"] + group["ties"] != group["pairs_graded"]
+        or group["pairs_graded"] + group["unresolved"] != group["pairs_planned"]
+    ):
+        raise InputError(f"{given} has inconsistent pair tallies.")
+    for value in (baseline_reward, candidate_reward, group["mean_delta"]):
+        if value is None and group["pairs_graded"] == 0:
+            continue
+        if type(value) not in (int, float) or not math.isfinite(value):
+            raise InputError(f"{given} has an invalid score.")
 
 
 def check_evidence(
@@ -712,39 +754,41 @@ def check_evidence(
     try:
         if (
             not isinstance(data["pairs"], list)
-            or not _is_int(data["pairs_planned"])
+            or not _is_nonneg_int(data["pairs_planned"])
             or len(data["pairs"]) != data["pairs_planned"]
             or any(
                 not isinstance(pair, dict)
-                or not isinstance(pair["task_id"], str)
-                or not pair["task_id"]
+                or not _is_text(pair["task_id"])
                 or pair["result"] not in ("win", "loss", "tie", "unresolved")
                 for pair in data["pairs"]
             )
         ):
             raise InputError(f"{given} does not list the planned task pairs.")
         notes = data["not_established"]
-        if not isinstance(notes, list) or not all(
-            isinstance(note, str) and note for note in notes
-        ):
+        if not isinstance(notes, list) or not all(_is_text(note) for note in notes):
             raise InputError(f"{given} has invalid comparison notes.")
-        for group in (data, data["held_out"], data["study"]):
-            if group["verdict"] not in RESULTS:
-                raise InputError(f"{given} has an unknown verdict.")
-            if not _is_int(group["pairs_planned"]) or group["pairs_planned"] < 0:
-                raise InputError(f"{given} does not list the planned task pairs.")
-            if not _is_int(group["pairs_graded"]) or group["pairs_graded"] < 0:
-                raise InputError(f"{given} has an invalid score.")
-            scores = (
-                (data["baseline"]["mean_reward"], data["candidate"]["mean_reward"])
-                if group is data
-                else (group["baseline_mean_reward"], group["candidate_mean_reward"])
+        candidate_skill = data["candidate_skill"]
+        if not isinstance(candidate_skill, dict) or not _is_text(
+            candidate_skill["digest"]
+        ):
+            raise InputError(f"{given} has an invalid measured Skill fingerprint.")
+        if not _is_nonneg_int(data["repetitions"]):
+            raise InputError(f"{given} has an invalid repetition count.")
+        _validate_group(
+            data,
+            data["baseline"]["mean_reward"],
+            data["candidate"]["mean_reward"],
+            given,
+        )
+        for group in (data["held_out"], data["study"]):
+            if not isinstance(group, dict):
+                raise InputError(f"{given} is missing parts of a comparison file.")
+            _validate_group(
+                group,
+                group["baseline_mean_reward"],
+                group["candidate_mean_reward"],
+                given,
             )
-            for value in (*scores, group["mean_delta"]):
-                if value is None and group["pairs_graded"] == 0:
-                    continue
-                if type(value) not in (int, float) or not math.isfinite(value):
-                    raise InputError(f"{given} has an invalid score.")
         return evidence_report(data, given, current), reproduce_report(data)
     except (KeyError, TypeError, AttributeError, OverflowError):
         raise InputError(f"{given} is missing parts of a comparison file.") from None

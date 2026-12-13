@@ -1149,6 +1149,10 @@ function isText(value) {
   return typeof value === "string" && value.trim() !== "";
 }
 
+function isNonNegInt(value) {
+  return Number.isInteger(value) && value >= 0;
+}
+
 function list(value) {
   return Array.isArray(value) ? value : [];
 }
@@ -1218,25 +1222,37 @@ function verdictView(value) {
   return VERDICTS.get(value) ?? UNKNOWN;
 }
 
+function validGroup(group, baseline, candidate) {
+  if (!isObject(group) || !VERDICTS.has(group.verdict)) return false;
+  if (!isNonNegInt(group.pairs_planned) || !isNonNegInt(group.pairs_graded)) return false;
+  if (group.pairs_graded > group.pairs_planned) return false;
+  if (!["wins", "losses", "ties", "unresolved"].every((key) => isNonNegInt(group[key]))) {
+    return false;
+  }
+  if (group.wins + group.losses + group.ties !== group.pairs_graded) return false;
+  if (group.pairs_graded + group.unresolved !== group.pairs_planned) return false;
+  return [baseline, candidate, group.mean_delta].every((value) =>
+    Number.isFinite(value) || (value === null && group.pairs_graded === 0));
+}
+
 function problemWith(data) {
   if (data?.schema_version === "techtree.skill-check.v1" ||
       data?.record?.schema_version === "techtree.forge-source.v1alpha1") {
     return "This is a preliminary check. Open Forge’s comparison.json for measured scores.";
   }
   if (!isObject(data) || data.schema_version !== SCHEMA) return NOT_READABLE;
-  const validScores = (group, baseline, candidate) =>
-    VERDICTS.has(group?.verdict) &&
-    [baseline, candidate, group.mean_delta].every(value =>
-      Number.isFinite(value) || (value === null && group.pairs_graded === 0));
   const usable =
-    isText(data.summary) && isText(data.candidate_skill?.name) &&
+    isText(data.summary) &&
+    isObject(data.candidate_skill) && isText(data.candidate_skill.name) &&
     isText(data.candidate_skill.digest) &&
+    isNonNegInt(data.repetitions) &&
+    isObject(data.baseline) && isObject(data.candidate) &&
     Array.isArray(data.not_established) && data.not_established.every(isText) &&
-    validScores(data, data.baseline?.mean_reward, data.candidate?.mean_reward) &&
-    [data.held_out, data.study].every(part =>
-      validScores(part, part?.baseline_mean_reward, part?.candidate_mean_reward)) &&
+    validGroup(data, data.baseline.mean_reward, data.candidate.mean_reward) &&
+    [data.held_out, data.study].every((part) =>
+      validGroup(part, part?.baseline_mean_reward, part?.candidate_mean_reward)) &&
     Array.isArray(data.pairs) && data.pairs.length === data.pairs_planned &&
-    data.pairs.every(pair => isText(pair?.task_id) && RESULTS.has(pair.result));
+    data.pairs.every((pair) => isObject(pair) && isText(pair.task_id) && RESULTS.has(pair.result));
   return usable ? null : MISSING_PARTS;
 }
 

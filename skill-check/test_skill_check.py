@@ -182,6 +182,160 @@ class TestSkillCheckBoolValidation(unittest.TestCase):
         mutated["pairs_planned"] = 1
         self._assert_rejected(mutated, "pairs[0]=str")
 
+    def test_pairs_graded_exceeding_pairs_planned_rejected_all_scopes(self) -> None:
+        top = copy.deepcopy(self.base_comparison)
+        top["pairs_graded"] = top["pairs_planned"] + 1
+        top["wins"] += 1
+        self._assert_rejected(top, "top.pairs_graded>pairs_planned")
+
+        for scope in ("held_out", "study"):
+            mutated = copy.deepcopy(self.base_comparison)
+            mutated[scope]["pairs_graded"] = mutated[scope]["pairs_planned"] + 1
+            mutated[scope]["wins"] += 1
+            self._assert_rejected(mutated, f"{scope}.pairs_graded>pairs_planned")
+
+    def test_negative_pair_counts_rejected_all_scopes(self) -> None:
+        for field in ("pairs_planned", "pairs_graded"):
+            top = copy.deepcopy(self.base_comparison)
+            top[field] = -1
+            self._assert_rejected(top, f"top.{field}=-1")
+
+            for scope in ("held_out", "study"):
+                mutated = copy.deepcopy(self.base_comparison)
+                mutated[scope][field] = -1
+                self._assert_rejected(mutated, f"{scope}.{field}=-1")
+
+    def test_invalid_tally_types_and_sums_rejected_all_scopes(self) -> None:
+        bad_values: list[tuple[str, Any]] = [
+            ("bool_true", True),
+            ("bool_false", False),
+            ("neg", -1),
+            ("str", "1"),
+            ("float_int", 1.0),
+            ("float_frac", 1.5),
+            ("none", None),
+        ]
+        # Sneaky bool-as-int equality cases: in EXAMPLE_COMPARISON,
+        # held_out.wins == 1 (True) and held_out.losses == 0 (False), so arithmetic
+        # sums still match unless bools are rejected before summing.
+        for scope in (None, "held_out", "study"):
+            prefix = "top" if scope is None else scope
+            for field in ("wins", "losses", "ties", "unresolved"):
+                for label, bad in bad_values:
+                    mutated = copy.deepcopy(self.base_comparison)
+                    target = mutated if scope is None else mutated[scope]
+                    target[field] = bad
+                    self._assert_rejected(mutated, f"{prefix}.{field}={label}")
+
+            bad_graded_sum = copy.deepcopy(self.base_comparison)
+            target = bad_graded_sum if scope is None else bad_graded_sum[scope]
+            target["wins"] += 1
+            self._assert_rejected(bad_graded_sum, f"{prefix}.graded_sum_mismatch")
+
+            bad_planned_sum = copy.deepcopy(self.base_comparison)
+            target = bad_planned_sum if scope is None else bad_planned_sum[scope]
+            target["unresolved"] += 1
+            self._assert_rejected(bad_planned_sum, f"{prefix}.planned_sum_mismatch")
+
+    def test_invalid_repetitions_rejected(self) -> None:
+        # EXAMPLE_COMPARISON has repetitions == 1, so True checks strict bool guard.
+        for label, bad in (
+            ("bool_true", True),
+            ("bool_false", False),
+            ("neg", -1),
+            ("str", "1"),
+            ("float_int", 1.0),
+            ("float_frac", 1.5),
+            ("none", None),
+        ):
+            mutated = copy.deepcopy(self.base_comparison)
+            mutated["repetitions"] = bad
+            self._assert_rejected(mutated, f"repetitions={label}")
+
+    def test_invalid_candidate_skill_digest_rejected(self) -> None:
+        for label, bad in (
+            ("empty", ""),
+            ("whitespace", "   "),
+            ("none", None),
+            ("int", 123),
+            ("bool", True),
+            ("list", ["sha256:abc"]),
+        ):
+            mutated = copy.deepcopy(self.base_comparison)
+            mutated["candidate_skill"]["digest"] = bad
+            self._assert_rejected(mutated, f"candidate_skill.digest={label}")
+
+        missing_digest = copy.deepcopy(self.base_comparison)
+        del missing_digest["candidate_skill"]["digest"]
+        self._assert_rejected(missing_digest, "candidate_skill.digest=missing")
+
+        for label, bad_skill in (("none", None), ("str", "tdd"), ("list", [])):
+            mutated = copy.deepcopy(self.base_comparison)
+            mutated["candidate_skill"] = bad_skill
+            self._assert_rejected(mutated, f"candidate_skill={label}")
+
+    def test_valid_zero_graded_comparison_accepted(self) -> None:
+        zero_graded = copy.deepcopy(self.base_comparison)
+        zero_graded["pairs"] = [
+            {
+                **pair,
+                "result": "unresolved",
+                "baseline_reward": None,
+                "candidate_reward": None,
+                "delta": None,
+            }
+            for pair in zero_graded["pairs"][:2]
+        ]
+        zero_graded["pairs_planned"] = 2
+        zero_graded["pairs_graded"] = 0
+        zero_graded["wins"] = 0
+        zero_graded["losses"] = 0
+        zero_graded["ties"] = 0
+        zero_graded["unresolved"] = 2
+        zero_graded["complete"] = False
+        zero_graded["verdict"] = "inconclusive"
+        zero_graded["baseline"]["mean_reward"] = None
+        zero_graded["candidate"]["mean_reward"] = None
+        zero_graded["mean_delta"] = None
+        for scope in ("held_out", "study"):
+            zero_graded[scope]["pairs_planned"] = 1
+            zero_graded[scope]["pairs_graded"] = 0
+            zero_graded[scope]["wins"] = 0
+            zero_graded[scope]["losses"] = 0
+            zero_graded[scope]["ties"] = 0
+            zero_graded[scope]["unresolved"] = 1
+            zero_graded[scope]["complete"] = False
+            zero_graded[scope]["verdict"] = "inconclusive"
+            zero_graded[scope]["baseline_mean_reward"] = None
+            zero_graded[scope]["candidate_mean_reward"] = None
+            zero_graded[scope]["mean_delta"] = None
+
+        with tempfile.TemporaryDirectory() as td:
+            evidence_path = Path(td) / "comparison.json"
+            evidence_path.write_text(json.dumps(zero_graded), encoding="utf-8")
+            evidence, reproduce = skill_check.check_evidence(
+                str(evidence_path), self.example_fingerprint
+            )
+            self.assertEqual(evidence.state, "current")
+            self.assertEqual(evidence.pairs_planned, 2)
+            self.assertEqual(evidence.pairs_graded, 0)
+            self.assertEqual(evidence.unresolved, 2)
+            self.assertEqual(reproduce.state, "gaps")
+
+            rc, out, err = _run_cli(
+                [
+                    str(EXAMPLE_SKILL),
+                    "--evidence",
+                    str(evidence_path),
+                    "--ci",
+                    "--json",
+                ]
+            )
+            self.assertEqual(rc, 0, msg=err)
+            report = json.loads(out)
+            self.assertEqual(report["outcome"], "inconclusive")
+            self.assertEqual(report["evidence"]["pairs_graded"], 0)
+
 
 class TestSkillCheckViewer(unittest.TestCase):
     @classmethod
@@ -484,6 +638,132 @@ return {
         self.assertEqual(res["btnText"], "Cancel")
         self.assertEqual(res["cancelled"], 1)
         self.assertEqual(res["withoutCancelChildren"], 1)
+
+    def test_problem_with_rejects_malformed_counts_tallies_repetitions_and_digest(
+        self,
+    ) -> None:
+        res = self._run_viewer_harness(
+            r"""
+const base = JSON.parse(EXAMPLE);
+const clone = (fn) => {
+  const copy = JSON.parse(JSON.stringify(base));
+  fn(copy);
+  return copy;
+};
+
+const validBaseline = problemWith(base);
+
+const zeroGraded = clone((d) => {
+  d.pairs = d.pairs.slice(0, 2).map((p) => ({
+    ...p,
+    result: "unresolved",
+    baseline_reward: null,
+    candidate_reward: null,
+    delta: null,
+  }));
+  d.pairs_planned = 2;
+  d.pairs_graded = 0;
+  d.wins = 0;
+  d.losses = 0;
+  d.ties = 0;
+  d.unresolved = 2;
+  d.complete = false;
+  d.verdict = "inconclusive";
+  d.baseline.mean_reward = null;
+  d.candidate.mean_reward = null;
+  d.mean_delta = null;
+  for (const part of [d.held_out, d.study]) {
+    part.pairs_planned = 1;
+    part.pairs_graded = 0;
+    part.wins = 0;
+    part.losses = 0;
+    part.ties = 0;
+    part.unresolved = 1;
+    part.complete = false;
+    part.verdict = "inconclusive";
+    part.baseline_mean_reward = null;
+    part.candidate_mean_reward = null;
+    part.mean_delta = null;
+  }
+});
+const validZeroGraded = problemWith(zeroGraded);
+
+const invalidCases = [
+  ["top.pairs_graded=-1", clone((d) => { d.pairs_graded = -1; })],
+  ["top.pairs_graded=999", clone((d) => { d.pairs_graded = 999; d.wins = 996; })],
+  ["top.pairs_planned=-1", clone((d) => { d.pairs_planned = -1; })],
+  ["top.pairs_graded=1.5", clone((d) => { d.pairs_graded = 1.5; })],
+  ["top.pairs_graded=true", clone((d) => { d.pairs_graded = true; })],
+  ["top.pairs_graded=str", clone((d) => { d.pairs_graded = "6"; })],
+  ["held_out.pairs_graded=-1", clone((d) => { d.held_out.pairs_graded = -1; })],
+  ["held_out.pairs_graded=999", clone((d) => { d.held_out.pairs_graded = 999; d.held_out.wins = 997; })],
+  ["held_out.pairs_planned=-1", clone((d) => { d.held_out.pairs_planned = -1; })],
+  ["study.pairs_graded=4>3", clone((d) => { d.study.pairs_graded = 4; d.study.wins = 3; })],
+  ["study.pairs_planned=1.5", clone((d) => { d.study.pairs_planned = 1.5; })],
+  ["top.wins=-1", clone((d) => { d.wins = -1; })],
+  ["top.wins=true", clone((d) => { d.wins = true; })],
+  ["top.ties=str", clone((d) => { d.ties = "3"; })],
+  ["top.unresolved=1.5", clone((d) => { d.unresolved = 1.5; })],
+  ["top.graded_sum_mismatch", clone((d) => { d.wins += 1; })],
+  ["top.planned_sum_mismatch", clone((d) => { d.unresolved += 1; })],
+  ["held_out.wins=true", clone((d) => { d.held_out.wins = true; })],
+  ["held_out.losses=false", clone((d) => { d.held_out.losses = false; })],
+  ["held_out.graded_sum_mismatch", clone((d) => { d.held_out.ties += 1; })],
+  ["study.planned_sum_mismatch", clone((d) => { d.study.unresolved += 1; })],
+  ["repetitions=-1", clone((d) => { d.repetitions = -1; })],
+  ["repetitions=true", clone((d) => { d.repetitions = true; })],
+  ["repetitions=1.5", clone((d) => { d.repetitions = 1.5; })],
+  ["repetitions=str", clone((d) => { d.repetitions = "1"; })],
+  ["repetitions=null", clone((d) => { d.repetitions = null; })],
+  ["digest=empty", clone((d) => { d.candidate_skill.digest = ""; })],
+  ["digest=whitespace", clone((d) => { d.candidate_skill.digest = "   "; })],
+  ["digest=number", clone((d) => { d.candidate_skill.digest = 123; })],
+  ["candidate_skill=null", clone((d) => { d.candidate_skill = null; })],
+  ["baseline=null", clone((d) => { d.baseline = null; })],
+  ["held_out=null", clone((d) => { d.held_out = null; })],
+  ["study=array", clone((d) => { d.study = []; })],
+  ["pair=str", clone((d) => { d.pairs = ["bad"]; d.pairs_planned = 1; d.pairs_graded = 1; d.wins = 1; d.losses = 0; d.ties = 0; d.unresolved = 0; })],
+];
+
+const results = invalidCases.map(([label, payload]) => {
+  const parsed = readResult(JSON.stringify(payload));
+  return {
+    label,
+    problem: problemWith(payload),
+    hasResult: Object.prototype.hasOwnProperty.call(parsed, "result"),
+    parsedProblem: parsed.problem ?? null,
+  };
+});
+
+// Verify openResult hides resultView and reports MISSING_PARTS for malformed JSON.
+await showExample();
+const shownBefore = __byId("result").hidden;
+const badPayload = clone((d) => { d.pairs_graded = 999; });
+await openResult("bad.json", async () => JSON.stringify(badPayload));
+const hiddenAfter = __byId("result").hidden;
+const noticeAfter = __byId("notices").children[0].children[0].textContent;
+
+return {
+  validBaseline,
+  validZeroGraded,
+  missingPartsConst: MISSING_PARTS,
+  results,
+  shownBefore,
+  hiddenAfter,
+  noticeAfter,
+};
+"""
+        )
+        self.assertIsNone(res["validBaseline"])
+        self.assertIsNone(res["validZeroGraded"])
+        for item in res["results"]:
+            with self.subTest(case=item["label"]):
+                self.assertEqual(item["problem"], res["missingPartsConst"])
+                self.assertFalse(item["hasResult"])
+                self.assertEqual(item["parsedProblem"], res["missingPartsConst"])
+        self.assertFalse(res["shownBefore"])
+        self.assertTrue(res["hiddenAfter"])
+        self.assertEqual(res["noticeAfter"], res["missingPartsConst"])
 
 
 if __name__ == "__main__":
